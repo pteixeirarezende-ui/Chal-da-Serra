@@ -889,6 +889,21 @@
       gap: 0.35rem;
     }
 
+    .js-ready .fatos-grid .fato-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms var(--curva), transform 600ms var(--curva);
+    }
+
+    .js-ready .fatos-grid .fato-item:nth-child(2) { transition-delay: 80ms; }
+    .js-ready .fatos-grid .fato-item:nth-child(3) { transition-delay: 160ms; }
+    .js-ready .fatos-grid .fato-item:nth-child(4) { transition-delay: 240ms; }
+
+    .js-ready .fatos-grid.is-visible .fato-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .fato-item:nth-child(odd) {
       border-right: 1px solid var(--linha-marrom);
       padding-left: 0;
@@ -1510,6 +1525,48 @@
       padding: 0.45rem 0.75rem;
     }
 
+    .js-ready .regras-casa-lista li,
+    .js-ready .vila-chips li {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 550ms var(--curva), transform 550ms var(--curva);
+    }
+
+    .js-ready .regras-casa-lista li:nth-child(2),
+    .js-ready .vila-chips li:nth-child(2) { transition-delay: 70ms; }
+    .js-ready .regras-casa-lista li:nth-child(3),
+    .js-ready .vila-chips li:nth-child(3) { transition-delay: 140ms; }
+    .js-ready .regras-casa-lista li:nth-child(4),
+    .js-ready .vila-chips li:nth-child(4) { transition-delay: 210ms; }
+
+    .js-ready .regras-casa-lista.is-visible li,
+    .js-ready .vila-chips.is-visible li {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição orgânica de 140px entre Dobra 3 (#2F4A33) e Dobra 5 (#223825) */
+    .transicao-chales-ibitipoca {
+      position: relative;
+      height: 140px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background: linear-gradient(180deg, #2F4A33 0%, #223825 100%);
+      pointer-events: none;
+    }
+
+    .transicao-chales-ibitipoca svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
     /* ==========================================================================
        9C. DOBRA 5: IBITIPOCA (#ibitipoca) — TRANSIÇÕES, CALENDÁRIO, TRILHAS, MAPA
        ========================================================================== */
@@ -1543,12 +1600,8 @@
     .secao-ibitipoca {
       position: relative;
       background-color: var(--verde-escuro);
-      background-image: linear-gradient(180deg, #2F4A33 0px, #223825 140px);
-      background-repeat: no-repeat;
-      background-size: 100% 140px;
       color: var(--creme);
-      margin-top: -1px;
-      padding-top: calc(140px + var(--sp-6));
+      padding-top: var(--sp-8);
       padding-bottom: var(--sp-16);
       overflow-x: clip;
     }
@@ -2198,6 +2251,9 @@
       height: 100%;
       object-fit: cover;
       object-position: 40% 60%;
+      transform: scale(1.06);
+      will-change: transform;
+      transition: transform 900ms var(--curva);
     }
 
     .contato-overlay {
@@ -2808,6 +2864,10 @@
       .js-ready .revelar-foto,
       .js-ready .revelar-titulo .titulo-linha-inner,
       .js-ready .chale-item,
+      .js-ready .fatos-grid .fato-item,
+      .js-ready .regras-casa-lista li,
+      .js-ready .vila-chips li,
+      .js-ready .contato-bg-img,
       .js-ready .fazenda-texto .fazenda-camada,
       .js-ready .fazenda-bloco .fazenda-foto.revelar-foto,
       .js-ready .fazenda-bloco .fazenda-foto.revelar-foto img,
@@ -2957,7 +3017,7 @@
       <!-- DOBRA 1B: FAIXA DE FATOS -->
       <section class="faixa-fatos" id="fatos" aria-label="Informações principais da pousada">
         <div class="container">
-          <div class="fatos-grid">
+          <div class="fatos-grid revelar">
             <div class="fato-item">
               <span class="fato-valor"><span class="js-contador" data-alvo="12">12</span> km</span>
               <span class="fato-legenda">da vila de Conceição do Ibitipoca</span>
@@ -3523,6 +3583,14 @@
       </div>
     </section>
 
+    <!-- Transição orgânica de 140px: Verde Mata (#2F4A33) -> Verde Escuro (#223825) -->
+    <div class="transicao-chales-ibitipoca" aria-hidden="true">
+      <svg viewBox="-20 0 1480 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="morro-layer" data-speed="0.04" d="M-40 62 Q340 16 740 58 T1480 44 V142 H-40 Z" fill="#28412C" fill-opacity="0.82"/>
+        <path class="morro-layer" data-speed="0.022" d="M-40 96 Q440 54 900 92 T1480 78 V142 H-40 Z" fill="#223825"/>
+      </svg>
+    </div>
+
     <!-- ====================================================================
          DOBRA 5: IBITIPOCA (#ibitipoca) — GUIA PRÁTICO DO PARQUE ESTADUAL
          ==================================================================== -->
@@ -3760,7 +3828,7 @@
         <div class="ibitipoca-bloco revelar">
           <h3 class="ibitipoca-subtitulo-bloco">Na vila, depois da trilha.</h3>
 
-          <ul class="vila-chips" aria-label="O que fazer na vila de Conceição de Ibitipoca">
+          <ul class="vila-chips revelar" aria-label="O que fazer na vila de Conceição de Ibitipoca">
             <li><strong>Centrinho histórico:</strong> Igreja Matriz com torre do sino separada e ruas de pedra.</li>
             <li><strong>Artesanato:</strong> lojas e ateliês de artistas locais.</li>
             <li><strong>Comida de fogão a lenha:</strong> restaurantes à luz de velas, alguns com música ao vivo nos fins de semana.</li>
@@ -3996,6 +4064,7 @@
           src="fotos/whatsapp-2026-12-15/foto-37.jpeg"
           alt="Açude ao pôr do sol na fazenda do Chalé da Serra"
           class="contato-bg-img"
+          id="contatoBgImg"
           width="1152"
           height="864"
           loading="lazy"
@@ -4194,6 +4263,7 @@
       const numsParallax = document.querySelectorAll('.js-num-parallax');
       const fazendaLista = document.getElementById('fazendaLista');
       const fazendaGuiaPonto = document.getElementById('fazendaGuiaPonto');
+      const contatoBgImg = document.getElementById('contatoBgImg');
 
       let mouseAlvoX = 0;
       let mouseAlvoY = 0;
@@ -4249,15 +4319,28 @@
           }
         }
 
-        // Parallax horizontal sutil nas camadas de morros
+        // Parallax horizontal + profundidade vertical sutil nas camadas de morros entre dobras
         if (morros.length) {
           morros.forEach((m) => {
             const rect = m.parentElement.getBoundingClientRect();
             if (rect.bottom < -120 || rect.top > vh + 120) return;
             const speed = parseFloat(m.getAttribute('data-speed') || '0.03');
-            const offset = (vh * 0.5 - rect.top) * speed;
-            m.style.transform = 'translateX(' + Math.max(-18, Math.min(18, offset)).toFixed(2) + 'px)';
+            const delta = vh * 0.5 - rect.top;
+            const offsetX = Math.max(-22, Math.min(22, delta * speed));
+            const offsetY = Math.max(-10, Math.min(10, delta * speed * 0.45));
+            m.style.transform = 'translate3d(' + offsetX.toFixed(2) + 'px, ' + offsetY.toFixed(2) + 'px, 0)';
           });
+        }
+
+        // Parallax suave na foto de pôr do sol do fecho final (#contato)
+        if (contatoBgImg) {
+          const rect = contatoBgImg.parentElement.getBoundingClientRect();
+          if (rect.top < vh && rect.bottom > 0) {
+            const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+            const sc = 1.07 - (prog * 0.06);
+            const ty = (prog - 0.5) * 18;
+            contatoBgImg.style.transform = 'translate3d(0, ' + ty.toFixed(2) + 'px, 0) scale(' + sc.toFixed(4) + ')';
+          }
         }
 
         // Dobra 2 no desktop: parallax interno nas fotos (-6% a +6%), números 7rem lentos e ponto na linha guia
