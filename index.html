@@ -4517,7 +4517,7 @@
         });
       });
 
-      // Controles e autoplay contínuo (~35px/s) da faixa "A fazenda em fotos"
+      // Controles e autoplay contínuo (~42px/s com acumulador float para nunca travar em telas 1x DPI)
       const faixaTrilha = document.getElementById('faixaGaleriaTrilha');
       const faixaPrev = document.getElementById('faixaPrev');
       const faixaNext = document.getElementById('faixaNext');
@@ -4525,17 +4525,19 @@
       if (faixaTrilha) {
         let pausadoUsuario = reduzMovimento;
         let pausadoInteracao = false;
-        let faixaVisivel = false;
+        let faixaVisivel = true;
         let ultimoTempo = 0;
+        let posFloat = faixaTrilha.scrollLeft || 0;
 
         if ('IntersectionObserver' in window) {
           const obsFaixa = new IntersectionObserver((entries) => {
             faixaVisivel = entries[0].isIntersecting;
-            if (!faixaVisivel) ultimoTempo = 0;
-          }, { threshold: 0.05 });
+            if (faixaVisivel) {
+              posFloat = faixaTrilha.scrollLeft;
+            }
+            ultimoTempo = 0;
+          }, { threshold: 0.01 });
           obsFaixa.observe(faixaTrilha);
-        } else {
-          faixaVisivel = true;
         }
 
         function atualizarBotaoFaixa() {
@@ -4548,6 +4550,7 @@
         function moverFaixa(dir) {
           const passo = Math.max(280, Math.round(faixaTrilha.clientWidth * 0.72));
           faixaTrilha.scrollBy({ left: dir * passo, behavior: reduzMovimento ? 'auto' : 'smooth' });
+          window.setTimeout(() => { posFloat = faixaTrilha.scrollLeft; }, 350);
         }
 
         if (faixaPrev) faixaPrev.addEventListener('click', () => moverFaixa(-1));
@@ -4555,6 +4558,7 @@
         if (faixaToggle) {
           faixaToggle.addEventListener('click', () => {
             pausadoUsuario = !pausadoUsuario;
+            posFloat = faixaTrilha.scrollLeft;
             atualizarBotaoFaixa();
             ultimoTempo = 0;
           });
@@ -4566,33 +4570,39 @@
         });
 
         faixaTrilha.addEventListener('mouseenter', () => { pausadoInteracao = true; });
-        faixaTrilha.addEventListener('mouseleave', () => { pausadoInteracao = false; ultimoTempo = 0; });
+        faixaTrilha.addEventListener('mouseleave', () => { pausadoInteracao = false; posFloat = faixaTrilha.scrollLeft; ultimoTempo = 0; });
         faixaTrilha.addEventListener('focusin', () => { pausadoInteracao = true; });
-        faixaTrilha.addEventListener('focusout', () => { pausadoInteracao = false; ultimoTempo = 0; });
+        faixaTrilha.addEventListener('focusout', () => { pausadoInteracao = false; posFloat = faixaTrilha.scrollLeft; ultimoTempo = 0; });
         faixaTrilha.addEventListener('pointerdown', () => { pausadoInteracao = true; });
-        window.addEventListener('pointerup', () => { if (pausadoInteracao) { pausadoInteracao = false; ultimoTempo = 0; } }, { passive: true });
+        window.addEventListener('pointerup', () => {
+          if (pausadoInteracao) {
+            pausadoInteracao = false;
+            posFloat = faixaTrilha.scrollLeft;
+            ultimoTempo = 0;
+          }
+        }, { passive: true });
         document.addEventListener('visibilitychange', () => { ultimoTempo = 0; });
 
-        if (!reduzMovimento) {
-          function loopFaixa(agora) {
-            if (faixaVisivel && !pausadoUsuario && !pausadoInteracao && !document.hidden) {
-              if (ultimoTempo) {
-                const dt = Math.min(0.05, (agora - ultimoTempo) / 1000);
-                const metade = faixaTrilha.scrollWidth / 2;
-                if (metade > 0) {
-                  let prox = faixaTrilha.scrollLeft + (35 * dt);
-                  if (prox >= metade) prox -= metade;
-                  faixaTrilha.scrollLeft = prox;
-                }
+        function loopFaixa(agora) {
+          if (faixaVisivel && !pausadoUsuario && !pausadoInteracao && !document.hidden) {
+            if (ultimoTempo) {
+              const dt = Math.min(0.05, (agora - ultimoTempo) / 1000);
+              const metade = faixaTrilha.scrollWidth / 2;
+              if (metade > 0) {
+                posFloat += 42 * dt;
+                if (posFloat >= metade) posFloat -= metade;
+                faixaTrilha.scrollLeft = posFloat;
               }
-              ultimoTempo = agora;
             } else {
-              ultimoTempo = 0;
+              posFloat = faixaTrilha.scrollLeft;
             }
-            requestAnimationFrame(loopFaixa);
+            ultimoTempo = agora;
+          } else {
+            ultimoTempo = 0;
           }
           requestAnimationFrame(loopFaixa);
         }
+        requestAnimationFrame(loopFaixa);
       }
 
       // 8. Dobra 6: acordeão de dúvidas com apenas um <details> aberto por vez
