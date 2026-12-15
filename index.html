@@ -26,10 +26,12 @@
     }
   </script>
 
-  <!-- Tipografia do Design System: Fraunces + Plus Jakarta Sans -->
+  <!-- Preload imediato da foto principal (LCP) e carregamento não-bloqueante das fontes -->
+  <link rel="preload" as="image" href="fotos/otimizadas/330084422.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <style>
     /* ==========================================================================
@@ -1595,6 +1597,8 @@
       padding-top: var(--sp-8);
       padding-bottom: var(--sp-16);
       overflow-x: clip;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1400px;
     }
 
     .ibitipoca-cabecalho {
@@ -2042,6 +2046,8 @@
       background-color: var(--creme);
       color: var(--marrom);
       overflow-x: clip;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 950px;
     }
 
     .contato-clara {
@@ -2909,7 +2915,7 @@
     <div class="container header-inner">
       <a href="#hero" class="brand" aria-label="Chalé da Serra Ibitipoca — Início">
         <img
-          src="fotos/logo-chale-da-serra.jpg"
+          src="fotos/otimizadas/logo-chale-da-serra.webp"
           alt="Logo da Pousada Chalé da Serra"
           class="brand-logo"
           width="225"
@@ -2946,7 +2952,7 @@
       <div class="hero-picture">
         <div class="hero-parallax" id="heroParallax">
           <img
-            src="fotos/baixadas/330084422.jpg"
+            src="fotos/otimizadas/330084422.webp"
             alt="Açude espelhando o céu azul, o barranco de terra vermelha e os morros verdes da Pousada Chalé da Serra em Ibitipoca"
             width="1024"
             height="768"
@@ -3081,7 +3087,7 @@
                 <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Cachoeira da fazenda">
                   <div class="galeria-slide">
                     <img
-                      src="fotos/whatsapp-2026-12-15/foto-23.jpeg"
+                      src="fotos/otimizadas/foto-23.webp"
                       alt="Cachoeira natural dentro da propriedade da Pousada Chalé da Serra"
                       width="1600"
                       height="1069"
@@ -3091,7 +3097,7 @@
                   </div>
                   <div class="galeria-slide">
                     <img
-                      src="fotos/whatsapp-2026-12-15/foto-26.jpeg"
+                      src="fotos/otimizadas/foto-26.webp"
                       alt="Queda d'água cercada por pedras e mata verde na fazenda do Chalé da Serra"
                       width="1600"
                       height="1069"
@@ -3117,7 +3123,7 @@
                 <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Pesqueiro">
                   <div class="galeria-slide">
                     <img
-                      src="fotos/whatsapp-2026-12-15/foto-27.jpeg"
+                      src="fotos/otimizadas/foto-27.webp"
                       alt="Açude tranquilo do pesqueiro da fazenda cercado por pasto e mata"
                       width="1600"
                       height="1069"
@@ -3127,7 +3133,7 @@
                   </div>
                   <div class="galeria-slide">
                     <img
-                      src="fotos/baixadas/299683365.jpg"
+                      src="fotos/otimizadas/299683365.webp"
                       alt="Adulto e criança pescando na margem do pesqueiro da fazenda"
                       width="576"
                       height="768"
@@ -3163,7 +3169,7 @@
                 <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Cavalos">
                   <div class="galeria-slide">
                     <img
-                      src="fotos/whatsapp-2026-12-15/foto-31.jpeg"
+                      src="fotos/otimizadas/foto-31.webp"
                       alt="Cavalos no pasto verde da Pousada Chalé da Serra"
                       width="1600"
                       height="1069"
@@ -3173,7 +3179,7 @@
                   </div>
                   <div class="galeria-slide">
                     <img
-                      src="fotos/baixadas/668650996.jpg"
+                      src="fotos/otimizadas/668650996.webp"
                       alt="Cavalos selados junto à cerca branca no pasto da Pousada Chalé da Serra"
                       width="576"
                       height="768"
@@ -3209,7 +3215,7 @@
               <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
                 <div class="fazenda-foto-parallax js-foto-parallax">
                   <img
-                    src="fotos/baixadas/905876481.jpg"
+                    src="fotos/otimizadas/905876481.webp"
                     alt="Varanda coberta com telhado de barro, churrasqueira, bancada de ladrilho e mesa posta"
                     width="576"
                     height="768"
@@ -3231,7 +3237,7 @@
               <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
                 <div class="fazenda-foto-parallax js-foto-parallax">
                   <img
-                    src="fotos/whatsapp-2026-12-15/foto-07.jpeg"
+                    src="fotos/otimizadas/foto-07.webp"
                     alt="Área coberta de jogos com fliperama e mesa de sinuca na varanda da pousada"
                     width="897"
                     height="1600"
@@ -3318,12 +3324,12 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Chalé de alvenaria com lareira">
-                <div class="galeria-slide"><img src="fotos/baixadas/429120359.jpg" alt="Fachada dos chalés de tijolinho à vista com telhado de barro ao pé da encosta verde" width="1024" height="461" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/298729607.jpg" alt="Interior do chalé de alvenaria com parede de tijolinho e cama de casal" width="1024" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/420854993.jpg" alt="Detalhe interno do chalé de alvenaria em tijolinho" width="640" height="625" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/423379336.jpg" alt="Cama de casal e parede de tijolinho no chalé de alvenaria" width="640" height="626" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/whatsapp-2026-12-15/foto-15.jpeg" alt="Fachada lateral dos chalés de tijolinho amarelo" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/441778532.jpg" alt="Outro ângulo do chalé de alvenaria em tijolinho" width="354" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/429120359.webp" alt="Fachada dos chalés de tijolinho à vista com telhado de barro ao pé da encosta verde" width="1024" height="461" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/298729607.webp" alt="Interior do chalé de alvenaria com parede de tijolinho e cama de casal" width="1024" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/420854993.webp" alt="Detalhe interno do chalé de alvenaria em tijolinho" width="640" height="625" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/423379336.webp" alt="Cama de casal e parede de tijolinho no chalé de alvenaria" width="640" height="626" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-15.webp" alt="Fachada lateral dos chalés de tijolinho amarelo" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/441778532.webp" alt="Outro ângulo do chalé de alvenaria em tijolinho" width="354" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3353,13 +3359,13 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Chalé de madeira">
-                <div class="galeria-slide"><img src="fotos/baixadas/608122603.jpg" alt="Fachada triangular em madeira do chalé da pousada" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/whatsapp-2026-12-15/foto-06.jpeg" alt="Vista externa e entorno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/whatsapp-2026-12-15/foto-01.jpeg" alt="Interior em madeira do chalé de casal" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/whatsapp-2026-12-15/foto-02.jpeg" alt="Cama de casal no chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/whatsapp-2026-12-15/foto-04.jpeg" alt="Detalhe interno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/608124109.jpg" alt="Interior revestido em madeira do chalé com cama de casal e acesso ao banheiro" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/608123397.jpg" alt="Banheiro privativo do chalé de madeira" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/608122603.webp" alt="Fachada triangular em madeira do chalé da pousada" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-06.webp" alt="Vista externa e entorno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-01.webp" alt="Interior em madeira do chalé de casal" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-02.webp" alt="Cama de casal no chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-04.webp" alt="Detalhe interno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/608124109.webp" alt="Interior revestido em madeira do chalé com cama de casal e acesso ao banheiro" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/608123397.webp" alt="Banheiro privativo do chalé de madeira" width="431" height="768" loading="lazy" decoding="async" style="object-position: center top;" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3389,8 +3395,8 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Quartos redondos">
-                <div class="galeria-slide"><img src="fotos/baixadas/298708538.jpg" alt="Quarto redondo com cama e beliche em madeira maciça" width="1024" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/423379277.jpg" alt="Outro ângulo do quarto redondo com cama e beliche" width="1024" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/298708538.webp" alt="Quarto redondo com cama e beliche em madeira maciça" width="1024" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/423379277.webp" alt="Outro ângulo do quarto redondo com cama e beliche" width="1024" height="768" loading="lazy" decoding="async" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3419,8 +3425,8 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Quarto família">
-                <div class="galeria-slide"><img src="fotos/baixadas/180262678.jpg" alt="Quarto família com quatro camas de solteiro alinhadas" width="1024" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/423382972.jpg" alt="Outro ângulo do quarto família na Pousada Chalé da Serra" width="1024" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/180262678.webp" alt="Quarto família com quatro camas de solteiro alinhadas" width="1024" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/423382972.webp" alt="Outro ângulo do quarto família na Pousada Chalé da Serra" width="1024" height="768" loading="lazy" decoding="async" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3450,7 +3456,7 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Quarto triplo">
-                <div class="galeria-slide"><img src="fotos/baixadas/298727780.jpg" alt="Quarto triplo com três camas de solteiro e janela aberta para o verde" width="1024" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/298727780.webp" alt="Quarto triplo com três camas de solteiro e janela aberta para o verde" width="1024" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
               </div>
             </div>
             <div class="chale-meta revelar">
@@ -3477,9 +3483,9 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Cabanas de madeira para camping">
-                <div class="galeria-slide"><img src="fotos/baixadas/905874654.jpg" alt="Cabanas triangulares de madeira com telhado verde para camping sob os eucaliptos" width="576" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/905892769.jpg" alt="Vista das cabanas de madeira para camping na área arborizada da fazenda" width="576" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide"><img src="fotos/baixadas/905876264.jpg" alt="Área externa junto às cabanas de camping da Pousada Chalé da Serra" width="576" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905874654.webp" alt="Cabanas triangulares de madeira com telhado verde para camping sob os eucaliptos" width="576" height="768" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905892769.webp" alt="Vista das cabanas de madeira para camping na área arborizada da fazenda" width="576" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905876264.webp" alt="Área externa junto às cabanas de camping da Pousada Chalé da Serra" width="576" height="768" loading="lazy" decoding="async" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3548,33 +3554,33 @@
           </div>
 
           <div class="faixa-galeria-trilha" id="faixaGaleriaTrilha" tabindex="0" role="region" aria-label="Carrossel de fotos da fazenda">
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-20.jpeg" alt="Pôneis no pasto da Pousada Chalé da Serra" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-21.jpeg" alt="Cavalo branco junto ao açude da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-28.jpeg" alt="Pôneis no pasto verde da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-19.jpeg" alt="Cachorro da fazenda na cachoeira" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-39.jpeg" alt="Cachoeira da fazenda em meio à mata" width="867" height="1156" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-18.jpeg" alt="Gado descansando no pasto da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-10.jpeg" alt="Mesa de sinuca na varanda de jogos da pousada" width="897" height="1600" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-09.jpeg" alt="Varanda de jogos da Pousada Chalé da Serra" width="897" height="1600" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-08.jpeg" alt="Cozinha compartilhada disponível para os hóspedes" width="897" height="1600" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/baixadas/668658460.jpg" alt="Mesa de pebolim na varanda da pousada" width="431" height="768" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/baixadas/298709144.jpg" alt="Criança com pônei na fazenda do Chalé da Serra" width="432" height="768" loading="lazy" decoding="async" /></div>
-            <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-34.jpeg" alt="Açude da fazenda cercado pela serra" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-20.webp" alt="Pôneis no pasto da Pousada Chalé da Serra" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-21.webp" alt="Cavalo branco junto ao açude da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-28.webp" alt="Pôneis no pasto verde da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-19.webp" alt="Cachorro da fazenda na cachoeira" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-39.webp" alt="Cachoeira da fazenda em meio à mata" width="867" height="1156" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-18.webp" alt="Gado descansando no pasto da fazenda" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-10.webp" alt="Mesa de sinuca na varanda de jogos da pousada" width="897" height="1600" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-09.webp" alt="Varanda de jogos da Pousada Chalé da Serra" width="897" height="1600" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-08.webp" alt="Cozinha compartilhada disponível para os hóspedes" width="897" height="1600" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/668658460.webp" alt="Mesa de pebolim na varanda da pousada" width="431" height="768" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/298709144.webp" alt="Criança com pônei na fazenda do Chalé da Serra" width="432" height="768" loading="lazy" decoding="async" /></div>
+            <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-34.webp" alt="Açude da fazenda cercado pela serra" width="1600" height="1069" loading="lazy" decoding="async" /></div>
 
             <!-- Duplicata para loop contínuo do carrossel -->
             <div class="faixa-grupo-clone" aria-hidden="true">
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-20.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-21.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-28.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-19.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-39.jpeg" alt="" width="867" height="1156" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-18.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-10.jpeg" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-09.jpeg" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-08.jpeg" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/baixadas/668658460.jpg" alt="" width="431" height="768" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/baixadas/298709144.jpg" alt="" width="432" height="768" loading="lazy" decoding="async" /></div>
-              <div class="faixa-galeria-item"><img src="fotos/whatsapp-2026-12-15/foto-34.jpeg" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-20.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-21.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-28.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-19.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-39.webp" alt="" width="867" height="1156" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-18.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-10.webp" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-09.webp" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-08.webp" alt="" width="897" height="1600" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/668658460.webp" alt="" width="431" height="768" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/298709144.webp" alt="" width="432" height="768" loading="lazy" decoding="async" /></div>
+              <div class="faixa-galeria-item"><img src="fotos/otimizadas/foto-34.webp" alt="" width="1600" height="1069" loading="lazy" decoding="async" /></div>
             </div>
           </div>
         </div>
@@ -3877,7 +3883,7 @@
             <!-- CONFIRMAR fachada -->
             <figure class="mapa-fachada-card revelar">
               <img
-                src="fotos/baixadas/286420097.jpg"
+                src="fotos/otimizadas/286420097.webp"
                 alt="Fachada de entrada da Pousada Chalé da Serra na estrada de Ibitipoca"
                 width="1024"
                 height="768"
@@ -4059,7 +4065,7 @@
       <!-- BLOCO 3: FECHO DE TELA CHEIA ESPELHANDO O HERO + RODAPÉ MÍNIMO -->
       <div class="contato-escura fundo-escuro">
         <img
-          src="fotos/whatsapp-2026-12-15/foto-37.jpeg"
+          src="fotos/otimizadas/foto-37.webp"
           alt="Açude ao pôr do sol na fazenda do Chalé da Serra"
           class="contato-bg-img"
           id="contatoBgImg"
@@ -4094,7 +4100,7 @@
           <footer class="rodape-minimo">
             <div class="rodape-topo">
               <img
-                src="fotos/logo-chale-da-serra.jpg"
+                src="fotos/otimizadas/logo-chale-da-serra.webp"
                 alt="Logo da Pousada Chalé da Serra"
                 class="rodape-logo"
                 width="225"
@@ -4276,6 +4282,15 @@
       let mouseAtualX = 0;
       let mouseAtualY = 0;
       let rafAtivo = false;
+      let cachedVh = window.innerHeight || 800;
+      let cachedHeroH = (heroEl && heroEl.offsetHeight) || cachedVh;
+      let cachedDocMax = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+
+      function atualizarDimensoes() {
+        cachedVh = window.innerHeight || 800;
+        cachedHeroH = (heroEl && heroEl.offsetHeight) || cachedVh;
+        cachedDocMax = Math.max(1, document.documentElement.scrollHeight - cachedVh);
+      }
 
       function isDesktopFine() {
         return window.innerWidth >= 900 && window.matchMedia('(pointer: fine)').matches;
@@ -4284,13 +4299,13 @@
       function atualizarMovimento() {
         rafAtivo = false;
         const y = window.scrollY || 0;
-        const vh = window.innerHeight || 800;
+        const vh = cachedVh;
         const desktop = window.innerWidth >= 900;
 
         if (header) header.classList.toggle('is-scrolled', y > 60);
 
         if (heroEl && typeof atualizarBarraMobile === 'function') {
-          const passouHero = y >= (heroEl.offsetHeight || vh) * 0.85;
+          const passouHero = y >= cachedHeroH * 0.85;
           if (heroVisivel === passouHero) {
             heroVisivel = !passouHero;
             atualizarBarraMobile();
@@ -4301,15 +4316,14 @@
 
         // Barra de progresso de rolagem no topo (GPU transform scaleX)
         if (scrollProgress) {
-          const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
-          const pct = Math.max(0, Math.min(1, y / docMax));
+          const pct = Math.max(0, Math.min(1, y / cachedDocMax));
           scrollProgress.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         }
 
         // Parallax + cortina do Hero apenas no desktop (>= 900px) para evitar bug de camada na primeira rolagem do mobile
         if (heroEl && heroParallax && heroContent) {
           if (desktop) {
-            const heroH = heroEl.offsetHeight || vh;
+            const heroH = cachedHeroH;
             const scrollClamp = Math.max(0, Math.min(y, heroH));
             const heroProg = scrollClamp / Math.max(1, heroH);
 
@@ -4403,7 +4417,8 @@
       }
 
       window.addEventListener('scroll', agendarFrame, { passive: true });
-      window.addEventListener('resize', agendarFrame, { passive: true });
+      window.addEventListener('resize', () => { atualizarDimensoes(); agendarFrame(); }, { passive: true });
+      window.addEventListener('load', () => { atualizarDimensoes(); agendarFrame(); }, { once: true });
 
       if (!reduzMovimento && heroEl) {
         heroEl.addEventListener('pointermove', (e) => {
@@ -4537,21 +4552,29 @@
           }
         });
 
-        // Fallback de segurança após 2500ms do carregamento e em rolagem rápida
+        // Fallback de segurança após 2500ms do carregamento e em rolagem rápida (auto-remove ao revelar tudo)
         window.setTimeout(verificarFallbackViewport, 2500);
-        window.addEventListener('scroll', () => {
-          const vh = window.innerHeight || 800;
-          paisFoto.forEach((pai) => {
+        let pendentes = Array.from(paisFoto);
+        function onScrollFallback() {
+          if (!pendentes.length) {
+            window.removeEventListener('scroll', onScrollFallback);
+            return;
+          }
+          const vh = cachedVh;
+          pendentes = pendentes.filter((pai) => {
             const foto = pai.querySelector('.revelar-foto');
             const jaVisivel = foto ? foto.classList.contains('is-visible') : pai.classList.contains('is-visible');
-            if (jaVisivel) return;
+            if (jaVisivel) return false;
             const rect = pai.getBoundingClientRect();
             if (rect.top < 0 || rect.top < vh * 0.88) {
               revelarElemento(pai);
               obsBlocos.unobserve(pai);
+              return false;
             }
+            return true;
           });
-        }, { passive: true });
+        }
+        window.addEventListener('scroll', onScrollFallback, { passive: true });
       }
 
       // 6. Galerias horizontais CSS scroll-snap (setas no desktop, contador 1/N e teclado)
@@ -4617,9 +4640,24 @@
         let inicioX = 0;
         let inicioScroll = 0;
         let timerRetomar = null;
-        let faixaVisivel = true;
+        let faixaVisivel = false;
         let ultimoTempo = 0;
         let posFloat = faixaTrilha.scrollLeft || 0;
+        let faixaRafId = 0;
+
+        function iniciarLoopFaixa() {
+          if (faixaRafId || !faixaVisivel || pausadoHover || pausadoToque || arrastandoMouse || document.hidden) return;
+          ultimoTempo = 0;
+          faixaRafId = requestAnimationFrame(loopFaixa);
+        }
+
+        function pararLoopFaixa() {
+          if (faixaRafId) {
+            cancelAnimationFrame(faixaRafId);
+            faixaRafId = 0;
+          }
+          ultimoTempo = 0;
+        }
 
         function normalizarLoop() {
           const metade = faixaTrilha.scrollWidth / 2;
@@ -4637,21 +4675,29 @@
           timerRetomar = window.setTimeout(() => {
             pausadoToque = false;
             normalizarLoop();
-            ultimoTempo = 0;
+            iniciarLoopFaixa();
           }, ms);
         }
 
         if ('IntersectionObserver' in window) {
           const obsFaixa = new IntersectionObserver((entries) => {
             faixaVisivel = entries[0].isIntersecting;
-            if (faixaVisivel) posFloat = faixaTrilha.scrollLeft;
-            ultimoTempo = 0;
+            if (faixaVisivel) {
+              posFloat = faixaTrilha.scrollLeft;
+              iniciarLoopFaixa();
+            } else {
+              pararLoopFaixa();
+            }
           }, { threshold: 0.01 });
           obsFaixa.observe(faixaTrilha);
+        } else {
+          faixaVisivel = true;
+          iniciarLoopFaixa();
         }
 
         function moverFaixa(dir) {
           pausadoToque = true;
+          pararLoopFaixa();
           const passo = Math.max(280, Math.round(faixaTrilha.clientWidth * 0.72));
           faixaTrilha.scrollBy({ left: dir * passo, behavior: 'smooth' });
           agendarRetomada(450);
@@ -4665,8 +4711,8 @@
           else if (e.key === 'ArrowLeft') { e.preventDefault(); moverFaixa(-1); }
         });
 
-        // Hover / foco pausa, mas arrastar com o mouse ou rolar acelera livremente
-        faixaTrilha.addEventListener('mouseenter', () => { pausadoHover = true; });
+        // Hover / foco pausa (zera CPU), arrastar com o mouse ou rolar acelera livremente
+        faixaTrilha.addEventListener('mouseenter', () => { pausadoHover = true; pararLoopFaixa(); });
         faixaTrilha.addEventListener('mouseleave', () => {
           pausadoHover = false;
           if (arrastandoMouse) {
@@ -4674,13 +4720,14 @@
             faixaTrilha.classList.remove('is-dragging');
           }
           normalizarLoop();
-          ultimoTempo = 0;
+          iniciarLoopFaixa();
         });
-        faixaTrilha.addEventListener('focusin', () => { pausadoHover = true; });
-        faixaTrilha.addEventListener('focusout', () => { pausadoHover = false; normalizarLoop(); ultimoTempo = 0; });
+        faixaTrilha.addEventListener('focusin', () => { pausadoHover = true; pararLoopFaixa(); });
+        faixaTrilha.addEventListener('focusout', () => { pausadoHover = false; normalizarLoop(); iniciarLoopFaixa(); });
 
         // Arraste com mouse no desktop para acelerar a rolagem
         faixaTrilha.addEventListener('pointerdown', (e) => {
+          pararLoopFaixa();
           if (e.pointerType === 'mouse') {
             arrastandoMouse = true;
             inicioX = e.clientX;
@@ -4704,13 +4751,14 @@
             arrastandoMouse = false;
             faixaTrilha.classList.remove('is-dragging');
             normalizarLoop();
-            ultimoTempo = 0;
+            iniciarLoopFaixa();
           }
         }, { passive: true });
 
         // Toque no celular: preserva inércia do deslize do dedo e retoma o autoplay depois
         faixaTrilha.addEventListener('touchstart', () => {
           pausadoToque = true;
+          pararLoopFaixa();
           if (timerRetomar) window.clearTimeout(timerRetomar);
         }, { passive: true });
 
@@ -4725,28 +4773,31 @@
           }
         }, { passive: true });
 
-        document.addEventListener('visibilitychange', () => { ultimoTempo = 0; });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) pararLoopFaixa();
+          else iniciarLoopFaixa();
+        });
 
         function loopFaixa(agora) {
-          if (faixaVisivel && !pausadoHover && !pausadoToque && !arrastandoMouse && !document.hidden) {
-            if (ultimoTempo) {
-              const dt = Math.min(0.05, (agora - ultimoTempo) / 1000);
-              const metade = faixaTrilha.scrollWidth / 2;
-              if (metade > 0) {
-                posFloat += 42 * dt;
-                if (posFloat >= metade) posFloat -= metade;
-                faixaTrilha.scrollLeft = posFloat;
-              }
-            } else {
-              posFloat = faixaTrilha.scrollLeft;
-            }
-            ultimoTempo = agora;
-          } else {
+          faixaRafId = 0;
+          if (!faixaVisivel || pausadoHover || pausadoToque || arrastandoMouse || document.hidden) {
             ultimoTempo = 0;
+            return;
           }
-          requestAnimationFrame(loopFaixa);
+          if (ultimoTempo) {
+            const dt = Math.min(0.05, (agora - ultimoTempo) / 1000);
+            const metade = faixaTrilha.scrollWidth / 2;
+            if (metade > 0) {
+              posFloat += 42 * dt;
+              if (posFloat >= metade) posFloat -= metade;
+              faixaTrilha.scrollLeft = posFloat;
+            }
+          } else {
+            posFloat = faixaTrilha.scrollLeft;
+          }
+          ultimoTempo = agora;
+          faixaRafId = requestAnimationFrame(loopFaixa);
         }
-        requestAnimationFrame(loopFaixa);
       }
 
       // 8. Dobra 6: acordeão de dúvidas com apenas um <details> aberto por vez
