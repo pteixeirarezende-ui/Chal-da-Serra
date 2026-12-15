@@ -529,7 +529,9 @@
     }
 
     .header-nav a {
-      padding-block: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       position: relative;
     }
 
@@ -2642,8 +2644,8 @@
         top: 50%;
         z-index: 3;
         transform: translateY(-50%);
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1px solid rgba(247, 241, 227, 0.35);
         background-color: rgba(59, 14, 0, 0.72);
@@ -2670,8 +2672,8 @@
       }
 
       .faixa-galeria-btn {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1px solid rgba(247, 241, 227, 0.35);
         background-color: rgba(34, 56, 37, 0.75);
@@ -4232,11 +4234,19 @@
       //    + Hero parallax (scroll 0.18x foto, 0.06x conteúdo + pointermove ±10px desktop via rAF)
       //    + Morros + Dobra 2 (parallax interno -6%..+6%, números 7rem mais lentos, ponto na linha guia)
       const header = document.getElementById('siteHeader');
+      const barraMobile = document.getElementById('barraMobile');
       const scrollProgress = document.getElementById('scrollProgress');
       const heroEl = document.getElementById('hero');
       const heroCortina = document.getElementById('heroCortina');
       const heroParallax = document.getElementById('heroParallax');
       const heroContent = document.getElementById('heroContent');
+      let heroVisivel = true;
+      let contatoVisivel = false;
+
+      function atualizarBarraMobile() {
+        if (!barraMobile) return;
+        barraMobile.classList.toggle('is-visible', !heroVisivel && !contatoVisivel);
+      }
       const morros = document.querySelectorAll('.morro-layer');
       const fotosParallax = document.querySelectorAll('.js-foto-parallax');
       const numsParallax = document.querySelectorAll('.js-num-parallax');
@@ -4261,6 +4271,14 @@
         const desktop = window.innerWidth >= 900;
 
         if (header) header.classList.toggle('is-scrolled', y > 60);
+
+        if (heroEl && typeof atualizarBarraMobile === 'function') {
+          const passouHero = y >= (heroEl.offsetHeight || vh) * 0.85;
+          if (heroVisivel === passouHero) {
+            heroVisivel = !passouHero;
+            atualizarBarraMobile();
+          }
+        }
 
         if (reduzMovimento) return;
 
@@ -4384,24 +4402,8 @@
 
       atualizarMovimento();
 
-      // 3. Barra fixa mobile: aparece só depois que o hero sai da tela e some na dobra final de contato
-      const hero = document.getElementById('hero');
-      const barraMobile = document.getElementById('barraMobile');
-      let heroVisivel = true;
-      let contatoVisivel = false;
-
-      function atualizarBarraMobile() {
-        if (!barraMobile) return;
-        barraMobile.classList.toggle('is-visible', !heroVisivel && !contatoVisivel);
-      }
-
-      if ('IntersectionObserver' in window && hero) {
-        const obsHero = new IntersectionObserver((entries) => {
-          heroVisivel = entries[0].isIntersecting;
-          atualizarBarraMobile();
-        }, { threshold: 0.05 });
-        obsHero.observe(hero);
-
+      // 3. Barra fixa mobile: some na dobra final de contato (#contato)
+      if ('IntersectionObserver' in window) {
         const dobraFinal = document.querySelector('[data-dobra-final], #contato');
         if (dobraFinal) {
           const obsFinal = new IntersectionObserver((entries) => {
@@ -4411,6 +4413,7 @@
           obsFinal.observe(dobraFinal);
         }
       }
+      atualizarBarraMobile();
 
       // 4. Contagem animada dos números da faixa de fatos
       const contadores = document.querySelectorAll('.js-contador');
