@@ -4,7 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Chalé da Serra Ibitipoca — Pousada Fazenda e Pesqueiro</title>
-  <meta name="description" content="Pousada fazenda e pesqueiro a 12 km do Parque Estadual do Ibitipoca. Chalés de madeira, cavalos, pesqueiro e restaurante caseiro. Reserve pelo WhatsApp." />
+  <meta name="description" content="Pousada fazenda e pesqueiro na estrada de Ibitipoca. Chalés, quartos, camping, cavalos, pesqueiro e restaurante caseiro. Reserve pelo WhatsApp." />
+  <meta name="theme-color" content="#561500" />
+  <meta property="og:title" content="Chalé da Serra Ibitipoca — Pousada Fazenda e Pesqueiro" />
+  <meta property="og:description" content="Chalés, quartos e camping, pesqueiro, cavalos e comida caseira. Trilha de manhã, roça à tarde." />
+  <meta property="og:image" content="../fotos/baixadas/330084422.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <!-- <link rel="canonical" href="https://EXEMPLO/" /> -->
+
+  <!-- JSON-LD LodgingBusiness (sem aggregateRating, preço, endereço completo nem geo até confirmação) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "Chalé da Serra",
+      "telephone": "+55 32 99914-3318",
+      "sameAs": [
+        "https://www.instagram.com/chaledaserraibitipoca/"
+      ]
+    }
+  </script>
 
   <!-- Tipografia do Design System: Fraunces + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,8 +94,8 @@
       background-color: var(--creme);
       color: var(--marrom);
       font-family: var(--font-texto);
-      font-size: 1rem;
-      line-height: 1.55;
+      font-size: 1.0625rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
@@ -124,34 +144,32 @@
       padding-inline: var(--sp-4);
     }
 
-    /* Marcação .confirmar invisível por padrão; visível só quando <body> tiver .modo-revisao */
-    .confirmar {
+    /* .confirmar esconde blocos pendentes fora do modo-revisao; .confirmar-valor mantém números visíveis */
+    body:not(.modo-revisao) .confirmar {
+      display: none !important;
+    }
+
+    .confirmar-valor {
       background: transparent;
       border: 0;
       padding: 0;
       color: inherit;
     }
 
-    body.modo-revisao .confirmar {
+    body.modo-revisao .confirmar,
+    body.modo-revisao .confirmar-valor {
       background-color: var(--creme-sol);
       color: var(--marrom);
       border: 1.5px dashed var(--marrom);
       border-radius: 4px;
       padding: 0.1em 0.42em;
-      display: inline-block;
       line-height: 1.3;
       text-shadow: none;
     }
 
-    .so-revisao {
-      display: none;
-    }
-
-    body.modo-revisao .so-revisao {
-      display: inline-block;
-    }
-
-    body.modo-revisao p.so-revisao {
+    body.modo-revisao span.confirmar,
+    body.modo-revisao a.confirmar,
+    body.modo-revisao .confirmar-valor {
       display: inline-block;
     }
 
@@ -168,7 +186,7 @@
       border-radius: var(--raio-curto);
       border: 1.5px solid transparent;
       font-family: var(--font-texto);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       line-height: 1.1;
       text-align: center;
@@ -488,7 +506,7 @@
     .header-cta {
       min-height: 48px;
       padding: 0.65rem 1.05rem;
-      font-size: 0.875rem;
+      font-size: 1rem;
     }
 
     .site-header:not(.is-scrolled) .header-cta {
@@ -609,7 +627,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -714,9 +732,9 @@
 
     .hero-prova {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.9375rem;
       font-weight: 500;
-      color: rgba(247, 241, 227, 0.85);
+      color: rgba(247, 241, 227, 0.88);
     }
 
     /* Entrada sequencial após a abertura do arco (1400ms) */
@@ -838,8 +856,8 @@
     }
 
     .fato-legenda {
-      font-size: 0.875rem;
-      line-height: 1.35;
+      font-size: 0.9375rem;
+      line-height: 1.4;
       color: var(--marrom-suave);
     }
 
@@ -856,7 +874,7 @@
 
     .fazenda-chapeu {
       margin: 0 0 var(--sp-2);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1019,7 +1037,7 @@
     .fazenda-bloco h3 {
       font-family: var(--font-titulo);
       font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: clamp(1.45rem, 5.5vw, 2.15rem);
+      font-size: clamp(1.57rem, 5.9vw, 2.32rem);
       font-weight: 400;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -1029,7 +1047,7 @@
 
     .fazenda-bloco p {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.0625rem;
       line-height: 1.6;
       color: var(--marrom-suave);
       max-width: 42ch;
@@ -1097,7 +1115,7 @@
 
     .chales-chapeu {
       margin: 0 0 var(--sp-2);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1133,6 +1151,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      height: 100%;
     }
 
     .chale-foto {
@@ -1179,7 +1198,7 @@
     .chale-item h3 {
       font-family: var(--font-titulo);
       font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: clamp(1.35rem, 5.2vw, 1.75rem);
+      font-size: clamp(1.46rem, 5.6vw, 1.89rem);
       font-weight: 400;
       line-height: 1.2;
       letter-spacing: -0.015em;
@@ -1195,18 +1214,32 @@
 
     .chale-linha {
       margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.55;
+      font-size: 1.0625rem;
+      line-height: 1.6;
       color: rgba(247, 241, 227, 0.88);
       max-width: 54ch;
     }
 
-    .btn-ver-dentro {
-      margin-top: var(--sp-3);
+    .chale-acoes {
+      margin-top: auto;
+      padding-top: var(--sp-4);
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-ver-dentro,
+    .btn-chale-wa {
       min-height: 48px;
       padding: 0.6rem 1.05rem;
-      font-size: 0.875rem;
+      font-size: 1rem;
       cursor: pointer;
+    }
+
+    .camping-texto .btn-chale-wa {
+      margin-top: var(--sp-3);
     }
 
     /* Bloco Camping (separado, menor, depois dos quartos/chalés) */
@@ -1249,7 +1282,7 @@
 
     .camping-chapeu {
       margin: 0;
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1259,7 +1292,7 @@
     .camping-texto h3 {
       font-family: var(--font-titulo);
       font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: clamp(1.3rem, 4.8vw, 1.65rem);
+      font-size: clamp(1.4rem, 5.2vw, 1.78rem);
       font-weight: 400;
       line-height: 1.2;
       color: var(--creme);
@@ -1268,8 +1301,8 @@
 
     .camping-texto p {
       margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.58;
+      font-size: 1.0625rem;
+      line-height: 1.6;
       color: rgba(247, 241, 227, 0.88);
       max-width: 50ch;
     }
@@ -1313,425 +1346,30 @@
       border-bottom: 0;
     }
 
-    /* ==========================================================================
-       9B. DOBRA 4: UM DIA AQUI (#um-dia) — TRANSIÇÃO VERDE -> CREME-SOL + CLIMA
-       ========================================================================== */
-    .transicao-verde-creme {
-      position: relative;
-      height: 200px;
-      width: 100%;
-      overflow: hidden;
-      margin-top: -1px;
-      margin-bottom: -1px;
-      background: linear-gradient(
-        180deg,
-        #2F4A33 0%,
-        #537054 34%,
-        #9EB39C 66%,
-        #FBF4D4 100%
-      );
-      pointer-events: none;
-    }
-
-    .transicao-verde-creme svg {
-      position: absolute;
-      inset: 0;
-      left: -20px;
-      width: calc(100% + 40px);
-      max-width: none;
-      height: 100%;
-      display: block;
-    }
-
-    .transicao-verde-creme .morro-base-um-dia {
-      transition: fill 600ms var(--curva);
-    }
-
-    .transicao-verde-creme.modo-chuva .morro-base-um-dia {
-      fill: #E4DFC8;
-    }
-
-    .secao-um-dia {
-      position: relative;
-      background-color: var(--creme-sol);
-      color: var(--marrom);
-      padding-block: var(--sp-10) var(--sp-16);
-      transition: background-color 600ms var(--curva);
-      overflow-x: clip;
-    }
-
-    .secao-um-dia::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(201, 211, 196, 0.25) 0%,
-        rgba(201, 211, 196, 0) 48%
-      );
-      opacity: 0;
-      transition: opacity 600ms var(--curva);
-    }
-
-    .secao-um-dia.modo-chuva {
-      background-color: var(--areia-roca);
-    }
-
-    .secao-um-dia.modo-chuva::before {
-      opacity: 1;
-    }
-
-    .secao-um-dia > .container {
-      position: relative;
-      z-index: 1;
-    }
-
-    .um-dia-cabecalho {
-      margin-bottom: var(--sp-6);
-    }
-
-    .um-dia-chapeu {
-      margin: 0 0 var(--sp-2);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amarelo-escuro);
-    }
-
-    .um-dia-titulo {
-      font-family: var(--font-titulo);
-      font-variation-settings: "SOFT" 60, "WONK" 0;
-      font-size: clamp(1.95rem, 7.6vw, 3.2rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--marrom);
-      max-width: 20ch;
-      margin: 0 0 var(--sp-3);
-    }
-
-    .um-dia-subtitulo {
+    /* Regras da casa (4 chips na Dobra 3, após Para todos, mínimo 14px) */
+    .regras-casa-lista {
+      list-style: none;
       margin: 0;
-      font-size: clamp(1rem, 2.4vw, 1.125rem);
-      line-height: 1.5;
-      color: var(--marrom-suave);
-    }
-
-    /* Seletor Sol / Chuva (segmented control acessível, >= 48px) */
-    .clima-seletor {
-      display: inline-flex;
+      padding: 0;
+      display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: var(--sp-8);
     }
 
-    .clima-tab {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      min-height: 48px;
-      padding: 0.65rem 1.2rem;
-      border-radius: var(--raio-foto);
-      border: 1px solid var(--marrom);
-      background-color: transparent;
-      color: var(--marrom);
-      font-family: var(--font-texto);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 240ms var(--curva), color 240ms var(--curva), transform 200ms var(--curva);
-    }
-
-    .clima-tab:hover {
-      transform: translateY(-1px);
-    }
-
-    .clima-tab.is-active,
-    .clima-tab[aria-selected="true"] {
-      background-color: var(--marrom);
-      color: var(--creme);
-    }
-
-    /* Linha do tempo SVG (horizontal no desktop, vertical no mobile) */
-    .um-dia-timeline-wrap {
-      position: relative;
-      padding-left: 1.65rem;
-    }
-
-    .um-dia-linha-mobile {
-      position: absolute;
-      left: 6px;
-      top: 12px;
-      bottom: 12px;
-      width: 2px;
-      background-color: var(--linha-marrom);
-      pointer-events: none;
-    }
-
-    .um-dia-ponto-mobile {
-      position: absolute;
-      left: 50%;
-      top: 0%;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--amarelo-escuro);
-      box-shadow: 0 0 0 4px var(--creme-sol);
-      transform: translate(-50%, -50%);
-      transition: box-shadow 600ms var(--curva);
-      will-change: top;
-    }
-
-    .secao-um-dia.modo-chuva .um-dia-ponto-mobile {
-      box-shadow: 0 0 0 4px var(--areia-roca);
-    }
-
-    .um-dia-linha-desktop {
-      display: none;
-    }
-
-    .um-dia-grade {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--sp-10);
-    }
-
-    /* Cartão de momento (sem clip-path; entrada opacity 0->1 + translateY 24px->0 escalonada 120ms) */
-    .dia-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .js-ready .dia-card {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 700ms var(--curva), transform 700ms var(--curva);
-    }
-
-    .js-ready .dia-card[data-ordem="1"] { transition-delay: 0ms; }
-    .js-ready .dia-card[data-ordem="2"] { transition-delay: 120ms; }
-    .js-ready .dia-card[data-ordem="3"] { transition-delay: 240ms; }
-
-    .js-ready .dia-card.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .dia-modos {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--sp-6);
-    }
-
-    .dia-modo-painel {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    /* Com JS: ambos os modos ocupam a mesma célula do grid -> zero salto de altura */
-    .js-ready .dia-modos {
-      gap: 0;
-    }
-
-    .js-ready .dia-modo-painel {
-      grid-area: 1 / 1;
-      transition: opacity 400ms var(--curva), transform 400ms var(--curva), visibility 400ms;
-    }
-
-    .js-ready .dia-modo-painel[aria-hidden="true"] {
-      opacity: 0;
-      transform: translateY(12px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .js-ready .dia-modo-painel[aria-hidden="false"] {
-      opacity: 1;
-      transform: translateY(0);
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .dia-nojs-rotulo {
-      display: inline-block;
-      margin: 0 0 var(--sp-2);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--verde);
-    }
-
-    .js-ready .dia-nojs-rotulo {
-      display: none;
-    }
-
-    .dia-foto {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: var(--raio-foto);
-      overflow: hidden;
-      background-color: var(--areia-roca);
-      margin-bottom: var(--sp-4);
-    }
-
-    .dia-foto-parallax {
-      width: 100%;
-      height: 100%;
-      will-change: transform;
-    }
-
-    .dia-foto img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 900ms var(--curva);
-    }
-
-    .js-ready .dia-card:not(.is-visible) .dia-foto img {
-      transform: scale(1.08);
-    }
-
-    .js-ready .dia-card.is-visible .dia-foto img {
-      transform: scale(1);
-    }
-
-    .dia-card.is-visible .dia-foto:hover img {
-      transform: scale(1.03);
-      transition-duration: 550ms;
-    }
-
-    .dia-horario {
-      font-family: var(--font-titulo);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.1rem;
-      line-height: 1.1;
-      color: var(--amarelo-escuro);
-      margin-bottom: 0.35rem;
-    }
-
-    .dia-card h3 {
-      font-family: var(--font-titulo);
-      font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: clamp(1.3rem, 4.8vw, 1.55rem);
-      font-weight: 400;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      color: var(--marrom);
-      margin: 0 0 0.45rem;
-    }
-
-    .dia-card p {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.58;
-      color: var(--marrom-suave);
-    }
-
-    .dia-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: var(--sp-3);
-      list-style: none;
-      padding: 0;
-    }
-
-    .dia-chips li {
-      font-size: 0.78rem;
+    .regras-casa-lista li {
+      font-size: 0.875rem;
       font-weight: 600;
-      line-height: 1;
-      color: var(--marrom);
-      background-color: var(--areia-roca);
-      border: 1px solid rgba(86, 21, 0, 0.12);
-      border-radius: var(--raio-curto);
-      padding: 0.42rem 0.65rem;
-      transition: background-color 600ms var(--curva);
-    }
-
-    .secao-um-dia.modo-chuva .dia-chips li {
-      background-color: var(--creme);
-    }
-
-    /* Bloco final da Dobra 4 */
-    .um-dia-final {
-      margin-top: var(--sp-12);
-      padding-top: var(--sp-8);
-      border-top: 1px solid var(--linha-marrom);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--sp-4);
-    }
-
-    .um-dia-final-frase {
-      margin: 0;
-      font-family: var(--font-titulo);
-      font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: clamp(1.35rem, 5vw, 1.6rem);
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      color: var(--marrom);
-      max-width: 30ch;
-    }
-
-    .um-dia-cta {
-      background-color: var(--amarelo);
-      color: var(--marrom);
-      border-color: var(--amarelo);
-      box-shadow: 0 10px 24px -10px rgba(86, 21, 0, 0.32);
-    }
-
-    .um-dia-cta:hover {
-      background-color: var(--marrom);
-      border-color: var(--marrom);
+      line-height: 1.2;
       color: var(--creme);
-    }
-
-    .um-dia-nota-parque {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--marrom-suave);
+      background-color: rgba(247, 241, 227, 0.1);
+      border: 1px solid rgba(247, 241, 227, 0.24);
+      border-radius: var(--raio-curto);
+      padding: 0.45rem 0.75rem;
     }
 
     /* ==========================================================================
        9C. DOBRA 5: IBITIPOCA (#ibitipoca) — TRANSIÇÕES, CALENDÁRIO, TRILHAS, MAPA
        ========================================================================== */
-    .transicao-um-dia-ibitipoca {
-      position: relative;
-      height: 220px;
-      width: 100%;
-      overflow: hidden;
-      margin-top: -1px;
-      margin-bottom: -1px;
-      background-color: var(--creme-sol);
-      transition: background-color 600ms var(--curva);
-      pointer-events: none;
-    }
-
-    .transicao-um-dia-ibitipoca.modo-chuva {
-      background-color: var(--areia-roca);
-    }
-
-    .transicao-um-dia-ibitipoca svg {
-      position: absolute;
-      inset: 0;
-      left: -20px;
-      width: calc(100% + 40px);
-      max-width: none;
-      height: 100%;
-      display: block;
-    }
-
     .transicao-ibitipoca-saida {
       position: relative;
       height: 200px;
@@ -1760,9 +1398,15 @@
     }
 
     .secao-ibitipoca {
+      position: relative;
       background-color: var(--verde-escuro);
+      background-image: linear-gradient(180deg, #2F4A33 0px, #223825 140px);
+      background-repeat: no-repeat;
+      background-size: 100% 140px;
       color: var(--creme);
-      padding-block: var(--sp-10) var(--sp-16);
+      margin-top: -1px;
+      padding-top: calc(140px + var(--sp-6));
+      padding-bottom: var(--sp-16);
       overflow-x: clip;
     }
 
@@ -1772,7 +1416,7 @@
 
     .ibitipoca-chapeu {
       margin: 0 0 var(--sp-2);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1835,11 +1479,11 @@
     }
 
     .cal-tabela th {
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(247, 241, 227, 0.72);
+      color: rgba(247, 241, 227, 0.78);
       padding-bottom: 0.4rem;
       text-align: center;
     }
@@ -1887,36 +1531,35 @@
 
     .cal-dia {
       display: block;
-      font-size: 0.86rem;
+      font-size: 1rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .cal-mes {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      opacity: 0.72;
+      opacity: 0.78;
       margin-top: 1px;
     }
 
     .cal-x {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      color: rgba(247, 241, 227, 0.75);
+      color: rgba(247, 241, 227, 0.8);
       margin-left: 2px;
     }
 
     .cal-selo-fechado {
       display: block;
       margin-top: 2px;
-      font-size: 0.58rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: #F6E58D;
-      line-height: 1;
+      line-height: 1.05;
     }
 
     .cal-ponto-feriado {
@@ -1934,7 +1577,7 @@
       align-items: center;
       gap: 0.45rem 1.25rem;
       margin-top: var(--sp-3);
-      font-size: 0.84rem;
+      font-size: 0.9375rem;
       color: rgba(247, 241, 227, 0.85);
     }
 
@@ -1955,7 +1598,7 @@
 
     .cal-nota {
       margin: var(--sp-3) 0 0;
-      font-size: 0.84rem;
+      font-size: 0.9375rem;
       color: rgba(247, 241, 227, 0.78);
     }
 
@@ -1995,7 +1638,7 @@
     .ibi-card h4 {
       font-family: var(--font-titulo);
       font-variation-settings: "SOFT" 55, "WONK" 0;
-      font-size: 1.35rem;
+      font-size: 1.46rem;
       font-weight: 400;
       line-height: 1.2;
       color: var(--creme);
@@ -2004,14 +1647,14 @@
 
     .ibi-card p {
       margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.55;
+      font-size: 1.0625rem;
+      line-height: 1.6;
       color: rgba(247, 241, 227, 0.9);
     }
 
     .ibi-legenda-card {
-      font-size: 0.8rem;
-      color: rgba(247, 241, 227, 0.74);
+      font-size: 0.9375rem;
+      color: rgba(247, 241, 227, 0.78);
       margin-top: auto;
       padding-top: var(--sp-2);
     }
@@ -2024,15 +1667,15 @@
       background-color: rgba(247, 234, 76, 0.14);
       border: 1px solid rgba(247, 234, 76, 0.38);
       color: var(--amarelo);
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .ibi-nota-valores {
       margin: var(--sp-4) 0 0;
-      font-size: 0.86rem;
-      color: rgba(247, 241, 227, 0.82);
+      font-size: 0.9375rem;
+      color: rgba(247, 241, 227, 0.84);
     }
 
     /* Bloco 3: Ilustração SVG de linha em amarelo nas trilhas */
@@ -2064,6 +1707,48 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--amarelo);
+    }
+
+    /* Faixa "Na vila, depois da trilha." (2x2 mobile, 4 colunas desktop) */
+    .vila-grade {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-4);
+    }
+
+    .vila-item {
+      background-color: var(--verde);
+      border: 1px solid rgba(247, 241, 227, 0.12);
+      border-radius: var(--raio-foto);
+      padding: var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .vila-icone {
+      width: 32px;
+      height: 32px;
+      color: var(--amarelo);
+      margin-bottom: 0.2rem;
+    }
+
+    .vila-item h4 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: 1.15rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--creme);
+      margin: 0;
+    }
+
+    .vila-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: rgba(247, 241, 227, 0.88);
     }
 
     /* Bloco 4: Mapa SVG simples da estrada até a pousada */
@@ -2196,7 +1881,7 @@
     }
 
     .nota-legenda {
-      font-size: 0.84rem;
+      font-size: 0.9375rem;
       color: var(--marrom-suave);
     }
 
@@ -2266,9 +1951,9 @@
       gap: var(--sp-3);
       min-height: 48px;
       padding: 0.55rem 0;
-      font-size: 0.94rem;
+      font-size: 1.0625rem;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--marrom);
       cursor: pointer;
     }
@@ -2297,8 +1982,8 @@
 
     .faq-resposta {
       margin: 0 0 0.75rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: 1.55;
       color: var(--marrom-suave);
       max-width: 62ch;
     }
@@ -2375,8 +2060,8 @@
 
     .convite-micro {
       margin: 0;
-      font-size: 0.8rem;
-      color: rgba(247, 241, 227, 0.78);
+      font-size: 0.9375rem;
+      color: rgba(247, 241, 227, 0.82);
     }
 
     /* Rodapé mínimo dentro da mesma dobra */
@@ -2406,8 +2091,8 @@
 
     .rodape-endereco {
       margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 0.9375rem;
+      line-height: 1.4;
       color: rgba(247, 241, 227, 0.88);
     }
 
@@ -2429,7 +2114,7 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      font-size: 0.86rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       color: var(--amarelo);
       text-decoration: underline;
@@ -2442,8 +2127,8 @@
 
     .rodape-copy {
       margin: 0;
-      font-size: 0.78rem;
-      color: rgba(247, 241, 227, 0.72);
+      font-size: 0.875rem;
+      color: rgba(247, 241, 227, 0.78);
     }
 
     /* ==========================================================================
@@ -2477,7 +2162,7 @@
     }
 
     .barra-mobile-texto {
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       font-weight: 600;
       min-width: 0;
     }
@@ -2485,7 +2170,7 @@
     .barra-mobile-cta {
       min-height: 48px;
       padding: 0.65rem 1.05rem;
-      font-size: 0.875rem;
+      font-size: 1rem;
       flex-shrink: 0;
     }
 
@@ -2518,6 +2203,12 @@
         width: auto;
         padding-inline: 1.9rem;
       }
+
+      .chales-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--sp-6);
+        row-gap: var(--sp-12);
+      }
     }
 
     @media (min-width: 900px) {
@@ -2539,6 +2230,14 @@
 
       body {
         padding-bottom: 0;
+        font-size: 1.125rem;
+      }
+
+      .fazenda-bloco p,
+      .chale-linha,
+      .ibi-card p,
+      .camping-texto p {
+        font-size: 1.125rem;
       }
 
       .header-inner {
@@ -2679,9 +2378,9 @@
       }
 
       .chales-lista {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--sp-10);
-        row-gap: var(--sp-16);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--sp-8);
+        row-gap: var(--sp-12);
         padding-bottom: var(--sp-16);
       }
 
@@ -2708,76 +2407,6 @@
         padding-right: 0;
       }
 
-      /* Dobra 4 no desktop: 3 colunas, linha do tempo SVG horizontal com ponto + parallax ±4% */
-      .secao-um-dia {
-        padding-block: var(--sp-12) var(--sp-20);
-      }
-
-      .um-dia-timeline-wrap {
-        padding-left: 0;
-      }
-
-      .um-dia-linha-mobile {
-        display: none;
-      }
-
-      .um-dia-linha-desktop {
-        display: block;
-        position: relative;
-        width: 100%;
-        height: 44px;
-        margin-bottom: var(--sp-6);
-      }
-
-      .um-dia-linha-desktop svg {
-        width: 100%;
-        height: 44px;
-        overflow: visible;
-      }
-
-      .um-dia-linha-desktop .um-dia-traco {
-        stroke-dasharray: 1200;
-        stroke-dashoffset: 0;
-        transition: stroke-dashoffset 1350ms var(--curva);
-      }
-
-      .js-ready .um-dia-linha-desktop .um-dia-traco {
-        stroke-dashoffset: 1200;
-      }
-
-      .js-ready .um-dia-linha-desktop.is-drawn .um-dia-traco {
-        stroke-dashoffset: 0;
-      }
-
-      .um-dia-ponto-desktop {
-        position: absolute;
-        top: 50%;
-        left: 0%;
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        background-color: var(--amarelo-escuro);
-        box-shadow: 0 0 0 4px var(--creme-sol);
-        transform: translate(-50%, -50%);
-        transition: box-shadow 600ms var(--curva);
-        will-change: left;
-      }
-
-      .secao-um-dia.modo-chuva .um-dia-ponto-desktop {
-        box-shadow: 0 0 0 4px var(--areia-roca);
-      }
-
-      .um-dia-grade {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--sp-8);
-        align-items: start;
-      }
-
-      .dia-foto-parallax {
-        height: 108%;
-        margin-top: -4%;
-      }
-
       /* Dobra 5 no desktop: 3 colunas para Antes de ir e Trilhas */
       .secao-ibitipoca {
         padding-block: var(--sp-12) var(--sp-20);
@@ -2786,6 +2415,11 @@
       .ibitipoca-grade {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: var(--sp-6);
+      }
+
+      .vila-grade {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--sp-4);
       }
 
       .cal-celula {
@@ -2877,8 +2511,7 @@
       }
 
       .fazenda-foto-parallax,
-      .fazenda-num-bg,
-      .dia-foto-parallax {
+      .fazenda-num-bg {
         height: 100% !important;
         margin-top: 0 !important;
         transform: none !important;
@@ -2894,15 +2527,6 @@
       .fazenda-foto img,
       .chale-foto img,
       .camping-foto img,
-      .secao-um-dia,
-      .secao-um-dia::before,
-      .transicao-verde-creme .morro-base-um-dia,
-      .clima-tab,
-      .dia-card,
-      .dia-modo-painel,
-      .dia-foto img,
-      .um-dia-linha-desktop .um-dia-traco,
-      .transicao-um-dia-ibitipoca,
       .cal-celula,
       .ibi-card,
       .trilha-icone .trilha-traco,
@@ -2919,8 +2543,6 @@
       .js-ready .fazenda-texto .fazenda-camada,
       .js-ready .fazenda-bloco .fazenda-foto.revelar-foto,
       .js-ready .fazenda-bloco .fazenda-foto.revelar-foto img,
-      .js-ready .dia-card,
-      .js-ready .dia-card .dia-foto img,
       .js-ready .cal-wrap .cal-celula,
       .js-ready .ibi-card,
       .js-ready .divisor-logo-svg .telhado-fill {
@@ -2930,15 +2552,25 @@
       }
 
       .js-ready .divisor-logo-svg .traco-serra,
-      .js-ready .um-dia-linha-desktop .um-dia-traco,
       .js-ready .ibi-card .trilha-icone .trilha-traco,
       .js-ready .mapa-estrada-svg .estrada-linha {
         stroke-dashoffset: 0 !important;
       }
     }
   </style>
+  <!-- Google Tag Manager (trocar pelo ID real)
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  End Google Tag Manager -->
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) (trocar pelo ID real)
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  End Google Tag Manager (noscript) -->
 
   <!-- ======================================================================
        HEADER
@@ -2960,7 +2592,7 @@
         <a href="#fazenda">Fazenda</a>
         <a href="#chales">Chalés</a>
         <a href="#ibitipoca">Ibitipoca</a>
-        <a href="#como-chegar">Como chegar</a>
+        <a href="#ibitipoca">Como chegar</a>
       </nav>
 
       <a
@@ -2999,20 +2631,20 @@
 
       <div class="container hero-content" id="heroContent">
         <p class="hero-chapeu hero-seq hero-seq-1">
-          POUSADA E PESQUEIRO · KM 12 DA ESTRADA DE IBITIPOCA
+          POUSADA E PESQUEIRO · ESTRADA DE IBITIPOCA
         </p>
 
         <h1 class="hero-titulo">
           <span class="hero-linha hero-linha-1">
-            <span class="hero-linha-inner">Uma fazenda inteira a 12 km</span>
+            <span class="hero-linha-inner">Uma fazenda inteira a caminho</span>
           </span>
           <span class="hero-linha hero-linha-2">
-            <span class="hero-linha-inner">do Parque do <em>Ibitipoca<svg class="hero-pincelada" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q64 4 128 11 T216 8"/></svg></em></span>
+            <span class="hero-linha-inner">do Parque do <em>Ibitipoca<svg class="hero-pincelada" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q64 4 128 11 T216 8"/></svg></em>.</span>
           </span>
         </h1>
 
         <p class="hero-subtitulo hero-seq hero-seq-3">
-          Chalés de madeira, pesqueiro, cavalos e comida caseira. Trilha de manhã, roça à tarde.
+          Chalés, quartos e camping, pesqueiro, cavalos e comida caseira. Trilha de manhã, roça à tarde.
         </p>
 
         <a
@@ -3029,7 +2661,7 @@
         </a>
 
         <p class="hero-prova hero-seq hero-seq-5">
-          <span class="confirmar">★ 4,6 no Google · 206 avaliações</span>
+          ★ 4,6 no Google · 206 avaliações
         </p>
       </div>
 
@@ -3056,13 +2688,13 @@
         <div class="container">
           <div class="fatos-grid">
             <div class="fato-item">
-              <span class="fato-valor"><span class="confirmar"><span class="js-contador" data-alvo="12">12</span> km</span></span>
-              <span class="fato-legenda">do Parque Estadual</span>
+              <span class="fato-valor"><span class="js-contador" data-alvo="12">12</span> km</span>
+              <span class="fato-legenda">da vila de Conceição do Ibitipoca</span>
             </div>
 
             <div class="fato-item">
-              <span class="fato-valor"><span class="confirmar"><span class="js-contador" data-alvo="9">9</span> km</span></span>
-              <span class="fato-legenda">da vila de Conceição</span>
+              <span class="fato-valor"><span class="confirmar-valor" data-confirmar="true"><span class="js-contador" data-alvo="15">15</span> km</span></span>
+              <span class="fato-legenda">do Parque Estadual</span>
             </div>
 
             <div class="fato-item">
@@ -3138,7 +2770,7 @@
                 <div class="fazenda-foto-parallax js-foto-parallax">
                   <img
                     src="../fotos/baixadas/299683365.jpg"
-                    alt="Margem gramada do pesqueiro da fazenda com dois pescadores de costas olhando para o lago"
+                    alt="Adulto e criança pescando na margem do pesqueiro da fazenda"
                     width="576"
                     height="768"
                     loading="lazy"
@@ -3151,7 +2783,16 @@
                 <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">02</span>
                 <span class="fazenda-num fazenda-camada fazenda-camada-1">02</span>
                 <h3 class="fazenda-camada fazenda-camada-2">Pesqueiro</h3>
-                <p class="fazenda-camada fazenda-camada-3">Lago para pescar com as crianças. Valores pelo WhatsApp.</p>
+                <p class="fazenda-camada fazenda-camada-3">
+                  Lago para pescar com as crianças.
+                  <a
+                    href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20dos%20valores%20do%20pesqueiro."
+                    target="_blank"
+                    rel="noopener"
+                    class="link-whatsapp link-whatsapp--claro cta-whatsapp"
+                    data-posicao="pesqueiro"
+                  >Perguntar valores</a>
+                </p>
               </div>
             </article>
 
@@ -3173,7 +2814,17 @@
                 <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">03</span>
                 <span class="fazenda-num fazenda-camada fazenda-camada-1">03</span>
                 <h3 class="fazenda-camada fazenda-camada-2">Cavalos</h3>
-                <p class="fazenda-camada fazenda-camada-3">Passeio a cavalo pelos pastos. Valores pelo WhatsApp. <span class="confirmar">Idade mínima a confirmar</span></p>
+                <p class="fazenda-camada fazenda-camada-3">
+                  Passeio a cavalo pelos pastos.
+                  <a
+                    href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20dos%20valores%20do%20passeio%20a%20cavalo."
+                    target="_blank"
+                    rel="noopener"
+                    class="link-whatsapp link-whatsapp--claro cta-whatsapp"
+                    data-posicao="cavalos"
+                  >Perguntar valores</a>
+                  <span class="confirmar">Idade mínima a confirmar</span>
+                </p>
               </div>
             </article>
 
@@ -3195,7 +2846,7 @@
                 <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">04</span>
                 <span class="fazenda-num fazenda-camada fazenda-camada-1">04</span>
                 <h3 class="fazenda-camada fazenda-camada-2">Mesa da fazenda</h3>
-                <p class="fazenda-camada fazenda-camada-3">Restaurante da pousada, cozinha para os hóspedes e churrasqueira na varanda.</p>
+                <p class="fazenda-camada fazenda-camada-3">Café da manhã caseiro<span class="confirmar">, com leite fresco da fazenda</span>. Restaurante da pousada e cozinha para os hóspedes.</p>
               </div>
             </article>
 
@@ -3309,12 +2960,25 @@
             </div>
             <div class="chale-meta revelar">
               <h3>Chalé de alvenaria com lareira</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
               <span class="chale-capacidade">Até 3 pessoas</span>
             </div>
             <p class="chale-linha revelar">2 unidades em tijolinho, cama de casal e 1 de solteiro. Lareira acesa a qualquer hora do ano: peça a lenha.</p>
-            <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
-              Ver por dentro
-            </button>
+            <div class="chale-acoes">
+              <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
+                Ver por dentro
+              </button>
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Chal%C3%A9%20de%20alvenaria%20com%20lareira."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-alvenaria"
+                data-quarto="Chalé de alvenaria com lareira"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
           </article>
 
           <!-- 2. Chalé de madeira -->
@@ -3342,20 +3006,33 @@
             </div>
             <div class="chale-meta revelar">
               <h3>Chalé de madeira</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
               <span class="chale-capacidade">Até 2 pessoas</span>
             </div>
             <p class="chale-linha revelar">1 unidade em madeira, com cama de casal.</p>
-            <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
-              Ver por dentro
-            </button>
+            <div class="chale-acoes">
+              <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
+                Ver por dentro
+              </button>
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Chal%C3%A9%20de%20madeira."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-madeira"
+                data-quarto="Chalé de madeira"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
           </article>
 
-          <!-- 3 e 4. Quartos redondos (fotos 298708538 e 423379277 são do mesmo ambiente; mantida 298708538 com a frase solicitada) -->
+          <!-- 3. Quarto redondo, casal e beliche -->
           <article class="chale-item">
             <div class="chale-foto revelar-foto">
               <img
                 src="../fotos/baixadas/298708538.jpg"
-                alt="Quarto redondo com cama e beliche em madeira maciça"
+                alt="Quarto redondo com cama de casal e beliche em madeira maciça"
                 width="1024"
                 height="768"
                 loading="lazy"
@@ -3364,10 +3041,56 @@
               />
             </div>
             <div class="chale-meta revelar">
-              <h3>Quartos redondos</h3>
-              <span class="chale-capacidade">De 3 a 5 pessoas</span>
+              <h3>Quarto redondo, casal e beliche</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
+              <span class="chale-capacidade">De 4 a 5 pessoas</span>
             </div>
-            <p class="chale-linha revelar">Quarto redondo casal e beliche (de 4 a 5 pessoas) e quarto redondo solteiro e beliche (de 3 a 4 pessoas). Os dois quartos redondos têm a mesma estrutura.</p>
+            <p class="chale-linha revelar">Cama de casal e beliche. Os dois quartos redondos têm a mesma estrutura.</p>
+            <div class="chale-acoes">
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Quarto%20redondo%2C%20casal%20e%20beliche."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-redondo-casal"
+                data-quarto="Quarto redondo, casal e beliche"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Quarto redondo, solteiro e beliche -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/298708538.jpg"
+                alt="Quarto redondo com cama de solteiro e beliche em madeira maciça"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 50%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Quarto redondo, solteiro e beliche</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
+              <span class="chale-capacidade">De 3 a 4 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">Cama de solteiro e beliche. Os dois quartos redondos têm a mesma estrutura.</p>
+            <div class="chale-acoes">
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Quarto%20redondo%2C%20solteiro%20e%20beliche."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-redondo-solteiro"
+                data-quarto="Quarto redondo, solteiro e beliche"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
           </article>
 
           <!-- 5. Quarto família -->
@@ -3385,9 +3108,22 @@
             </div>
             <div class="chale-meta revelar">
               <h3>Quarto família</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
               <span class="chale-capacidade">Até 4 pessoas</span>
             </div>
             <p class="chale-linha revelar">4 camas de solteiro no mesmo quarto.</p>
+            <div class="chale-acoes">
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Quarto%20fam%C3%ADlia."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-familia"
+                data-quarto="Quarto família"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
           </article>
 
           <!-- 6. Quarto triplo -->
@@ -3405,9 +3141,22 @@
             </div>
             <div class="chale-meta revelar">
               <h3>Quarto triplo</h3>
+              <!-- Confirmar com o dono: Booking lista chalé com beliche para 5 pessoas -->
               <span class="chale-capacidade">Até 3 pessoas</span>
             </div>
             <p class="chale-linha revelar">3 camas de solteiro.</p>
+            <div class="chale-acoes">
+              <a
+                href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Quarto%20triplo."
+                target="_blank"
+                rel="noopener"
+                class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+                data-posicao="chale-triplo"
+                data-quarto="Quarto triplo"
+              >
+                Ver datas deste quarto
+              </a>
+            </div>
           </article>
         </div>
 
@@ -3427,6 +3176,16 @@
             <p class="camping-chapeu">CAMPING</p>
             <h3>Cabanas de madeira para camping</h3>
             <p>Cabanas de madeira para camping. 2 unidades sem banheiro próprio: use os banheiros compartilhados da fazenda. Valores e disponibilidade pelo WhatsApp.</p>
+            <a
+              href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20para%20o%20Cabanas%20de%20madeira%20para%20camping."
+              target="_blank"
+              rel="noopener"
+              class="btn btn-contorno btn-chale-wa cta-whatsapp js-wa-quarto"
+              data-posicao="chale-camping"
+              data-quarto="Cabanas de madeira para camping"
+            >
+              Ver datas do camping
+            </a>
           </div>
         </article>
       </div>
@@ -3443,6 +3202,13 @@
             <li>Café da manhã no restaurante da pousada, conforme a tarifa escolhida.</li>
           </ul>
 
+          <ul class="regras-casa-lista revelar" aria-label="Regras e facilidades da casa">
+            <li>Wi-Fi grátis</li>
+            <li>Estacionamento grátis</li>
+            <li><span class="confirmar-valor" data-confirmar="true">Pets: avise antes</span></li>
+            <li><span class="confirmar-valor" data-confirmar="true">Silêncio das 22h às 7h</span></li>
+          </ul>
+
           <a
             href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
             target="_blank"
@@ -3457,254 +3223,15 @@
     </section>
 
     <!-- ====================================================================
-         TRANSIÇÃO VERDE MATA (#2F4A33) -> CREME-SOL (#FBF4D4) (~200px, 2 morros)
-         ==================================================================== -->
-    <div class="transicao-verde-creme" id="transicaoUmDia" aria-hidden="true">
-      <svg viewBox="-20 0 1480 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="morro-layer" data-speed="0.04" d="M-40 88 Q320 26 680 78 T1480 62 V202 H-40 Z" fill="#6F886D" fill-opacity="0.72"/>
-        <path class="morro-layer" data-speed="0.025" d="M-40 132 Q400 76 820 124 T1480 104 V202 H-40 Z" fill="#C9D3C4" fill-opacity="0.86"/>
-        <path class="morro-base-um-dia" d="M-40 172 Q460 126 920 166 T1480 152 V202 H-40 Z" fill="#FBF4D4"/>
-      </svg>
-    </div>
-
-    <!-- ====================================================================
-         DOBRA 4: UM DIA AQUI (#um-dia) — SOL / CHUVA EM 3 MOMENTOS
-         ==================================================================== -->
-    <section class="secao-um-dia" id="um-dia" aria-labelledby="tituloUmDia">
-      <div class="container">
-        <header class="um-dia-cabecalho revelar">
-          <p class="um-dia-chapeu">UM DIA NA FAZENDA</p>
-          <h2 class="um-dia-titulo" id="tituloUmDia">Dá pra encher o dia sem sair da porteira.</h2>
-          <p class="um-dia-subtitulo">E se o tempo virar, também.</p>
-        </header>
-
-        <!-- Seletor Sol / Chuva (segmented control acessível) -->
-        <div class="clima-seletor" role="tablist" aria-label="Escolha o clima do dia">
-          <button
-            type="button"
-            role="tab"
-            id="tabSol"
-            class="clima-tab is-active"
-            aria-selected="true"
-            aria-controls="umDiaTimeline"
-            data-clima="sol"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-            </svg>
-            Dia de sol
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            id="tabChuva"
-            class="clima-tab"
-            aria-selected="false"
-            aria-controls="umDiaTimeline"
-            data-clima="chuva"
-            tabindex="-1"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-            </svg>
-            Dia de chuva
-          </button>
-        </div>
-
-        <!-- Linha do tempo (3 momentos) -->
-        <div class="um-dia-timeline-wrap" id="umDiaTimeline" role="tabpanel" aria-labelledby="tabSol">
-          <!-- Linha guia vertical no mobile -->
-          <div class="um-dia-linha-mobile" aria-hidden="true">
-            <span class="um-dia-ponto-mobile" id="umDiaPontoMobile"></span>
-          </div>
-
-          <!-- Linha SVG do logo no desktop (traço desenha no scroll + ponto acompanha) -->
-          <div class="um-dia-linha-desktop js-draw-svg" id="umDiaLinhaDesktop" aria-hidden="true">
-            <svg viewBox="0 0 1160 44" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <path class="um-dia-traco" d="M12 26 Q240 6 480 24 T940 20 T1148 26" stroke="#561500" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
-              <path class="um-dia-traco" d="M542 22 L566 6 L584 9 L598 22" stroke="#561500" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="um-dia-ponto-desktop" id="umDiaPontoDesktop"></span>
-          </div>
-
-          <div class="um-dia-grade" id="umDiaGrade">
-            <!-- MOMENTO 1: MANHÃ (igual nos dois modos) -->
-            <article class="dia-card" data-ordem="1">
-              <div class="dia-foto">
-                <div class="dia-foto-parallax js-dia-parallax">
-                  <img
-                    src="../fotos/baixadas/905876481.jpg"
-                    alt="Mesa posta na varanda da fazenda para o café da manhã no Chalé da Serra"
-                    width="576"
-                    height="768"
-                    loading="lazy"
-                    decoding="async"
-                    style="object-position: 50% 50%;"
-                  />
-                </div>
-              </div>
-              <span class="dia-horario">Manhã</span>
-              <h3>Café da manhã no restaurante</h3>
-              <p>
-                Acorde, desça até o restaurante da pousada e tome café antes de decidir o dia.
-                <span class="confirmar so-revisao">Café incluso depende da tarifa.</span>
-              </p>
-            </article>
-
-            <!-- MOMENTO 2: TARDE (alterna Sol / Chuva sem salto de altura) -->
-            <article class="dia-card" data-ordem="2">
-              <div class="dia-modos">
-                <div class="dia-modo-painel" data-painel="sol" aria-hidden="false">
-                  <div class="dia-foto">
-                    <div class="dia-foto-parallax js-dia-parallax">
-                      <img
-                        src="../fotos/baixadas/299683363.jpg"
-                        alt="Cachoeira dentro da fazenda do Chalé da Serra"
-                        width="1024"
-                        height="768"
-                        loading="lazy"
-                        decoding="async"
-                        style="object-position: 50% 50%;"
-                      />
-                    </div>
-                  </div>
-                  <span class="dia-horario">Tarde</span>
-                  <h3>Cachoeira, lago e cavalo</h3>
-                  <p>A cachoeira é dentro da fazenda e dá para nadar. Tem pesqueiro para pescar e passeio a cavalo. Valores de pesca e cavalo pelo WhatsApp.</p>
-                  <ul class="dia-chips" aria-label="Atividades da tarde de sol">
-                    <li>Cachoeira</li>
-                    <li>Pesqueiro</li>
-                    <li>Cavalo</li>
-                  </ul>
-                </div>
-
-                <div class="dia-modo-painel" data-painel="chuva" aria-hidden="true">
-                  <span class="dia-nojs-rotulo">Em dia de chuva</span>
-                  <div class="dia-foto">
-                    <div class="dia-foto-parallax js-dia-parallax">
-                      <img
-                        src="../fotos/baixadas/668658460.jpg"
-                        alt="Mesa de pebolim e jogos na varanda coberta do Chalé da Serra"
-                        width="431"
-                        height="768"
-                        loading="lazy"
-                        decoding="async"
-                        style="object-position: 50% 62%;"
-                      />
-                    </div>
-                  </div>
-                  <span class="dia-horario">Tarde</span>
-                  <h3>Jogos e conversa na varanda</h3>
-                  <p>Pebolim e sinuca na varanda para a tarde de chuva.</p>
-                  <ul class="dia-chips" aria-label="Atividades da tarde de chuva">
-                    <li>Pebolim</li>
-                    <li>Sinuca</li>
-                    <li>Restaurante</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-
-            <!-- MOMENTO 3: NOITE (alterna Sol / Chuva sem salto de altura) -->
-            <article class="dia-card" data-ordem="3">
-              <div class="dia-modos">
-                <div class="dia-modo-painel" data-painel="sol" aria-hidden="false">
-                  <div class="dia-foto">
-                    <div class="dia-foto-parallax js-dia-parallax">
-                      <img
-                        src="../fotos/baixadas/298729607.jpg"
-                        alt="Interior aconchegante do chalé de alvenaria do Chalé da Serra à noite"
-                        width="1024"
-                        height="768"
-                        loading="lazy"
-                        decoding="async"
-                        style="object-position: 50% 50%;"
-                      />
-                    </div>
-                  </div>
-                  <span class="dia-horario">Noite</span>
-                  <h3><span class="confirmar so-revisao">Jantar e </span>Silêncio de serra</h3>
-                  <p><span class="confirmar so-revisao">Jante no restaurante e </span>Feche o dia na varanda, com silêncio de serra.</p>
-                </div>
-
-                <div class="dia-modo-painel" data-painel="chuva" aria-hidden="true">
-                  <span class="dia-nojs-rotulo">Em dia de chuva</span>
-                  <div class="dia-foto">
-                    <div class="dia-foto-parallax js-dia-parallax">
-                      <img
-                        src="../fotos/baixadas/298729607.jpg"
-                        alt="Interior do chalé de alvenaria com lareira pronta para noites de chuva"
-                        width="1024"
-                        height="768"
-                        loading="lazy"
-                        decoding="async"
-                        style="object-position: 50% 50%;"
-                      />
-                    </div>
-                  </div>
-                  <span class="dia-horario">Noite</span>
-                  <h3>Lareira acesa</h3>
-                  <p>Nos chalés de alvenaria a lareira funciona sempre. É só pedir a lenha.</p>
-                  <ul class="dia-chips" aria-label="Acomodação com lareira">
-                    <li>Chalés de alvenaria</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Bloco final da Dobra 4 -->
-        <div class="um-dia-final revelar">
-          <p class="um-dia-final-frase">Cada dia é um. A gente monta o seu pelo WhatsApp.</p>
-          <a
-            href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
-            target="_blank"
-            rel="noopener"
-            class="btn btn-solido um-dia-cta cta-whatsapp"
-            data-posicao="um-dia"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
-            </svg>
-            Ver datas no WhatsApp
-          </a>
-          <p class="um-dia-nota-parque confirmar so-revisao">Parque Estadual do Ibitipoca a 12 km. Veja horários na próxima dobra.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         TRANSIÇÃO CREME-SOL (#FBF4D4) -> VERDE-ESCURO (#223825) (~220px, 3 serras)
-         ==================================================================== -->
-    <div class="transicao-um-dia-ibitipoca" id="transicaoIbitipocaEntrada" aria-hidden="true">
-      <svg viewBox="-20 0 1480 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="serraVerdeFundo" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2F4A33"/>
-            <stop offset="68%" stop-color="#27402A"/>
-            <stop offset="100%" stop-color="#223825"/>
-          </linearGradient>
-        </defs>
-        <path class="morro-layer" data-speed="0.045" d="M-40 82 Q290 22 620 74 T1180 48 T1480 80 V222 H-40 Z" fill="#C9D3C4" fill-opacity="0.78"/>
-        <path class="morro-layer" data-speed="0.028" d="M-40 132 Q380 72 780 124 T1480 98 V222 H-40 Z" fill="#6F886D" fill-opacity="0.88"/>
-        <path d="M-40 176 Q440 124 900 168 T1480 154 V222 H-40 Z" fill="url(#serraVerdeFundo)"/>
-      </svg>
-    </div>
-
-    <!-- ====================================================================
          DOBRA 5: IBITIPOCA (#ibitipoca) — GUIA PRÁTICO DO PARQUE ESTADUAL
          ==================================================================== -->
     <section class="secao-ibitipoca fundo-escuro" id="ibitipoca" aria-labelledby="tituloIbitipoca">
       <div class="container">
         <header class="ibitipoca-cabecalho revelar">
           <p class="ibitipoca-chapeu">PARQUE ESTADUAL DO IBITIPOCA</p>
-          <h2 class="ibitipoca-titulo" id="tituloIbitipoca">A porta de entrada do Ibitipoca fica perto da gente.</h2>
+          <h2 class="ibitipoca-titulo" id="tituloIbitipoca">Seu passeio no Parque do Ibitipoca, planejado.</h2>
           <p class="ibitipoca-subtitulo">
             Trilha de manhã, cachoeira e lareira à noite. Veja como planejar o passeio.
-            <span class="confirmar">Parque a 12 km da pousada.</span>
           </p>
         </header>
 
@@ -3844,7 +3371,7 @@
               </span>
             </div>
             <p class="cal-nota">
-              <span class="confirmar">Confira feriados e mudanças no site oficial antes de ir.</span>
+              <span class="confirmar">Confira regras e valores no site oficial do parque antes de ir.</span>
             </p>
           </div>
         </div>
@@ -3856,24 +3383,22 @@
           <div class="ibitipoca-grade">
             <article class="ibi-card" data-ordem="1">
               <h4>Ingresso</h4>
-              <p><span class="confirmar">R$ 34</span> inteira, <span class="confirmar">R$ 17</span> meia.</p>
-              <span class="ibi-legenda-card">Valores de 2026.</span>
+              <p><span class="confirmar-valor" data-confirmar="true">R$ 34</span> inteira, <span class="confirmar-valor" data-confirmar="true">R$ 17</span> meia.</p>
             </article>
 
             <article class="ibi-card" data-ordem="2">
               <h4>Estacionamento</h4>
-              <p><span class="confirmar">R$ 36</span> de terça a sexta. <span class="confirmar">R$ 46</span> em fins de semana e feriados. Moto <span class="confirmar">R$ 26</span>.</p>
-              <span class="ibi-legenda-card">Valores de 2026.</span>
+              <p><span class="confirmar-valor" data-confirmar="true">R$ 36</span> de terça a sexta. <span class="confirmar-valor" data-confirmar="true">R$ 46</span> em fins de semana e feriados. Moto <span class="confirmar-valor" data-confirmar="true">R$ 26</span>.</p>
             </article>
 
             <article class="ibi-card" data-ordem="3">
               <h4>Limite de visitantes</h4>
-              <p>O parque recebe cerca de <span class="confirmar">1.000</span> visitantes por dia. Chegue cedo.</p>
+              <p>O parque recebe cerca de <span class="confirmar-valor" data-confirmar="true">1.000</span> visitantes por dia. Chegue cedo.</p>
               <span class="ibi-chip">Ingresso vale por 7 dias</span>
             </article>
           </div>
 
-          <p class="ibi-nota-valores">Valores de 2026, conferir no site oficial.</p>
+          <p class="ibi-nota-valores">Valores de 2026. Confira regras e valores no site oficial do parque antes de ir.</p>
         </div>
 
         <!-- BLOCO 3: ESCOLHA SUA TRILHA (3 cartões com ilustrações SVG em linha amarela) -->
@@ -3923,58 +3448,102 @@
           </div>
 
           <p class="ibi-nota-valores">
-            <span class="confirmar">Regras e vagas podem mudar. Confirme no site oficial.</span>
+            <span class="confirmar">Confira regras e valores no site oficial do parque antes de ir.</span>
           </p>
         </div>
 
-        <!-- BLOCO 4: MAPA DA ESTRADA ATÉ A POUSADA (SVG simples desenhando no scroll) -->
+        <!-- FAIXA: NA VILA, DEPOIS DA TRILHA (4 itens, 2x2 no mobile, todos com .confirmar) -->
+        <div class="ibitipoca-bloco confirmar">
+          <h3 class="ibitipoca-subtitulo-bloco">Na vila, depois da trilha.</h3>
+
+          <div class="vila-grade">
+            <article class="vila-item confirmar">
+              <svg class="vila-icone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 27V14l6-5 6 5v13"/>
+                <path d="M12 4v5M10 6h4"/>
+                <path d="M22 27V12l2-3 2 3v15"/>
+                <path d="M4 27h24"/>
+              </svg>
+              <h4>Centrinho histórico</h4>
+              <p>Igreja Matriz com torre do sino separada e ruas de pedra.</p>
+            </article>
+
+            <article class="vila-item confirmar">
+              <svg class="vila-icone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 26h10l2-8c0-3-2-5-3-7V7h-8v4c-1 2-3 4-3 7l2 8z"/>
+                <path d="M11 7h10"/>
+                <path d="M10 18h12"/>
+              </svg>
+              <h4>Artesanato</h4>
+              <p>Lojas e ateliês de artistas locais.</p>
+            </article>
+
+            <article class="vila-item confirmar">
+              <svg class="vila-icone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 17h20v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8v-3z"/>
+                <path d="M11 12c0-2 1.5-2.5 1.5-4.5M16 12c0-2 1.5-2.5 1.5-4.5M21 12c0-2 1.5-2.5 1.5-4.5"/>
+                <path d="M4 17h24"/>
+              </svg>
+              <h4>Comida de fogão a lenha</h4>
+              <p>Restaurantes à luz de velas, alguns com música ao vivo nos fins de semana.</p>
+            </article>
+
+            <article class="vila-item confirmar">
+              <svg class="vila-icone" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="22" r="5"/>
+                <circle cx="23" cy="22" r="5"/>
+                <path d="M9 22l5-9h5l4 9M14 13l-2-3h3M19 13l-3 9"/>
+              </svg>
+              <h4>Bicicleta e cavalgada</h4>
+              <p>Passeios pela região.</p>
+            </article>
+          </div>
+
+          <p class="ibi-nota-valores confirmar">Distância da vila até a pousada a confirmar.</p>
+        </div>
+
+        <!-- BLOCO 4: MAPA DA ESTRADA (Lima Duarte -> Chalé da Serra -> Vila -> Parque) -->
         <div class="ibitipoca-bloco">
-          <h3 class="ibitipoca-subtitulo-bloco revelar">No caminho do parque</h3>
+          <h3 class="ibitipoca-subtitulo-bloco revelar">Vila, pousada e parque</h3>
 
           <div class="mapa-estrada-card revelar">
-            <svg class="mapa-estrada-svg js-draw-svg" viewBox="0 0 880 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajeto ligando Conceição de Ibitipoca, Chalé da Serra e o Parque Estadual do Ibitipoca">
+            <svg class="mapa-estrada-svg js-draw-svg" viewBox="0 0 880 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajeto da esquerda para a direita: Lima Duarte, Chalé da Serra, Vila de Conceição de Ibitipoca e Parque Estadual do Ibitipoca">
               <!-- Linha sinuosa da estrada -->
-              <path class="estrada-linha" d="M78 118 C190 118 240 62 340 78 C400 88 420 96 440 96 C470 96 520 124 620 90 C690 66 740 82 802 82" stroke="#F7EA4C" stroke-width="3" stroke-linecap="round"/>
+              <path class="estrada-linha" d="M76 116 C165 116 220 96 310 96 C410 96 485 118 585 104 C665 92 730 88 804 88" stroke="#F7EA4C" stroke-width="3" stroke-linecap="round"/>
 
-              <!-- Ponto 1: Conceição de Ibitipoca (vila) -->
-              <circle cx="78" cy="118" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
-              <text x="78" y="150" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Conceição de Ibitipoca</text>
-              <text x="78" y="167" text-anchor="middle" fill="#C9D3C4" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(vila)</text>
+              <!-- Ponto 1: Lima Duarte -->
+              <circle cx="76" cy="116" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
+              <text x="76" y="148" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Lima Duarte</text>
 
-              <!-- Ponto 2: Chalé da Serra com telhado do logo -->
-              <g transform="translate(404, 34)">
+              <!-- Ponto 2: Chalé da Serra com ícone do telhado do logo -->
+              <g transform="translate(264, 24)">
                 <path d="M12 40 L26 24 L45 27 L41 32 L27 28 L16 40 Z" fill="#F7EA4C"/>
                 <path d="M29 24 L48 10 L59 12 L59 8 L64 8 L64 13 L71 14 L80 23 L74 22 L68 16 L67 16 L67 20 L62 19 L62 14 L49 12 L33 25 Z" fill="#F7EA4C"/>
                 <path d="M39 33 L56 18 L69 21 L69 17 L74 17 L74 22 L84 24 L94 35 L68 27 L56 21 L43 33 Z" fill="#F7EA4C"/>
               </g>
-              <circle cx="440" cy="96" r="10" fill="#F7EA4C" stroke="#223825" stroke-width="3"/>
-              <text x="440" y="132" text-anchor="middle" fill="#F7EA4C" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="500">Chalé da Serra</text>
+              <circle cx="310" cy="96" r="10" fill="#F7EA4C" stroke="#223825" stroke-width="3"/>
+              <text x="310" y="132" text-anchor="middle" fill="#F7EA4C" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="500">Chalé da Serra</text>
 
-              <!-- Ponto 3: Parque -->
-              <circle cx="802" cy="82" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
-              <text x="802" y="116" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Parque</text>
+              <!-- Ponto 3: Vila de Conceição de Ibitipoca -->
+              <circle cx="585" cy="104" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
+              <text x="585" y="138" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Vila de Conceição</text>
+              <text x="585" y="156" text-anchor="middle" fill="#C9D3C4" font-family="Plus Jakarta Sans, sans-serif" font-size="13">de Ibitipoca</text>
+
+              <!-- Ponto 4: Parque -->
+              <circle cx="804" cy="88" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
+              <text x="804" y="122" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Parque</text>
             </svg>
 
             <div class="mapa-distancias">
-              <span class="confirmar">9 km da vila</span>
-              <span class="confirmar">12 km do parque</span>
+              <span>12 km até a vila</span>
+              <span>cerca de <span class="confirmar-valor" data-confirmar="true">15 km</span> até o parque</span>
             </div>
-            <p class="mapa-texto"><span class="confirmar">Fica no caminho entre a vila e o parque.</span></p>
+            <p class="mapa-texto">A pousada fica antes da vila, vindo de Lima Duarte.</p>
           </div>
         </div>
 
-        <!-- BLOCO 5: LINK OFICIAL E CTA WHATSAPP -->
+        <!-- BLOCO 5: CTA WHATSAPP -->
         <div class="ibitipoca-final revelar">
-          <a
-            href="https://www.parquedoibitipoca.com.br"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-contorno"
-            aria-label="Ver regras e horários no site oficial do parque (abre em nova aba)"
-          >
-            Ver regras e horários no site oficial do parque
-          </a>
-
           <div class="ibitipoca-final-cta-wrap">
             <p class="ibitipoca-final-frase">Escolheu a trilha? A gente guarda o quarto.</p>
             <a
@@ -4016,7 +3585,7 @@
           <div class="notas-bloco revelar">
             <div class="notas-faixa">
               <div class="nota-selo">
-                <span class="nota-titulo"><span class="confirmar">4,6</span> no Google</span>
+                <span class="nota-titulo">4,6 no Google</span>
                 <span class="nota-estrelas" role="img" aria-label="Nota 4,6 de 5 no Google">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
@@ -4024,18 +3593,18 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
                 </span>
-                <span class="nota-legenda"><span class="confirmar">206</span> avaliações</span>
+                <span class="nota-legenda">· 206 avaliações</span>
               </div>
 
               <div class="nota-selo">
-                <span class="nota-titulo"><span class="confirmar">8,5</span> no Booking</span>
-                <span class="nota-legenda">avaliações de hóspedes</span>
+                <span class="nota-titulo">8,5 no Booking</span>
+                <span class="nota-legenda">· 81 avaliações</span>
               </div>
             </div>
 
             <div class="notas-rodape">
-              <p class="notas-frase"><span class="confirmar">O pessoal volta pela calma e pela comida.</span></p>
-              <a href="#" class="notas-link confirmar">Ver todas as avaliações</a>
+              <p class="notas-frase">Os hóspedes destacam o atendimento dos donos e o café caseiro.</p>
+              <p class="nota-legenda confirmar">Você é recebido pelos próprios donos.</p>
             </div>
 
             <!-- Colar depoimentos reais autorizados aqui e remover o atributo hidden -->
@@ -4094,10 +3663,26 @@
 
               <details class="faq-item">
                 <summary>
-                  <span>Aceita animais, qual o horário de check-in e check-out?</span>
+                  <span>Qual o horário de check-in e check-out?</span>
                   <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </summary>
-                <p class="faq-resposta"><span class="confirmar">Pergunte pelo WhatsApp que a gente responde.</span></p>
+                <p class="faq-resposta">Check-in a partir das 13h. Check-out até as <span class="confirmar-valor" data-confirmar="true">12h</span>.</p>
+              </details>
+
+              <details class="faq-item confirmar">
+                <summary>
+                  <span>Aceita animais?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Aceita. Podem ser cobrados custos extras, então avise no WhatsApp.</p>
+              </details>
+
+              <details class="faq-item confirmar">
+                <summary>
+                  <span>Tem restaurante?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Tem restaurante na pousada, com café da manhã, almoço e chá da tarde.</p>
               </details>
             </div>
           </div>
@@ -4156,7 +3741,7 @@
               />
               <p class="rodape-endereco">
                 Pousada e pesqueiro · Estrada de Ibitipoca
-                <span class="confirmar so-revisao">Endereço completo a confirmar</span>
+                <span class="confirmar">Endereço completo a confirmar</span>
               </p>
             </div>
 
@@ -4186,7 +3771,7 @@
         </div>
       </div>
 
-      <!-- JSON-LD FAQPage (apenas as 4 primeiras perguntas confirmadas) -->
+      <!-- JSON-LD FAQPage (apenas as perguntas sem .confirmar) -->
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -4223,6 +3808,14 @@
                 "@type": "Answer",
                 "text": "Nos chalés de alvenaria a lareira funciona sempre. É só pedir a lenha."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual o horário de check-in e check-out?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Check-in a partir das 13h. Check-out até as 12h."
+              }
             }
           ]
         }
@@ -4236,7 +3829,7 @@
        ====================================================================== -->
   <aside class="barra-mobile fundo-escuro" id="barraMobile" aria-label="Atalho de reserva pelo WhatsApp">
     <div class="barra-mobile-inner">
-      <span class="barra-mobile-texto"><span class="confirmar">Fim de ano na fazenda</span></span>
+      <span class="barra-mobile-texto"><span class="confirmar-valor" data-confirmar="true">Fim de ano na fazenda</span></span>
       <a
         href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
         target="_blank"
@@ -4258,7 +3851,14 @@
       document.documentElement.classList.add('js-ready');
       const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Disparo de evento no dataLayer para todo botão/link de WhatsApp
+      // 1. Monta links de WhatsApp específicos por quarto via encodeURIComponent + dataLayer whatsapp_click
+      document.querySelectorAll('.js-wa-quarto[data-quarto]').forEach((link) => {
+        const quarto = link.getAttribute('data-quarto') || '';
+        if (!quarto) return;
+        const msg = 'Olá! Vi o site e quero saber das datas para o ' + quarto + '.';
+        link.setAttribute('href', 'https://wa.me/553299143318?text=' + encodeURIComponent(msg));
+      });
+
       document.addEventListener('click', (e) => {
         const cta = e.target.closest('.cta-whatsapp');
         if (!cta) return;
@@ -4280,10 +3880,6 @@
       const numsParallax = document.querySelectorAll('.js-num-parallax');
       const fazendaLista = document.getElementById('fazendaLista');
       const fazendaGuiaPonto = document.getElementById('fazendaGuiaPonto');
-      const diaFotosParallax = document.querySelectorAll('.js-dia-parallax');
-      const umDiaTimeline = document.getElementById('umDiaTimeline');
-      const umDiaPontoDesktop = document.getElementById('umDiaPontoDesktop');
-      const umDiaPontoMobile = document.getElementById('umDiaPontoMobile');
 
       let mouseAlvoX = 0;
       let mouseAlvoY = 0;
@@ -4363,35 +3959,9 @@
             fazendaGuiaPonto.style.top = pct.toFixed(2) + '%';
           }
 
-          // Dobra 4 no desktop: parallax interno leve (±4%) nas fotos e ponto horizontal na linha do tempo
-          diaFotosParallax.forEach((wrap) => {
-            const rect = wrap.parentElement.getBoundingClientRect();
-            if (rect.bottom < -80 || rect.top > vh + 80) return;
-            const progresso = (vh - rect.top) / (vh + rect.height);
-            const pct = (Math.max(0, Math.min(1, progresso)) * 8) - 4;
-            wrap.style.transform = 'translate3d(0, ' + pct.toFixed(2) + '%, 0)';
-          });
-
-          if (umDiaTimeline && umDiaPontoDesktop) {
-            const rect = umDiaTimeline.getBoundingClientRect();
-            const total = Math.max(1, vh * 0.65 + rect.height * 0.35);
-            const percorrido = vh * 0.78 - rect.top;
-            const pct = Math.max(0, Math.min(100, (percorrido / total) * 100));
-            umDiaPontoDesktop.style.left = pct.toFixed(2) + '%';
-          }
         } else {
           fotosParallax.forEach((wrap) => { wrap.style.transform = ''; });
           numsParallax.forEach((num) => { num.style.transform = ''; });
-          diaFotosParallax.forEach((wrap) => { wrap.style.transform = ''; });
-
-          // Dobra 4 no mobile: ponto vertical descendo pela linha do tempo
-          if (umDiaTimeline && umDiaPontoMobile) {
-            const rect = umDiaTimeline.getBoundingClientRect();
-            const total = Math.max(1, rect.height - vh * 0.3);
-            const percorrido = vh * 0.5 - rect.top;
-            const pct = Math.max(0, Math.min(100, (percorrido / total) * 100));
-            umDiaPontoMobile.style.top = pct.toFixed(2) + '%';
-          }
         }
       }
 
@@ -4491,7 +4061,7 @@
       // 5. Revelação suave de textos, fotos (clip-path) e traço do divisor SVG do logo
       //    Observa sempre os PAIS sem clip-path (.fazenda-bloco, .chale-item, .chales-camping)
       //    para que clip-path: inset(0 100% 0 0) nunca zere a área de interseção.
-      const paisFoto = document.querySelectorAll('.fazenda-bloco, .chale-item, .chales-camping, .dia-card, .cal-wrap, .ibi-card');
+      const paisFoto = document.querySelectorAll('.fazenda-bloco, .chale-item, .chales-camping, .cal-wrap, .ibi-card');
       const itensSoltos = document.querySelectorAll('.revelar, .js-draw-svg');
 
       function revelarElemento(el) {
@@ -4577,54 +4147,6 @@
           const ativo = item.classList.toggle('ver-dentro');
           btn.setAttribute('aria-pressed', String(ativo));
           btn.textContent = ativo ? 'Ver por fora' : 'Ver por dentro';
-        });
-      });
-
-      // 7. Dobra 4 (Um dia aqui): seletor acessível Sol / Chuva com navegação por teclado
-      const secaoUmDia = document.getElementById('um-dia');
-      const transicaoUmDia = document.getElementById('transicaoUmDia');
-      const transicaoIbitipocaEntrada = document.getElementById('transicaoIbitipocaEntrada');
-      const climaTabs = Array.from(document.querySelectorAll('.clima-tab'));
-      const climaPaineis = document.querySelectorAll('.dia-modo-painel');
-
-      function ativarClima(modo, focarTab) {
-        const isChuva = modo === 'chuva';
-        if (secaoUmDia) secaoUmDia.classList.toggle('modo-chuva', isChuva);
-        if (transicaoUmDia) transicaoUmDia.classList.toggle('modo-chuva', isChuva);
-        if (transicaoIbitipocaEntrada) transicaoIbitipocaEntrada.classList.toggle('modo-chuva', isChuva);
-        if (umDiaTimeline) umDiaTimeline.setAttribute('aria-labelledby', isChuva ? 'tabChuva' : 'tabSol');
-
-        climaTabs.forEach((tab) => {
-          const ativo = tab.getAttribute('data-clima') === modo;
-          tab.classList.toggle('is-active', ativo);
-          tab.setAttribute('aria-selected', String(ativo));
-          tab.setAttribute('tabindex', ativo ? '0' : '-1');
-          if (ativo && focarTab) tab.focus();
-        });
-
-        climaPaineis.forEach((painel) => {
-          const ativo = painel.getAttribute('data-painel') === modo;
-          painel.setAttribute('aria-hidden', String(!ativo));
-        });
-      }
-
-      climaTabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => {
-          ativarClima(tab.getAttribute('data-clima') || 'sol', false);
-        });
-
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + climaTabs.length) % climaTabs.length;
-            ativarClima(climaTabs[nextIdx].getAttribute('data-clima') || 'sol', true);
-          } else if (e.key === 'Home') {
-            e.preventDefault();
-            ativarClima(climaTabs[0].getAttribute('data-clima') || 'sol', true);
-          } else if (e.key === 'End') {
-            e.preventDefault();
-            ativarClima(climaTabs[climaTabs.length - 1].getAttribute('data-clima') || 'sol', true);
-          }
         });
       });
 
