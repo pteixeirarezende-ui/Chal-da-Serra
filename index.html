@@ -574,8 +574,7 @@
        6. DOBRA 1A: HERO (100svh, 330084422.jpg EM MOBILE E DESKTOP, MAR DE MORROS NA BASE)
        ========================================================================== */
     .hero {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 1;
       width: 100%;
       min-height: 100svh;
@@ -607,7 +606,6 @@
       overflow: hidden;
       clip-path: inset(10% 8% 18% 8% round 28px);
       animation: heroAbertura 1400ms var(--curva) forwards;
-      will-change: clip-path;
     }
 
     @keyframes heroAbertura {
@@ -2502,6 +2500,8 @@
       }
 
       .hero {
+        position: sticky;
+        top: 0;
         align-items: flex-end;
         padding-top: 84px;
         padding-bottom: clamp(5.2rem, 12vh, 8.2rem);
@@ -4306,30 +4306,36 @@
           scrollProgress.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
         }
 
-        // Parallax + cortina do Hero (overlay 0->0.45, foto scale 1.00->1.06 + mouse ±10px desktop)
+        // Parallax + cortina do Hero apenas no desktop (>= 900px) para evitar bug de camada na primeira rolagem do mobile
         if (heroEl && heroParallax && heroContent) {
-          const heroH = heroEl.offsetHeight || vh;
-          const scrollClamp = Math.max(0, Math.min(y, heroH));
-          const heroProg = scrollClamp / Math.max(1, heroH);
+          if (desktop) {
+            const heroH = heroEl.offsetHeight || vh;
+            const scrollClamp = Math.max(0, Math.min(y, heroH));
+            const heroProg = scrollClamp / Math.max(1, heroH);
 
-          if (isDesktopFine()) {
-            mouseAtualX += (mouseAlvoX - mouseAtualX) * 0.1;
-            mouseAtualY += (mouseAlvoY - mouseAtualY) * 0.1;
-            if (Math.abs(mouseAlvoX - mouseAtualX) > 0.05 || Math.abs(mouseAlvoY - mouseAtualY) > 0.05) {
-              agendarFrame();
+            if (isDesktopFine()) {
+              mouseAtualX += (mouseAlvoX - mouseAtualX) * 0.1;
+              mouseAtualY += (mouseAlvoY - mouseAtualY) * 0.1;
+              if (Math.abs(mouseAlvoX - mouseAtualX) > 0.05 || Math.abs(mouseAlvoY - mouseAtualY) > 0.05) {
+                agendarFrame();
+              }
+            } else {
+              mouseAtualX = 0;
+              mouseAtualY = 0;
+            }
+
+            const fotoY = -(scrollClamp * 0.18) + mouseAtualY;
+            const fotoScale = 1 + (heroProg * 0.06);
+            heroParallax.style.transform =
+              'translate3d(' + mouseAtualX.toFixed(2) + 'px, ' + fotoY.toFixed(2) + 'px, 0) scale(' + fotoScale.toFixed(4) + ')';
+            heroContent.style.transform = 'translate3d(0, ' + (-(scrollClamp * 0.06)).toFixed(2) + 'px, 0)';
+            if (heroCortina) {
+              heroCortina.style.opacity = (heroProg * 0.45).toFixed(3);
             }
           } else {
-            mouseAtualX = 0;
-            mouseAtualY = 0;
-          }
-
-          const fotoY = -(scrollClamp * 0.18) + mouseAtualY;
-          const fotoScale = 1 + (heroProg * 0.06);
-          heroParallax.style.transform =
-            'translate3d(' + mouseAtualX.toFixed(2) + 'px, ' + fotoY.toFixed(2) + 'px, 0) scale(' + fotoScale.toFixed(4) + ')';
-          heroContent.style.transform = 'translate3d(0, ' + (-(scrollClamp * 0.06)).toFixed(2) + 'px, 0)';
-          if (heroCortina) {
-            heroCortina.style.opacity = (heroProg * 0.45).toFixed(3);
+            heroParallax.style.transform = '';
+            heroContent.style.transform = '';
+            if (heroCortina) heroCortina.style.opacity = '0';
           }
         }
 
