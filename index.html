@@ -1361,6 +1361,17 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .faixa-galeria-trilha.is-dragging {
+      cursor: grabbing;
+    }
+
+    .faixa-galeria-trilha img {
+      pointer-events: none;
+      -webkit-user-drag: none;
     }
 
     .faixa-grupo-clone {
@@ -4588,31 +4599,56 @@
         });
       });
 
-      // Controles e autoplay contínuo (~42px/s) da faixa "A fazenda em fotos" — pausa ao passar o mouse ou tocar com o dedo
+      // Controles e autoplay contínuo (~42px/s) da faixa "A fazenda em fotos"
+      // Pausa no hover/toque e permite acelerar arrastando com o dedo, mouse, trackpad ou setas
       const faixaTrilha = document.getElementById('faixaGaleriaTrilha');
       const faixaPrev = document.getElementById('faixaPrev');
       const faixaNext = document.getElementById('faixaNext');
       if (faixaTrilha) {
-        let pausadoInteracao = false;
+        let pausadoHover = false;
+        let pausadoToque = false;
+        let arrastandoMouse = false;
+        let inicioX = 0;
+        let inicioScroll = 0;
+        let timerRetomar = null;
         let faixaVisivel = true;
         let ultimoTempo = 0;
         let posFloat = faixaTrilha.scrollLeft || 0;
 
+        function normalizarLoop() {
+          const metade = faixaTrilha.scrollWidth / 2;
+          if (metade <= 0) return;
+          if (faixaTrilha.scrollLeft >= metade) {
+            faixaTrilha.scrollLeft -= metade;
+          } else if (faixaTrilha.scrollLeft < 0) {
+            faixaTrilha.scrollLeft += metade;
+          }
+          posFloat = faixaTrilha.scrollLeft;
+        }
+
+        function agendarRetomada(ms) {
+          if (timerRetomar) window.clearTimeout(timerRetomar);
+          timerRetomar = window.setTimeout(() => {
+            pausadoToque = false;
+            normalizarLoop();
+            ultimoTempo = 0;
+          }, ms);
+        }
+
         if ('IntersectionObserver' in window) {
           const obsFaixa = new IntersectionObserver((entries) => {
             faixaVisivel = entries[0].isIntersecting;
-            if (faixaVisivel) {
-              posFloat = faixaTrilha.scrollLeft;
-            }
+            if (faixaVisivel) posFloat = faixaTrilha.scrollLeft;
             ultimoTempo = 0;
           }, { threshold: 0.01 });
           obsFaixa.observe(faixaTrilha);
         }
 
         function moverFaixa(dir) {
+          pausadoToque = true;
           const passo = Math.max(280, Math.round(faixaTrilha.clientWidth * 0.72));
           faixaTrilha.scrollBy({ left: dir * passo, behavior: 'smooth' });
-          window.setTimeout(() => { posFloat = faixaTrilha.scrollLeft; }, 350);
+          agendarRetomada(450);
         }
 
         if (faixaPrev) faixaPrev.addEventListener('click', () => moverFaixa(-1));
@@ -4623,30 +4659,70 @@
           else if (e.key === 'ArrowLeft') { e.preventDefault(); moverFaixa(-1); }
         });
 
-        function pausar() {
-          pausadoInteracao = true;
-        }
-        function retomar() {
-          if (!pausadoInteracao) return;
-          pausadoInteracao = false;
-          posFloat = faixaTrilha.scrollLeft;
+        // Hover / foco pausa, mas arrastar com o mouse ou rolar acelera livremente
+        faixaTrilha.addEventListener('mouseenter', () => { pausadoHover = true; });
+        faixaTrilha.addEventListener('mouseleave', () => {
+          pausadoHover = false;
+          if (arrastandoMouse) {
+            arrastandoMouse = false;
+            faixaTrilha.classList.remove('is-dragging');
+          }
+          normalizarLoop();
           ultimoTempo = 0;
-        }
+        });
+        faixaTrilha.addEventListener('focusin', () => { pausadoHover = true; });
+        faixaTrilha.addEventListener('focusout', () => { pausadoHover = false; normalizarLoop(); ultimoTempo = 0; });
 
-        faixaTrilha.addEventListener('mouseenter', pausar);
-        faixaTrilha.addEventListener('mouseleave', retomar);
-        faixaTrilha.addEventListener('focusin', pausar);
-        faixaTrilha.addEventListener('focusout', retomar);
-        faixaTrilha.addEventListener('pointerdown', pausar, { passive: true });
-        faixaTrilha.addEventListener('touchstart', pausar, { passive: true });
-        window.addEventListener('pointerup', retomar, { passive: true });
-        window.addEventListener('pointercancel', retomar, { passive: true });
-        window.addEventListener('touchend', retomar, { passive: true });
-        window.addEventListener('touchcancel', retomar, { passive: true });
+        // Arraste com mouse no desktop para acelerar a rolagem
+        faixaTrilha.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse') {
+            arrastandoMouse = true;
+            inicioX = e.clientX;
+            inicioScroll = faixaTrilha.scrollLeft;
+            faixaTrilha.classList.add('is-dragging');
+          } else {
+            pausadoToque = true;
+            if (timerRetomar) window.clearTimeout(timerRetomar);
+          }
+        }, { passive: true });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!arrastandoMouse) return;
+          const dx = e.clientX - inicioX;
+          faixaTrilha.scrollLeft = inicioScroll - (dx * 1.35);
+          posFloat = faixaTrilha.scrollLeft;
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+          if (arrastandoMouse) {
+            arrastandoMouse = false;
+            faixaTrilha.classList.remove('is-dragging');
+            normalizarLoop();
+            ultimoTempo = 0;
+          }
+        }, { passive: true });
+
+        // Toque no celular: preserva inércia do deslize do dedo e retoma o autoplay depois
+        faixaTrilha.addEventListener('touchstart', () => {
+          pausadoToque = true;
+          if (timerRetomar) window.clearTimeout(timerRetomar);
+        }, { passive: true });
+
+        faixaTrilha.addEventListener('touchend', () => agendarRetomada(550), { passive: true });
+        faixaTrilha.addEventListener('touchcancel', () => agendarRetomada(400), { passive: true });
+
+        // Enquanto o usuário desliza (inércia ou trackpad), sincroniza sem travar o movimento
+        faixaTrilha.addEventListener('scroll', () => {
+          if (pausadoToque || arrastandoMouse || pausadoHover) {
+            posFloat = faixaTrilha.scrollLeft;
+            if (pausadoToque) agendarRetomada(450);
+          }
+        }, { passive: true });
+
         document.addEventListener('visibilitychange', () => { ultimoTempo = 0; });
 
         function loopFaixa(agora) {
-          if (faixaVisivel && !pausadoInteracao && !document.hidden) {
+          if (faixaVisivel && !pausadoHover && !pausadoToque && !arrastandoMouse && !document.hidden) {
             if (ultimoTempo) {
               const dt = Math.min(0.05, (agora - ultimoTempo) / 1000);
               const metade = faixaTrilha.scrollWidth / 2;
