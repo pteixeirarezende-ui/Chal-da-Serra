@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chalé da Serra Ibitipoca — Design System &amp; Experiência Mineira</title>
+  <meta name="description" content="Design system com alma de roça mineira para a Pousada Fazenda e Pesqueiro Chalé da Serra, em Conceição do Ibitipoca (MG)." />
+
+  <!-- Tipografia oficial: Fraunces (títulos) + Plus Jakarta Sans (texto e interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. TOKENS — ROÇA MINEIRA (CALOROSO, BRASILEIRO, TRANSIÇÕES SUAVES)
+       ========================================================================== */
+    :root {
+      /* Quatro cores-mãe do logo e da fazenda */
+      --creme: #F7F1E3;          /* Cal de parede de fazenda */
+      --amarelo: #F7EA4C;        /* Amarelo vivo do logo */
+      --marrom: #561500;         /* Telhado colonial, madeira e terra torrada */
+      --verde: #2F4A33;          /* Mata da Mantiqueira */
+
+      /* Tons intermediários para transições suaves de luz solar e neblina */
+      --creme-sol: #FBF4D4;      /* Luz de manhã batendo na parede */
+      --amarelo-suave: #F6E58D;  /* Meio-tom aquarelado do degradê solar */
+      --areia-roca: #EDE2CA;     /* Terra seca clara */
+      --verde-escuro: #223825;   /* Sombra de mata */
+      --marrom-noite: #3B0E00;   /* Brasa de fogão a lenha */
+      --marrom-suave: #6E331D;   /* Texto de apoio quente (contraste > 7.8:1) */
+
+      /* Linhas e sombras sutis de profundidade */
+      --linha-marrom: rgba(86, 21, 0, 0.16);
+      --linha-creme: rgba(247, 241, 227, 0.20);
+      --sombra-foto: 0 18px 42px -16px rgba(59, 14, 0, 0.22);
+
+      /* Tipografia */
+      --font-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-texto: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Cantos pouco arredondados */
+      --raio-curto: 5px;
+      --raio-foto: 7px;
+
+      /* Escala de espaçamentos (base 4px) */
+      --sp-1: 0.25rem;   /* 4px */
+      --sp-2: 0.5rem;    /* 8px */
+      --sp-3: 0.75rem;   /* 12px */
+      --sp-4: 1rem;      /* 16px */
+      --sp-6: 1.5rem;    /* 24px */
+      --sp-8: 2rem;      /* 32px */
+      --sp-10: 2.5rem;   /* 40px */
+      --sp-12: 3rem;     /* 48px */
+      --sp-16: 4rem;     /* 64px */
+      --sp-20: 5rem;     /* 80px */
+      --sp-28: 7rem;     /* 112px */
+
+      --container: 1220px;
+      --curva: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET E BASE MOBILE-FIRST
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--creme);
+      color: var(--marrom);
+      font-family: var(--font-texto);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    ::selection {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--marrom);
+      outline-offset: 3px;
+    }
+
+    .fundo-escuro :focus-visible {
+      outline-color: var(--amarelo);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--sp-4);
+    }
+
+    /* ==========================================================================
+       3. SUPERFÍCIES E TRANSIÇÕES SUAVES (SEM CORTE BRUSCO!)
+       ========================================================================== */
+    .secao-creme {
+      background-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    /* Degradê suave de sol da manhã (substitui o amarelo chapado brusco!) */
+    .secao-sol-suave {
+      background: linear-gradient(
+        180deg,
+        var(--creme) 0%,
+        var(--creme-sol) 22%,
+        var(--amarelo-suave) 52%,
+        var(--creme-sol) 80%,
+        var(--creme) 100%
+      );
+      color: var(--marrom);
+      position: relative;
+    }
+
+    /* Faixa Verde Mata com profundidade natural de serra */
+    .secao-mata {
+      background: linear-gradient(180deg, var(--verde) 0%, var(--verde-escuro) 100%);
+      color: var(--creme);
+      position: relative;
+    }
+
+    /* Faixa Marrom Noturna / Fogão a Lenha */
+    .secao-brasa {
+      background:
+        radial-gradient(ellipse 75% 50% at 50% 0%, rgba(247, 234, 76, 0.14), transparent 70%),
+        linear-gradient(180deg, var(--marrom) 0%, var(--marrom-noite) 100%);
+      color: var(--creme);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       4. TIPOGRAFIA BRASILEIRA ACOLHEDORA
+       ========================================================================== */
+    h1, h2, h3, h4, .font-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 65, "WONK" 1;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .t-hero {
+      font-size: clamp(2.45rem, 6.8vw, 5.1rem);
+      line-height: 1.04;
+    }
+
+    .t-secao {
+      font-size: clamp(1.95rem, 4.4vw, 3.35rem);
+      line-height: 1.1;
+    }
+
+    .t-capitulo {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.15;
+    }
+
+    .t-chale {
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      line-height: 1.22;
+    }
+
+    .t-chapeu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-texto);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .t-chapeu::before {
+      content: "✦";
+      font-size: 0.85em;
+    }
+
+    .italico {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       5. DOIS ESTILOS DE BOTÃO, LIMPOS E TÁTEIS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 52px;
+      padding: 0.88rem 1.7rem;
+      border-radius: var(--raio-curto);
+      border: 1.5px solid transparent;
+      font-family: var(--font-texto);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      transition: transform 240ms var(--curva), background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 240ms var(--curva);
+    }
+
+    .btn svg {
+      flex-shrink: 0;
+      transition: transform 240ms var(--curva);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:hover svg.seta {
+      transform: translateX(4px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Estilo 1: Sólido */
+    .btn-solido {
+      background-color: var(--marrom);
+      color: var(--creme);
+      border-color: var(--marrom);
+      box-shadow: 0 8px 20px -8px rgba(86, 21, 0, 0.38);
+    }
+
+    .btn-solido:hover {
+      background-color: var(--verde);
+      border-color: var(--verde);
+      color: var(--creme);
+    }
+
+    .fundo-escuro .btn-solido,
+    .btn-solido--sol {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+      border-color: var(--amarelo);
+      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.35);
+    }
+
+    .fundo-escuro .btn-solido:hover,
+    .btn-solido--sol:hover {
+      background-color: var(--creme);
+      border-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    /* Estilo 2: Contorno */
+    .btn-contorno {
+      background-color: transparent;
+      color: var(--marrom);
+      border-color: var(--marrom);
+    }
+
+    .btn-contorno:hover {
+      background-color: var(--marrom);
+      color: var(--creme);
+    }
+
+    .fundo-escuro .btn-contorno {
+      color: var(--creme);
+      border-color: rgba(247, 241, 227, 0.7);
+    }
+
+    .fundo-escuro .btn-contorno:hover {
+      background-color: var(--creme);
+      border-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    /* ==========================================================================
+       6. HEADER COM TRANSIÇÃO SUAVE
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      color: var(--creme);
+      transition: background-color 300ms var(--curva), color 300ms var(--curva), border-color 300ms ease, padding 300ms var(--curva);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(247, 241, 227, 0.96);
+      color: var(--marrom);
+      border-bottom-color: var(--linha-marrom);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--amarelo);
+      background-color: var(--amarelo);
+      flex-shrink: 0;
+      transition: transform 360ms var(--curva);
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .brand-title {
+      font-family: var(--font-titulo);
+      font-size: 1.18rem;
+      line-height: 1.05;
+      display: block;
+    }
+
+    .brand-loc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: var(--sp-8);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-desktop a {
+      position: relative;
+      padding-block: 4px;
+    }
+
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 260ms var(--curva);
+    }
+
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-cta-wrap { display: none; }
+
+    .site-header:not(.is-scrolled) .header-cta-wrap .btn-solido {
+      background-color: var(--amarelo);
+      border-color: var(--amarelo);
+      color: var(--marrom);
+    }
+
+    .site-header:not(.is-scrolled) .header-cta-wrap .btn-solido:hover {
+      background-color: var(--creme);
+      border-color: var(--creme);
+    }
+
+    .btn-menu-mobile {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid currentColor;
+      border-radius: var(--raio-curto);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .menu-mobile {
+      display: none;
+      background-color: var(--marrom);
+      color: var(--creme);
+      padding: var(--sp-6) var(--sp-4) var(--sp-8);
+      border-bottom: 3px solid var(--amarelo);
+    }
+
+    .menu-mobile.is-open { display: block; }
+
+    .menu-mobile nav {
+      display: grid;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-6);
+    }
+
+    .menu-mobile nav a {
+      font-family: var(--font-titulo);
+      font-size: 1.45rem;
+      padding-block: var(--sp-2);
+      border-bottom: 1px solid var(--linha-creme);
+    }
+
+    /* ==========================================================================
+       7. HERO: FOTO REAL EM TELA CHEIA + DEGRADÊ DE FUSÃO SUAVE NO RODAPÉ
+       No celular a foto aparece inteira na primeira tela (100svh). Um botão só.
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 120px;
+      padding-bottom: clamp(4.5rem, 11vh, 7.5rem);
+      overflow: hidden;
+      background-color: var(--verde);
+      color: var(--creme);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 108%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.06);
+      transition: transform 1800ms var(--curva);
+      will-change: transform;
+    }
+
+    .js-loaded .hero-media img {
+      transform: scale(1);
+    }
+
+    /* Degradê atmosférico que protege o título e derrete suavemente no Creme (#F7F1E3) embaixo */
+    .hero-fusao {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(34, 16, 6, 0.52) 0%,
+        rgba(34, 16, 6, 0.26) 42%,
+        rgba(34, 16, 6, 0.48) 74%,
+        rgba(247, 241, 227, 0.88) 95%,
+        var(--creme) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: var(--sp-3);
+    }
+
+    .hero-title {
+      color: var(--creme);
+      max-width: 15.5ch;
+      margin-bottom: var(--sp-6);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amarelo);
+    }
+
+    /* ==========================================================================
+       8. CHARMES MINEIROS ("EFEITO UAU" DE ROÇA BRASILEIRA)
+       ========================================================================== */
+    /* Charme A: Friso de Ladrilho Hidráulico Mineiro (inspirado na foto real da varanda!) */
+    .friso-ladrilho {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding-block: var(--sp-4);
+      opacity: 0.72;
+      overflow: hidden;
+    }
+
+    .friso-ladrilho::before,
+    .friso-ladrilho::after {
+      content: "";
+      height: 1px;
+      width: min(26vw, 200px);
+      background-color: currentColor;
+      opacity: 0.28;
+    }
+
+    /* Charme B: "Abra a Janela do Chalé" — Venezianas de madeira em 3D que se abrem no scroll/clique */
+    .secao-prosa {
+      padding-block: var(--sp-12) var(--sp-16);
+    }
+
+    .prosa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+      align-items: center;
+    }
+
+    .janela-mineira-palco {
+      width: min(76%, 360px);
+      margin-inline: auto;
+      perspective: 1400px;
+    }
+
+    .janela-moldura {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--raio-foto);
+      border: 10px solid var(--marrom);
+      background-color: var(--marrom-noite);
+      box-shadow: var(--sombra-foto);
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    .janela-vista {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .janela-vista img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1100ms var(--curva);
+    }
+
+    .janela-moldura.is-aberta .janela-vista img {
+      transform: scale(1.04);
+    }
+
+    /* As duas folhas de madeira da janela mineira */
+    .folha-janela {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background-color: #6B2208;
+      border: 2px solid var(--marrom);
+      z-index: 4;
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px;
+      transition: transform 1200ms cubic-bezier(0.2, 0.9, 0.25, 1);
+      transform-style: preserve-3d;
+      box-shadow: 0 10px 24px rgba(35, 10, 0, 0.35);
+    }
+
+    .folha-janela span {
+      display: block;
+      background-color: #7E2B0D;
+      border: 1.5px solid #451200;
+      border-radius: 2px;
+    }
+
+    .folha-esq {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .folha-esq::after,
+    .folha-dir::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 26px;
+      margin-top: -13px;
+      border-radius: 3px;
+      background-color: var(--amarelo);
+      border: 1px solid #3B0E00;
+    }
+
+    .folha-esq::after {
+      right: 5px;
+    }
+
+    .folha-dir::after {
+      left: 5px;
+    }
+
+    .folha-dir {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .janela-moldura.is-aberta .folha-esq {
+      transform: rotateY(-108deg);
+    }
+
+    .janela-moldura.is-aberta .folha-dir {
+      transform: rotateY(108deg);
+    }
+
+    .janela-dica {
+      margin-top: var(--sp-3);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--marrom-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    /* Sabores & Momentos da Sede (com troca de foto real!) */
+    .prosa-texto {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+    }
+
+    .prosa-frase {
+      font-family: var(--font-titulo);
+      font-size: clamp(1.65rem, 3.3vw, 2.55rem);
+      line-height: 1.18;
+    }
+
+    .quitandas-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quitanda-btn {
+      padding: 0.55rem 1rem;
+      border-radius: var(--raio-curto);
+      border: 1.5px solid rgba(86, 21, 0, 0.28);
+      background-color: rgba(247, 241, 227, 0.7);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--marrom);
+      transition: all 220ms var(--curva);
+    }
+
+    .quitanda-btn:hover {
+      border-color: var(--marrom);
+      background-color: var(--creme);
+    }
+
+    .quitanda-btn.is-active {
+      background-color: var(--marrom);
+      border-color: var(--marrom);
+      color: var(--amarelo);
+      transform: translateY(-1px);
+    }
+
+    .quitanda-desc {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--marrom-suave);
+      max-width: 50ch;
+      min-height: 3.3em;
+    }
+
+    /* Charme C: Divisor SVG do Logo (3 telhados + 2 chaminés + curvas da serra) */
+    .divisor-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-block: var(--sp-6);
+      overflow: hidden;
+    }
+
+    .divisor-logo-svg {
+      width: min(100%, 640px);
+      height: auto;
+    }
+
+    .divisor-logo-svg .traco-serra {
+      stroke-dasharray: 760;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1400ms var(--curva);
+    }
+
+    .js-ready .divisor-logo-svg .traco-serra {
+      stroke-dashoffset: 760;
+    }
+
+    .js-ready .divisor-logo-svg.is-drawn .traco-serra {
+      stroke-dashoffset: 0;
+    }
+
+    .divisor-logo-svg .telhado-fill {
+      transition: opacity 700ms var(--curva) 220ms, transform 700ms var(--curva) 220ms;
+    }
+
+    .js-ready .divisor-logo-svg .telhado-fill {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .js-ready .divisor-logo-svg.is-drawn .telhado-fill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Charme D: "Mar de Morros" — Horizonte em 3 camadas de neblina de Minas com parallax */
+    .mar-de-morros {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+      overflow: hidden;
+      background-color: var(--creme);
+      margin-bottom: -1px;
+    }
+
+    .mar-de-morros svg {
+      width: 100%;
+      height: clamp(78px, 13vw, 155px);
+      display: block;
+    }
+
+    .morro-layer {
+      will-change: transform;
+      transition: transform 90ms linear;
+    }
+
+    /* Revelações suaves de scroll */
+    .js-ready .revelar-foto {
+      clip-path: inset(8% 0 8% 0 round 7px);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: clip-path 950ms var(--curva), opacity 750ms var(--curva), transform 950ms var(--curva);
+    }
+
+    .js-ready .revelar-foto.is-visible {
+      clip-path: inset(0% 0 0% 0 round 7px);
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .revelar-texto {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 750ms var(--curva), transform 750ms var(--curva);
+    }
+
+    .js-ready .revelar-texto.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. CHALÉS: FOTO REAL GRANDE, NOME E UMA LINHA. SEM CAIXA.
+       Charme extra: botão "Ver por dentro ↔" que alterna exterior e interior real!
+       ========================================================================== */
+    .secao-chales {
+      padding-block: var(--sp-16);
+    }
+
+    .cabecalho-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-12);
+    }
+
+    .lista-chales {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-12);
+    }
+
+    .chale-item {
+      display: block;
+    }
+
+    .chale-quadro {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      margin-bottom: var(--sp-4);
+      background-color: var(--areia-roca);
+    }
+
+    .chale-quadro img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 520ms var(--curva), transform 850ms var(--curva);
+    }
+
+    .chale-quadro .img-interior {
+      opacity: 0;
+    }
+
+    .chale-item.mostrando-interior .chale-quadro .img-interior {
+      opacity: 1;
+    }
+
+    .chale-item:hover .chale-quadro img {
+      transform: scale(1.04);
+    }
+
+    .btn-espiar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 4;
+      background-color: rgba(247, 241, 227, 0.94);
+      color: var(--marrom);
+      border: 1px solid rgba(86, 21, 0, 0.25);
+      border-radius: var(--raio-curto);
+      padding: 0.42rem 0.78rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .btn-espiar:hover,
+    .chale-item.mostrando-interior .btn-espiar {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+      border-color: var(--marrom);
+    }
+
+    .chale-titulo-linha {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      margin-bottom: 0.25rem;
+    }
+
+    .chale-uma-linha {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--marrom-suave);
+      max-width: 58ch;
+    }
+
+    /* ==========================================================================
+       10. EXPERIÊNCIAS: BLOCOS ALTERNADOS COM FOTOS REAIS + TEXTO CURTO
+       Sem cards e sem ícones.
+       ========================================================================== */
+    .secao-experiencias {
+      padding-block: var(--sp-16) var(--sp-20);
+    }
+
+    .exp-lista {
+      display: grid;
+      gap: var(--sp-16);
+    }
+
+    .exp-bloco {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+      align-items: center;
+    }
+
+    .exp-quadro {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+    }
+
+    .exp-quadro img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 850ms var(--curva);
+    }
+
+    .exp-quadro:hover img {
+      transform: scale(1.045);
+    }
+
+    .exp-texto {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      max-width: 44ch;
+    }
+
+    .exp-num {
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--amarelo);
+    }
+
+    .exp-texto h3 {
+      color: var(--creme);
+    }
+
+    .exp-texto p {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.66;
+      color: rgba(247, 241, 227, 0.9);
+    }
+
+    /* ==========================================================================
+       11. GALERIA ASSIMÉTRICA 100% REAL (CANTOS POUCO ARREDONDADOS — 7PX)
+       ========================================================================== */
+    .secao-galeria {
+      padding-block: var(--sp-16);
+    }
+
+    .galeria-assimetrica {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-4);
+      align-items: start;
+    }
+
+    .gal-item {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .gal-2, .gal-5 {
+      grid-column: 1 / -1;
+    }
+
+    .gal-3 {
+      margin-top: var(--sp-4);
+    }
+
+    .gal-quadro {
+      overflow: hidden;
+      border-radius: var(--raio-foto);
+      background-color: var(--areia-roca);
+      box-shadow: var(--sombra-foto);
+    }
+
+    .gal-quadro img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 750ms var(--curva);
+    }
+
+    .gal-item:hover .gal-quadro img {
+      transform: scale(1.045);
+    }
+
+    .gal-cap {
+      margin-top: 0.55rem;
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--marrom-suave);
+    }
+
+    /* Etiqueta que segue o cursor sobre as fotos no desktop */
+    .cursor-foto {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      pointer-events: none;
+      background-color: var(--amarelo);
+      color: var(--marrom);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--raio-curto);
+      border: 1.5px solid var(--marrom);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .cursor-foto.is-active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ==========================================================================
+       12. CADERNO DO DESIGN SYSTEM (INTEGRADO AO CLIMA DE FAZENDA)
+       ========================================================================== */
+    .secao-sistema {
+      padding-block: var(--sp-16);
+      border-top: 1px solid var(--linha-marrom);
+    }
+
+    .paleta-faixas {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1.5px solid var(--marrom);
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+    }
+
+    .amostra-cor {
+      padding: var(--sp-8) var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      text-align: left;
+      transition: padding-left 240ms var(--curva);
+    }
+
+    .amostra-cor:hover {
+      padding-left: calc(var(--sp-6) + 6px);
+    }
+
+    .amostra-hex {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.24rem 0.55rem;
+      border: 1px solid currentColor;
+      border-radius: var(--raio-curto);
+      width: fit-content;
+    }
+
+    .amostra-nome {
+      font-family: var(--font-titulo);
+      font-size: 1.55rem;
+      margin-top: var(--sp-6);
+      display: block;
+    }
+
+    .amostra-uso {
+      font-size: 0.88rem;
+      margin-top: 0.25rem;
+      display: block;
+      opacity: 0.9;
+    }
+
+    .matriz-contraste {
+      margin-top: var(--sp-8);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+    }
+
+    .par-contraste {
+      padding: var(--sp-4) var(--sp-5);
+      border-radius: var(--raio-curto);
+      border: 1px solid var(--linha-marrom);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .nota-aa {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid currentColor;
+      border-radius: var(--raio-curto);
+      white-space: nowrap;
+    }
+
+    .pauta-tipos {
+      display: grid;
+      border-top: 1.5px solid var(--marrom);
+    }
+
+    .pauta-linha {
+      padding-block: var(--sp-6);
+      border-bottom: 1px solid var(--linha-marrom);
+      display: grid;
+      gap: var(--sp-3);
+    }
+
+    .pauta-spec {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-6);
+      color: var(--marrom-suave);
+    }
+
+    .mostruario-botoes {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1.5px solid var(--marrom);
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+    }
+
+    .palco-botao {
+      padding: var(--sp-8) var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .palco-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    .regua-espacos {
+      margin-top: var(--sp-10);
+      display: grid;
+      border-top: 1.5px solid var(--marrom);
+    }
+
+    .regua-linha {
+      padding-block: var(--sp-3);
+      border-bottom: 1px solid var(--linha-marrom);
+      display: grid;
+      grid-template-columns: 88px 56px 1fr;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .regua-barra {
+      height: 12px;
+      background-color: var(--verde);
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       13. CONVITE FINAL & LIGHTBOX
+       ========================================================================== */
+    .secao-convite {
+      padding-block: var(--sp-20);
+      text-align: center;
+    }
+
+    .convite-miolo {
+      max-width: 42rem;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-6);
+    }
+
+    .rodape {
+      padding-block: var(--sp-8);
+      border-top: 1px solid var(--linha-creme);
+      font-size: 0.875rem;
+    }
+
+    .rodape-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(42, 11, 0, 0.96);
+      color: var(--creme);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-6);
+      gap: var(--sp-4);
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox img {
+      max-width: min(960px, 92vw);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: var(--raio-foto);
+      border: 2px solid var(--amarelo);
+    }
+
+    .lightbox-fechar {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .aviso-copia {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--marrom);
+      color: var(--amarelo);
+      border: 1.5px solid var(--amarelo);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--raio-curto);
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 130;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .aviso-copia.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       14. BREAKPOINTS DESKTOP
+       ========================================================================== */
+    @media (min-width: 680px) {
+      .container { padding-inline: var(--sp-8); }
+      .paleta-faixas { grid-template-columns: repeat(2, 1fr); }
+      .matriz-contraste { grid-template-columns: repeat(2, 1fr); }
+      .mostruario-botoes { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop { display: flex; }
+      .header-cta-wrap { display: block; }
+      .btn-menu-mobile { display: none; }
+      .menu-mobile { display: none !important; }
+
+      .prosa-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: var(--sp-16);
+      }
+
+      .secao-chales,
+      .secao-galeria,
+      .secao-sistema {
+        padding-block: var(--sp-28);
+      }
+
+      /* Chalés assimétricos e arejados */
+      .lista-chales {
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: var(--sp-8);
+        row-gap: var(--sp-16);
+      }
+
+      .chale-item:nth-child(1) { grid-column: 1 / 8; }
+      .chale-item:nth-child(2) { grid-column: 8 / 13; margin-top: var(--sp-16); }
+      .chale-item:nth-child(3) { grid-column: 3 / 10; }
+
+      /* Experiências alternadas */
+      .exp-bloco {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--sp-10);
+      }
+
+      .exp-bloco .exp-quadro { grid-column: 1 / 8; }
+      .exp-bloco .exp-texto { grid-column: 8 / 13; }
+
+      .exp-bloco:nth-child(even) .exp-quadro {
+        grid-column: 6 / 13;
+        order: 2;
+      }
+
+      .exp-bloco:nth-child(even) .exp-texto {
+        grid-column: 1 / 6;
+        order: 1;
+      }
+
+      /* Galeria assimétrica de 12 colunas com fotos 100% reais */
+      .galeria-assimetrica {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--sp-6);
+      }
+
+      .gal-1 { grid-column: 1 / 5; grid-row: 1; }
+      .gal-2 { grid-column: 5 / 13; grid-row: 1; margin-top: var(--sp-10); }
+      .gal-3 { grid-column: 1 / 6; grid-row: 2; margin-top: 0; }
+      .gal-4 { grid-column: 6 / 13; grid-row: 2; margin-top: -1.5rem; }
+      .gal-5 { grid-column: 2 / 8; grid-row: 3; margin-top: var(--sp-4); }
+      .gal-6 { grid-column: 8 / 13; grid-row: 3; margin-top: -1rem; }
+
+      .paleta-faixas { grid-template-columns: repeat(4, 1fr); }
+      .pauta-linha { grid-template-columns: 260px 1fr; align-items: baseline; }
+      .rodape-inner { flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Etiqueta que segue o cursor nas fotos (desktop) -->
+  <div class="cursor-foto" id="cursorFoto" aria-hidden="true">Ver foto +</div>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Chalé da Serra Ibitipoca">
+        <img src="fotos/logo-chale-da-serra.jpg" alt="Logo Chalé da Serra" class="brand-logo" width="46" height="46" />
+        <span>
+          <span class="brand-title">Chalé da Serra</span>
+          <span class="brand-loc">Ibitipoca · Minas Gerais</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#prosa">A Roça</a>
+        <a href="#chales">Chalés</a>
+        <a href="#experiencias">Vivências</a>
+        <a href="#galeria">Fotos Reais</a>
+        <a href="#cores">Design System</a>
+      </nav>
+
+      <div class="header-cta-wrap">
+        <a href="#convite" class="btn btn-solido">Reservar no WhatsApp</a>
+      </div>
+
+      <button type="button" class="btn-menu-mobile" id="btnMenuMobile" aria-expanded="false" aria-controls="menuMobile" aria-label="Abrir menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="menu-mobile fundo-escuro" id="menuMobile">
+      <nav aria-label="Menu mobile">
+        <a href="#prosa">Cheiro de Roça</a>
+        <a href="#chales">Nossos Chalés</a>
+        <a href="#experiencias">Pesqueiro, Cavalos &amp; Mesa</a>
+        <a href="#galeria">Álbum da Fazenda</a>
+        <a href="#cores">Cores, Tipos &amp; Botões</a>
+      </nav>
+      <a href="#convite" class="btn btn-solido" style="width: 100%;">Chamar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         HERO COM FOTO REAL DA POUSADA EM TELA CHEIA (MOBILE E DESKTOP)
+         Fusão suave em degradê com o Creme (#F7F1E3) na base. Um botão só.
+         ==================================================================== -->
+    <section class="hero fundo-escuro" id="hero">
+      <div class="hero-media">
+        <img
+          id="heroPhoto"
+          src="fotos/baixadas/330084422.jpg"
+          alt="Açude espelhado, barranco de terra vermelha e morros verdes da Pousada Chalé da Serra em Ibitipoca"
+        />
+      </div>
+      <div class="hero-fusao" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <span class="hero-local">✦ Pousada Fazenda &amp; Pesqueiro · Conceição do Ibitipoca, MG</span>
+        <h1 class="t-hero hero-title">
+          Sossego de roça mineira aos pés de <em>Ibitipoca</em>.
+        </h1>
+        <a href="#convite" class="btn btn-solido">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          Reservar pelo WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEGUNDA DOBRA EM DEGRADÊ SUAVE DE SOL DA MANHÃ (SEM CORTE BRUSCO!)
+         Charme "Abra a Janela do Chalé" (3D) + Quitandas reais da sede
+         ==================================================================== -->
+    <section class="secao-sol-suave secao-prosa" id="prosa">
+      <div class="container">
+        <!-- Friso inspirado nos ladrilhos hidráulicos reais da varanda da pousada -->
+        <div class="friso-ladrilho" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" stroke="#561500" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#2F4A33"/></svg>
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="5" y="5" width="18" height="18" transform="rotate(45 14 5)" stroke="#561500" stroke-width="1.4"/><circle cx="14" cy="14" r="3.5" fill="#561500"/></svg>
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" stroke="#561500" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#2F4A33"/></svg>
+        </div>
+
+        <div class="prosa-grid" style="margin-top: var(--sp-8);">
+          <!-- Charme UAU: Janela de madeira 3D que se abre para a foto real da janela de tijolinho -->
+          <div class="janela-mineira-palco revelar-texto">
+            <div class="janela-moldura" id="janelaMineira" role="button" tabindex="0" aria-label="Abrir ou fechar as folhas da janela do chalé">
+              <div class="janela-vista">
+                <img id="janelaFoto" src="fotos/baixadas/441778532.jpg" alt="Vista real da janela de tijolinho do chalé para o pasto verde da fazenda" />
+              </div>
+              <div class="folha-janela folha-esq" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="folha-janela folha-dir" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="janela-dica">
+              <span>↔ Toque na janela para abrir ou fechar as folhas de madeira</span>
+            </div>
+          </div>
+
+          <!-- Prosa mineira + Sabores reais da lousa da sede -->
+          <div class="prosa-texto revelar-texto">
+            <span class="t-chapeu">Jeito mineiro de receber</span>
+            <p class="prosa-frase">
+              Aqui você abre a janela de madeira e dá de cara com o pasto verde, o açude calmo e o cheirinho de <span class="italico">café moído na hora</span> subindo da sede.
+            </p>
+
+            <div>
+              <span style="display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.65rem;">
+                Toque nos momentos da roça (troca a vista da janela):
+              </span>
+              <div class="quitandas-lista" role="tablist" aria-label="Sabores e momentos reais da fazenda">
+                <button type="button" class="quitanda-btn is-active" data-foto="fotos/baixadas/441778532.jpg" data-texto="Acordar sem despertador, abrir a janela de tijolinho para o morro verde e descer para o café colonial completo incluso na diária.">
+                  Janela da Manhã
+                </button>
+                <button type="button" class="quitanda-btn" data-foto="fotos/baixadas/286420097.jpg" data-texto="Na varanda da sede tem bule na mesa, café moído na hora, pão de canela quentinho, pão com linguiça e frango caipira no almoço.">
+                  Café &amp; Frango Caipira
+                </button>
+                <button type="button" class="quitanda-btn" data-foto="fotos/baixadas/298709144.jpg" data-texto="Gramado livre para as crianças passearem com o pônei manso enquanto os adultos descansam sem preocupação.">
+                  Tarde com o Pônei
+                </button>
+                <button type="button" class="quitanda-btn" data-foto="fotos/baixadas/299683365.jpg" data-texto="Fim de tarde na beira do açude pescando em família, com a luz do sol atravessando as árvores da encosta.">
+                  Beira do Pesqueiro
+                </button>
+              </div>
+            </div>
+
+            <p class="quitanda-desc" id="quitandaDesc">
+              Acordar sem despertador, abrir a janela de tijolinho para o morro verde e descer para o café colonial completo incluso na diária.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHALÉS REAIS — FOTO GRANDE, NOME E UMA LINHA (SEM CAIXA E SEM SOMBRA)
+         Com charme interativo "Ver por dentro ↔" mostrando os quartos reais!
+         ==================================================================== -->
+    <section class="secao-creme secao-chales" id="chales">
+      <div class="container">
+        <!-- Divisor SVG fiel ao logo da pousada (desenha o traço no scroll) -->
+        <div class="divisor-logo-wrap" style="margin-bottom: var(--sp-12); padding-top: 0;">
+          <svg class="divisor-logo-svg js-draw-svg" viewBox="0 0 680 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Divisor em SVG com os telhados e a serra do logo Chalé da Serra">
+            <path class="telhado-fill" d="M214 96 L252 54 L305 61 L293 75 L254 63 L223 96 Z" fill="#561500"/>
+            <path class="telhado-fill" d="M266 52 L322 12 L354 17 L354 8 L367 8 L367 20 L388 23 L414 48 L398 45 L380 28 L377 28 L377 38 L363 35 L363 23 L325 18 L276 54 Z" fill="#561500"/>
+            <path class="traco-serra" d="M279 56 L326 22" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="telhado-fill" d="M294 76 L342 34 L381 41 L381 30 L393 30 L393 43 L424 49 L456 80 L380 58 L344 42 L305 76 Z" fill="#561500"/>
+            <path class="traco-serra" d="M310 77 L346 46" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="traco-serra" d="M24 118 Q245 64 472 98" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+            <path class="traco-serra" d="M286 98 Q465 56 656 120" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+            <path class="traco-serra" d="M332 98 Q478 74 590 112" stroke="#561500" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="cabecalho-editorial revelar-texto">
+          <span class="t-chapeu">Acomodações Reais da Fazenda</span>
+          <h2 class="t-secao">Tijolinho, telha vã e <span class="italico">madeira quentinha</span></h2>
+        </div>
+
+        <div class="lista-chales">
+          <!-- Chalé 1: Tijolinho da Encosta (Exterior 429120359.jpg ↔ Interior 298729607.jpg) -->
+          <article class="chale-item">
+            <div class="chale-quadro revelar-foto">
+              <img class="img-exterior" src="fotos/baixadas/429120359.jpg" alt="Chalés de tijolinho à vista com telhado colonial ao pé da mata" />
+              <img class="img-interior" src="fotos/baixadas/298729607.jpg" alt="Quarto interno do chalé com parede de tijolinho e janela de madeira" />
+              <button type="button" class="btn-espiar js-toggle-interior">Ver por dentro ↔</button>
+            </div>
+            <div class="revelar-texto">
+              <div class="chale-titulo-linha">
+                <h3 class="t-chale">Chalés de Tijolinho da Encosta</h3>
+              </div>
+              <p class="chale-uma-linha">Tijolinho à vista, janela quadriculada de madeira, TV, frigobar e silêncio ao pé da mata.</p>
+            </div>
+          </article>
+
+          <!-- Chalé 2: Alpinos de Madeira (Exterior 905874654.jpg ↔ Interior 608124109.jpg) -->
+          <article class="chale-item">
+            <div class="chale-quadro revelar-foto">
+              <img class="img-exterior" src="fotos/baixadas/905874654.jpg" alt="Chalés alpinos de madeira sob eucaliptos e céu azul" />
+              <img class="img-interior" src="fotos/baixadas/608124109.jpg" alt="Interior todo revestido em madeira do chalé alpino com cama de casal" />
+              <button type="button" class="btn-espiar js-toggle-interior">Ver por dentro ↔</button>
+            </div>
+            <div class="revelar-texto">
+              <div class="chale-titulo-linha">
+                <h3 class="t-chale">Chalés Alpinos dos Eucaliptos</h3>
+              </div>
+              <p class="chale-uma-linha">Madeira aconchegante do piso ao teto inclinado, cama de casal com cabeceira entalhada e ar puro da serra.</p>
+            </div>
+          </article>
+
+          <!-- Chalé 3: Suítes Família & Casal da Sede (Interior amarelo 298736768.jpg ↔ Família 180262678.jpg) -->
+          <article class="chale-item">
+            <div class="chale-quadro revelar-foto">
+              <img class="img-exterior" src="fotos/baixadas/298736768.jpg" alt="Suíte aconchegante de parede amarela com cama de casal" />
+              <img class="img-interior" src="fotos/baixadas/180262678.jpg" alt="Quarto amplo para família com quatro camas arrumadas" />
+              <button type="button" class="btn-espiar js-toggle-interior">Ver opção família ↔</button>
+            </div>
+            <div class="revelar-texto">
+              <div class="chale-titulo-linha">
+                <h3 class="t-chale">Quartos Casal &amp; Família da Sede</h3>
+              </div>
+              <p class="chale-uma-linha">Acomodações práticas para casais ou grupos de até 5 pessoas, coladinhas no café colonial e no restaurante.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TRANSIÇÃO "MAR DE MORROS DE MINAS" EM 3 CAMADAS COM PARALLAX SUAVE
+         Elimina qualquer troca brusca entre o Creme e a Faixa Verde Mata!
+         ==================================================================== -->
+    <div class="mar-de-morros" aria-hidden="true">
+      <svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Camada distante (neblina da Mantiqueira) -->
+        <path class="morro-layer" data-speed="0.06" d="M0 92 Q260 18 560 72 T1140 52 T1440 84 V165 H0 Z" fill="#C9D3C4"/>
+        <!-- Camada intermediária -->
+        <path class="morro-layer" data-speed="0.03" d="M0 118 Q360 54 740 104 T1440 76 V165 H0 Z" fill="#6F886D"/>
+        <!-- Camada frontal Verde Mata com a silhueta dos 3 telhados do logo no alto da colina -->
+        <path d="M0 144 Q420 82 880 128 T1440 116 V165 H0 Z" fill="#2F4A33"/>
+        <path d="M812 118 L832 95 L858 99 L852 106 L834 100 L818 118 Z M838 94 L868 72 L885 75 L885 69 L892 69 L892 77 L904 79 L918 93 Z M853 108 L880 84 L902 88 L902 81 L909 81 L909 90 L926 94 L944 111 Z" fill="#2F4A33"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         FAIXA VERDE MATA (#2F4A33) — EXPERIÊNCIAS REAIS EM BLOCOS ALTERNADOS
+         Foto grande + texto curto. Sem cards e sem ícones.
+         ==================================================================== -->
+    <section class="secao-mata fundo-escuro secao-experiencias" id="experiencias">
+      <div class="container">
+        <div class="cabecalho-editorial revelar-texto">
+          <span class="t-chapeu" style="color: var(--amarelo);">Vida na Roça</span>
+          <h2 class="t-secao">Tudo para curtir o dia <span class="italico" style="color: var(--amarelo);">sem sair da fazenda</span></h2>
+        </div>
+
+        <div class="exp-lista">
+          <!-- 01: Pesqueiro real (pai e filho pescando no raio de sol) -->
+          <article class="exp-bloco">
+            <div class="exp-quadro revelar-foto" data-lightbox="fotos/baixadas/299683365.jpg" data-caption="Pai e filho pescando na beira do açude da Pousada Chalé da Serra">
+              <img src="fotos/baixadas/299683365.jpg" alt="Pai de chapéu e filho pescando juntos na margem gramada do açude sob um raio de sol" />
+            </div>
+            <div class="exp-texto revelar-texto">
+              <span class="exp-num">01 — Beira do Açude</span>
+              <h3 class="t-capitulo">Pesqueiro tranquilo para pais e filhos</h3>
+              <p>Água mansa cercada de taboas e morros verdes. Lugar de puxar um chapéu de palha, jogar a linha sem pressa e comemorar cada peixe fisgado com as crianças.</p>
+            </div>
+          </article>
+
+          <!-- 02: Cavalos reais na cerca branca -->
+          <article class="exp-bloco">
+            <div class="exp-quadro revelar-foto" data-lightbox="fotos/baixadas/668650996.jpg" data-caption="Cavalos encilhados na cerca branca da fazenda prontos para o passeio">
+              <img src="fotos/baixadas/668650996.jpg" alt="Cavalos mansos encilhados junto à cerca branca e eucaliptos da fazenda" />
+            </div>
+            <div class="exp-texto revelar-texto">
+              <span class="exp-num">02 — Cerca Branca &amp; Pasto</span>
+              <h3 class="t-capitulo">Passeio a cavalo e pônei no gramado</h3>
+              <p>Cavalos mansos já encilhados para bater estrada pelos pastos da propriedade, além do pônei dócil que faz a alegria dos pequenos no gramado da sede.</p>
+            </div>
+          </article>
+
+          <!-- 03: Varanda real com ladrilho hidráulico, telha vã e mesa posta -->
+          <article class="exp-bloco">
+            <div class="exp-quadro revelar-foto" data-lightbox="fotos/baixadas/905876481.jpg" data-caption="Varanda de telha colonial, ladrilho hidráulico, churrasqueira e mesa posta">
+              <img src="fotos/baixadas/905876481.jpg" alt="Varanda coberta com telha colonial, bancada de ladrilho hidráulico, churrasqueira e mesa posta com cacho de bananas" />
+            </div>
+            <div class="exp-texto revelar-texto">
+              <span class="exp-num">03 — Cozinha &amp; Varanda</span>
+              <h3 class="t-capitulo">Restaurante caseiro, churrasco e café moído na hora</h3>
+              <p>Café colonial farto incluso na diária, restaurante e bar na sede com frango caipira, pão com linguiça e área gourmet coberta de telha vã e ladrilho mineiro.</p>
+            </div>
+          </article>
+
+          <!-- 04: Água limpa / bica e rio -->
+          <article class="exp-bloco">
+            <div class="exp-quadro revelar-foto" data-lightbox="fotos/baixadas/299683363.jpg" data-caption="Bica d'água corrente alimentando o lago ao pé da serra verde">
+              <img src="fotos/baixadas/299683363.jpg" alt="Bica d'água cristalina caindo no lago com montanhas verdes ao fundo" />
+            </div>
+            <div class="exp-texto revelar-texto">
+              <span class="exp-num">04 — Águas de Ibitipoca</span>
+              <h3 class="t-capitulo">Bica d'água corrente e cachoeira pertinho</h3>
+              <p>O barulhinho constante da água da nascente correndo limpa da serra, com cachoeira próxima e fácil acesso às trilhas de Conceição do Ibitipoca.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GALERIA ASSIMÉTRICA 100% REAL (CANTOS POUCO ARREDONDADOS — 7PX)
+         ==================================================================== -->
+    <section class="secao-creme secao-galeria" id="galeria">
+      <div class="container">
+        <div class="cabecalho-editorial revelar-texto">
+          <span class="t-chapeu">Álbum Real da Pousada</span>
+          <h2 class="t-secao">A fazenda <span class="italico">como ela é de verdade</span></h2>
+        </div>
+
+        <div class="galeria-assimetrica">
+          <figure class="gal-item gal-1" data-lightbox="fotos/baixadas/298709144.jpg" data-caption="Criança passeando com o pônei no gramado ensolarado da pousada">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 4 / 6;">
+              <img src="fotos/baixadas/298709144.jpg" alt="Menino guiando pônei malhado pelo gramado verde da pousada" />
+            </div>
+            <figcaption class="gal-cap">Passeio de pônei no gramado</figcaption>
+          </figure>
+
+          <figure class="gal-item gal-3" data-lightbox="fotos/baixadas/668658460.jpg" data-caption="Varanda de madeira com totó (pebolim) e vista aberta para o verde">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 4 / 5;">
+              <img src="fotos/baixadas/668658460.jpg" alt="Mesa de pebolim na varanda coberta com vista para os morros" />
+            </div>
+            <figcaption class="gal-cap">Prosa e totó na varanda</figcaption>
+          </figure>
+
+          <figure class="gal-item gal-2" data-lightbox="fotos/baixadas/298724270.jpg" data-caption="Manhã de céu azul espelhando o morro verde no lago da fazenda">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 16 / 10;">
+              <img src="fotos/baixadas/298724270.jpg" alt="Morro verde iluminado pelo sol refletido no lago sob céu azul" />
+            </div>
+            <figcaption class="gal-cap">Sol da manhã no espelho do açude</figcaption>
+          </figure>
+
+          <figure class="gal-item gal-4" data-lightbox="fotos/baixadas/286420097.jpg" data-caption="Sede da Hospedaria, Bar e Restaurante com café moído na hora e pão de canela">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 16 / 11;">
+              <img src="fotos/baixadas/286420097.jpg" alt="Fachada amarela da sede com varanda de tijolinho, bules e lousa de pão de canela" />
+            </div>
+            <figcaption class="gal-cap">A sede: café moído na hora e pão de canela</figcaption>
+          </figure>
+
+          <figure class="gal-item gal-5" data-lightbox="fotos/agua-recorte.jpg" data-caption="Águas frescas sombreadas pelas árvores da propriedade">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 16 / 10;">
+              <img src="fotos/agua-recorte.jpg" alt="Água limpa refletindo a mata e o céu azul" />
+            </div>
+            <figcaption class="gal-cap">Sombra fresca na beira d'água</figcaption>
+          </figure>
+
+          <figure class="gal-item gal-6" data-lightbox="fotos/baixadas/608122603.jpg" data-caption="Fachada frontal em madeira do chalé alpino">
+            <div class="gal-quadro revelar-foto" style="aspect-ratio: 4 / 5;">
+              <img src="fotos/baixadas/608122603.jpg" alt="Fachada triangular em madeira natural do chalé alpino" />
+            </div>
+            <figcaption class="gal-cap">Fachada de madeira do chalé alpino</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CADERNO DO DESIGN SYSTEM — CORES, DEGRADÊ SOLAR, TIPOS, BOTÕES E ESPAÇOS
+         ==================================================================== -->
+    <section class="secao-sol-suave secao-sistema" id="cores">
+      <div class="container">
+        <div class="cabecalho-editorial revelar-texto">
+          <span class="t-chapeu">Guia Visual · 01 / Cores &amp; Luz</span>
+          <h2 class="t-secao">Cores do logo com <span class="italico">transição macia de sol</span></h2>
+          <p style="margin:0; max-width:60ch; color:var(--marrom-suave);">
+            Mantemos as quatro cores autênticas do logo (<code>#F7EA4C</code>, <code>#561500</code>, <code>#F7F1E3</code> e <code>#2F4A33</code>), suavizando a entrada do amarelo com degradê aquarelado de luz da manhã e horizonte em camadas na serra. Clique para copiar o HEX.
+          </p>
+        </div>
+
+        <div class="paleta-faixas revelar-texto">
+          <button type="button" class="amostra-cor" style="background-color:#F7F1E3; color:#561500;" data-copy="#F7F1E3">
+            <span class="amostra-hex">#F7F1E3</span>
+            <span>
+              <span class="amostra-nome">Creme de Cal</span>
+              <span class="amostra-uso">Base luminosa das páginas, chalés e galeria.</span>
+            </span>
+          </button>
+
+          <button type="button" class="amostra-cor" style="background:linear-gradient(180deg,#FBF4D4 0%,#F7EA4C 100%); color:#561500;" data-copy="#F7EA4C">
+            <span class="amostra-hex">#F7EA4C</span>
+            <span>
+              <span class="amostra-nome">Amarelo Sol do Logo</span>
+              <span class="amostra-uso">Usado puro nos CTAs sobre escuro e suavizado em degradê nas dobras claras.</span>
+            </span>
+          </button>
+
+          <button type="button" class="amostra-cor" style="background-color:#561500; color:#F7F1E3;" data-copy="#561500">
+            <span class="amostra-hex">#561500</span>
+            <span>
+              <span class="amostra-nome">Marrom Telhado</span>
+              <span class="amostra-uso">Títulos, madeira da janela, divisor SVG e fechamento.</span>
+            </span>
+          </button>
+
+          <button type="button" class="amostra-cor" style="background-color:#2F4A33; color:#F7F1E3;" data-copy="#2F4A33">
+            <span class="amostra-hex">#2F4A33</span>
+            <span>
+              <span class="amostra-nome">Verde Mata</span>
+              <span class="amostra-uso">Faixa inteira das vivências da fazenda e hover natural.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="matriz-contraste revelar-texto" aria-label="Contraste WCAG validado">
+          <div class="par-contraste" style="background-color:#F7F1E3; color:#561500;">
+            <span><strong>Marrom #561500</strong> sobre Creme #F7F1E3</span>
+            <span class="nota-aa">12.4:1 · AAA</span>
+          </div>
+          <div class="par-contraste" style="background-color:#F6E58D; color:#561500;">
+            <span><strong>Marrom #561500</strong> sobre Degradê Solar #F6E58D</span>
+            <span class="nota-aa">11.1:1 · AAA</span>
+          </div>
+          <div class="par-contraste" style="background-color:#F7EA4C; color:#561500;">
+            <span><strong>Marrom #561500</strong> sobre Botão Amarelo #F7EA4C</span>
+            <span class="nota-aa">11.2:1 · AAA</span>
+          </div>
+          <div class="par-contraste" style="background-color:#2F4A33; color:#F7F1E3;">
+            <span><strong>Creme #F7F1E3</strong> sobre Verde Mata #2F4A33</span>
+            <span class="nota-aa">8.7:1 · AAA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOGRAFIA, BOTÕES E ESPAÇAMENTOS -->
+    <section class="secao-creme secao-sistema" id="tipografia">
+      <div class="container">
+        <div class="cabecalho-editorial revelar-texto">
+          <span class="t-chapeu">Guia Visual · 02 / Tipografia, Botões &amp; Espaços</span>
+          <h2 class="t-secao">Fraunces &amp; <span class="italico">Plus Jakarta Sans</span></h2>
+        </div>
+
+        <div class="pauta-tipos revelar-texto" style="margin-bottom: var(--sp-16);">
+          <div class="pauta-linha">
+            <div class="pauta-spec"><span>Hero</span><span>Fraunces 400 (SOFT 65)</span><span>clamp(2.45rem, 6.8vw, 5.1rem)</span></div>
+            <div class="t-hero font-titulo">Sossego de <span class="italico">roça mineira</span></div>
+          </div>
+          <div class="pauta-linha">
+            <div class="pauta-spec"><span>Título de Seção</span><span>Fraunces 400</span><span>clamp(1.95rem, 4.4vw, 3.35rem)</span></div>
+            <div class="t-secao font-titulo">Café moído na hora e vista pra serra</div>
+          </div>
+          <div class="pauta-linha">
+            <div class="pauta-spec"><span>Corpo de Texto</span><span>Plus Jakarta Sans 400</span><span>16px · entrelinha 1.65</span></div>
+            <p style="margin:0; max-width:58ch; color:var(--marrom-suave);">
+              Fala simples, acolhedora e brasileira — valorizando o que a pousada tem de verdade: açude, cavalos, pônei, bica d'água e mesa farta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Os 2 estilos de botão -->
+        <div id="botoes" class="revelar-texto">
+          <h3 class="t-capitulo" style="margin-bottom: var(--sp-6);">Os dois estilos de botão (Sólido &amp; Contorno)</h3>
+          <div class="mostruario-botoes">
+            <div class="palco-botao secao-creme" style="border-bottom:1px solid var(--linha-marrom); border-right:1px solid var(--linha-marrom);">
+              <span class="t-chapeu">Sobre Fundo Claro &amp; Degradê Solar</span>
+              <div class="palco-acoes">
+                <button type="button" class="btn btn-solido">Reservar no WhatsApp <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button type="button" class="btn btn-contorno">Como chegar</button>
+              </div>
+            </div>
+
+            <div class="palco-botao secao-mata fundo-escuro">
+              <span class="t-chapeu" style="color:var(--amarelo);">Sobre Verde Mata &amp; Marrom</span>
+              <div class="palco-acoes">
+                <button type="button" class="btn btn-solido">Chamar no WhatsApp <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button type="button" class="btn btn-contorno">Ver fotos dos chalés</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Régua de espaçamentos -->
+        <div class="regua-espacos revelar-texto" id="espacamentos">
+          <div class="regua-linha"><code>--sp-2</code><span>8px</span><div class="regua-barra" style="width:16px;"></div></div>
+          <div class="regua-linha"><code>--sp-4</code><span>16px</span><div class="regua-barra" style="width:36px;"></div></div>
+          <div class="regua-linha"><code>--sp-6</code><span>24px</span><div class="regua-barra" style="width:64px;"></div></div>
+          <div class="regua-linha"><code>--sp-8</code><span>32px</span><div class="regua-barra" style="width:96px;"></div></div>
+          <div class="regua-linha"><code>--sp-16</code><span>64px</span><div class="regua-barra" style="width:184px;"></div></div>
+          <div class="regua-linha"><code>--sp-28</code><span>112px</span><div class="regua-barra" style="width:270px;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONVITE FINAL ACOLHEDOR (MARROM COM LUZ SUAVE + TELHADOS DO LOGO)
+         ==================================================================== -->
+    <section class="secao-brasa fundo-escuro secao-convite" id="convite">
+      <div class="container convite-miolo revelar-texto">
+        <svg class="divisor-logo-svg js-draw-svg" style="max-width:320px;" viewBox="0 0 680 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="telhado-fill" d="M214 96 L252 54 L305 61 L293 75 L254 63 L223 96 Z" fill="#F7EA4C"/>
+          <path class="telhado-fill" d="M266 52 L322 12 L354 17 L354 8 L367 8 L367 20 L388 23 L414 48 L398 45 L380 28 L377 28 L377 38 L363 35 L363 23 L325 18 L276 54 Z" fill="#F7EA4C"/>
+          <path class="telhado-fill" d="M294 76 L342 34 L381 41 L381 30 L393 30 L393 43 L424 49 L456 80 L380 58 L344 42 L305 76 Z" fill="#F7EA4C"/>
+          <path class="traco-serra" d="M84 116 Q265 64 472 98" stroke="#F7EA4C" stroke-width="5.5" stroke-linecap="round"/>
+          <path class="traco-serra" d="M286 98 Q455 58 604 118" stroke="#F7EA4C" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+
+        <h2 class="t-secao">Bora passar uns dias <span class="italico" style="color:var(--amarelo);">aqui na fazenda</span>?</h2>
+        <p style="margin:0; max-width:44ch; opacity:0.9;">
+          Chame no WhatsApp com a data e quantas pessoas vêm — a gente mostra os chalés livres e já deixa o café passado esperando.
+        </p>
+        <a href="#hero" class="btn btn-solido">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          Falar no WhatsApp da Pousada
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="secao-brasa fundo-escuro rodape" style="background: var(--marrom-noite);">
+    <div class="container rodape-inner">
+      <div>
+        <strong class="font-titulo" style="font-size:1.15rem; color:var(--amarelo);">Pousada Fazenda &amp; Pesqueiro Chalé da Serra</strong>
+        <span style="display:block; opacity:0.82; margin-top:2px;">Conceição do Ibitipoca · Lima Duarte, MG · Design System com fotos reais da pousada</span>
+      </div>
+      <button type="button" class="btn btn-contorno" id="btnCopiarCss">Copiar tokens CSS (:root)</button>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox fundo-escuro" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button type="button" class="btn btn-solido lightbox-fechar" id="lightboxFechar">Fechar ✕</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p id="lightboxCap" class="font-titulo italico" style="margin:0; font-size:1.15rem; color:var(--amarelo); text-align:center;"></p>
+  </div>
+
+  <div class="aviso-copia" id="avisoCopia" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const docEl = document.documentElement;
+      docEl.classList.add('js-ready');
+      window.addEventListener('load', () => docEl.classList.add('js-loaded'));
+
+      // 1. Header + Parallax suave no Hero e nas camadas do "Mar de Morros"
+      const header = document.getElementById('siteHeader');
+      const heroPhoto = document.getElementById('heroPhoto');
+      const morros = document.querySelectorAll('.morro-layer');
+
+      function onScroll() {
+        const y = window.scrollY || 0;
+        if (header) header.classList.toggle('is-scrolled', y > 60);
+        if (heroPhoto && y < window.innerHeight) {
+          heroPhoto.style.transform = 'translateY(' + (y * 0.16) + 'px)';
+        }
+        morros.forEach((m) => {
+          const rect = m.parentElement.getBoundingClientRect();
+          const speed = parseFloat(m.getAttribute('data-speed') || '0.04');
+          const offset = (window.innerHeight * 0.5 - rect.top) * speed;
+          m.style.transform = 'translateX(' + Math.max(-24, Math.min(24, offset)) + 'px)';
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Menu mobile
+      const btnMenu = document.getElementById('btnMenuMobile');
+      const menuMobile = document.getElementById('menuMobile');
+      if (btnMenu && menuMobile) {
+        btnMenu.addEventListener('click', () => {
+          const open = menuMobile.classList.toggle('is-open');
+          btnMenu.setAttribute('aria-expanded', String(open));
+        });
+        menuMobile.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            menuMobile.classList.remove('is-open');
+            btnMenu.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Charme UAU: Janela Mineira 3D que abre automaticamente ao entrar na tela + abre/fecha ao clicar
+      const janela = document.getElementById('janelaMineira');
+      const janelaFoto = document.getElementById('janelaFoto');
+      const quitandaDesc = document.getElementById('quitandaDesc');
+
+      if (janela) {
+        const toggleJanela = () => janela.classList.toggle('is-aberta');
+        janela.addEventListener('click', toggleJanela);
+        janela.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleJanela();
+          }
+        });
+      }
+
+      // Botões de momentos/sabores da roça trocam a foto lá fora da janela!
+      const quitandaBtns = document.querySelectorAll('.quitanda-btn');
+      quitandaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          quitandaBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (janela && !janela.classList.contains('is-aberta')) {
+            janela.classList.add('is-aberta');
+          }
+          const novaFoto = btn.getAttribute('data-foto');
+          const novoTexto = btn.getAttribute('data-texto');
+          if (janelaFoto && novaFoto) janelaFoto.src = novaFoto;
+          if (quitandaDesc && novoTexto) quitandaDesc.textContent = novoTexto;
+        });
+      });
+
+      // 4. Charme nos Chalés: botão "Ver por dentro ↔" alternando fachada e quarto real
+      document.querySelectorAll('.js-toggle-interior').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const item = btn.closest('.chale-item');
+          if (!item) return;
+          const ativo = item.classList.toggle('mostrando-interior');
+          btn.textContent = ativo ? 'Ver por fora ↔' : 'Ver por dentro ↔';
+        });
+      });
+
+      // 5. Scroll reveal (fotos, textos, abertura da janela e desenho do SVG do logo)
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              if (entry.target.classList.contains('js-draw-svg')) {
+                entry.target.classList.add('is-drawn');
+              }
+              if (entry.target.id === 'janelaMineira') {
+                setTimeout(() => entry.target.classList.add('is-aberta'), 260);
+              }
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.revelar-foto, .revelar-texto, .js-draw-svg').forEach((el) => io.observe(el));
+        if (janela) io.observe(janela);
+      } else {
+        document.querySelectorAll('.revelar-foto, .revelar-texto').forEach((el) => el.classList.add('is-visible'));
+        document.querySelectorAll('.js-draw-svg').forEach((el) => el.classList.add('is-drawn'));
+        if (janela) janela.classList.add('is-aberta');
+      }
+
+      // 6. Cursor "Ver foto +" e Lightbox
+      const cursorFoto = document.getElementById('cursorFoto');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+      const lightboxFechar = document.getElementById('lightboxFechar');
+
+      document.querySelectorAll('[data-lightbox]').forEach((item) => {
+        item.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' && cursorFoto) cursorFoto.classList.add('is-active');
+        });
+        item.addEventListener('pointerleave', () => {
+          if (cursorFoto) cursorFoto.classList.remove('is-active');
+        });
+        item.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'mouse' && cursorFoto) {
+            cursorFoto.style.left = e.clientX + 'px';
+            cursorFoto.style.top = e.clientY + 'px';
+          }
+        });
+        item.addEventListener('click', () => {
+          const src = item.getAttribute('data-lightbox');
+          const cap = item.getAttribute('data-caption') || '';
+          if (lightbox && lightboxImg && src) {
+            lightboxImg.src = src;
+            lightboxImg.alt = cap;
+            if (lightboxCap) lightboxCap.textContent = cap;
+            lightbox.classList.add('is-open');
+          }
+        });
+      });
+
+      function fecharLightbox() {
+        if (lightbox) lightbox.classList.remove('is-open');
+      }
+      if (lightboxFechar) lightboxFechar.addEventListener('click', fecharLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) fecharLightbox();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fecharLightbox();
+      });
+
+      // 7. Copiar HEX e tokens CSS
+      const aviso = document.getElementById('avisoCopia');
+      let timerAviso;
+      function mostrarAviso(msg) {
+        if (!aviso) return;
+        aviso.textContent = msg;
+        aviso.classList.add('is-visible');
+        clearTimeout(timerAviso);
+        timerAviso = setTimeout(() => aviso.classList.remove('is-visible'), 2200);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hex = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(hex);
+            mostrarAviso('Cor copiada: ' + hex);
+          } catch {
+            mostrarAviso('Cor: ' + hex);
+          }
+        });
+      });
+
+      const btnCopiarCss = document.getElementById('btnCopiarCss');
+      const cssTokens = `:root {
+  --creme: #F7F1E3;
+  --creme-sol: #FBF4D4;
+  --amarelo-suave: #F6E58D;
+  --amarelo: #F7EA4C;
+  --marrom: #561500;
+  --verde: #2F4A33;
+  --font-titulo: 'Fraunces', Georgia, serif;
+  --font-texto: 'Plus Jakarta Sans', sans-serif;
+}`;
+      if (btnCopiarCss) {
+        btnCopiarCss.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(cssTokens);
+            mostrarAviso('Tokens CSS (:root) copiados!');
+          } catch {
+            mostrarAviso('Tokens disponíveis no :root.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

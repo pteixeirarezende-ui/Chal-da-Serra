@@ -1,0 +1,4644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chalé da Serra Ibitipoca — Pousada Fazenda e Pesqueiro</title>
+  <meta name="description" content="Pousada fazenda e pesqueiro a 12 km do Parque Estadual do Ibitipoca. Chalés de madeira, cavalos, pesqueiro e restaurante caseiro. Reserve pelo WhatsApp." />
+
+  <!-- Tipografia do Design System: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. TOKENS DO DESIGN SYSTEM (design-system.html)
+       ========================================================================== */
+    :root {
+      --creme: #F7F1E3;
+      --amarelo: #F7EA4C;
+      --marrom: #561500;
+      --verde: #2F4A33;
+
+      --creme-sol: #FBF4D4;
+      --amarelo-suave: #F6E58D;
+      --amarelo-escuro: #7A5A00;
+      --areia-roca: #EDE2CA;
+      --verde-claro: #C9D3C4;
+      --verde-medio: #6F886D;
+      --verde-escuro: #223825;
+      --marrom-noite: #3B0E00;
+      --marrom-suave: #6E331D;
+
+      --linha-marrom: rgba(86, 21, 0, 0.16);
+      --linha-creme: rgba(247, 241, 227, 0.22);
+
+      --font-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-texto: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --raio-curto: 5px;
+      --raio-foto: 7px;
+
+      --sp-1: 0.25rem;
+      --sp-2: 0.5rem;
+      --sp-3: 0.75rem;
+      --sp-4: 1rem;
+      --sp-6: 1.5rem;
+      --sp-8: 2rem;
+      --sp-10: 2.5rem;
+      --sp-12: 3rem;
+      --sp-16: 4rem;
+      --sp-20: 5rem;
+
+      --container: 1220px;
+      --curva: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET E BASE MOBILE-FIRST (390px)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      background-color: var(--creme);
+      color: var(--marrom);
+      font-family: var(--font-texto);
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--marrom);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .fundo-escuro :focus-visible {
+      outline-color: var(--amarelo);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--sp-4);
+    }
+
+    /* Marcação .confirmar invisível por padrão; visível só quando <body> tiver .modo-revisao */
+    .confirmar {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+    }
+
+    body.modo-revisao .confirmar {
+      background-color: var(--creme-sol);
+      color: var(--marrom);
+      border: 1.5px dashed var(--marrom);
+      border-radius: 4px;
+      padding: 0.1em 0.42em;
+      display: inline-block;
+      line-height: 1.3;
+      text-shadow: none;
+    }
+
+    .so-revisao {
+      display: none;
+    }
+
+    body.modo-revisao .so-revisao {
+      display: inline-block;
+    }
+
+    body.modo-revisao p.so-revisao {
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       3. BOTÕES DO DESIGN SYSTEM (.btn-solido e .btn-contorno)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--raio-curto);
+      border: 1.5px solid transparent;
+      font-family: var(--font-texto);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 220ms var(--curva), background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 220ms var(--curva);
+    }
+
+    .btn svg {
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-solido {
+      background-color: var(--marrom);
+      color: var(--creme);
+      border-color: var(--marrom);
+    }
+
+    .btn-solido:hover {
+      background-color: var(--verde);
+      border-color: var(--verde);
+      color: var(--creme);
+    }
+
+    .fundo-escuro .btn-solido {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+      border-color: var(--amarelo);
+      box-shadow: 0 10px 26px -8px rgba(59, 14, 0, 0.48);
+    }
+
+    .fundo-escuro .btn-solido:hover {
+      background-color: var(--creme);
+      border-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    .btn-contorno {
+      background-color: transparent;
+      color: var(--marrom);
+      border-color: var(--marrom);
+    }
+
+    .btn-contorno:hover {
+      background-color: var(--marrom);
+      color: var(--creme);
+    }
+
+    .fundo-escuro .btn-contorno {
+      color: var(--creme);
+      border-color: var(--creme);
+    }
+
+    .fundo-escuro .btn-contorno:hover {
+      background-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    /* ==========================================================================
+       4. ELEMENTOS DO DESIGN SYSTEM: DEGRADÊ SOL SUAVE, DIVISOR DO LOGO,
+          MAR DE MORROS, FRISO DE LADRILHO E ANIMAÇÕES DE REVELAR
+       ========================================================================== */
+    .secao-sol-suave {
+      background: linear-gradient(
+        180deg,
+        var(--creme) 0%,
+        var(--creme-sol) 46%,
+        var(--creme) 100%
+      );
+      color: var(--marrom);
+    }
+
+    /* Transição única de 320px: Creme -> Marrom Noite com 3 silhuetas de morro + telhados do logo */
+    .transicao-creme-marrom {
+      position: relative;
+      height: 320px;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #F7F1E3 0%,
+        #EDE2CA 22%,
+        #B98A6A 48%,
+        #6E331D 72%,
+        #3B0E00 100%
+      );
+      margin-top: -1px;
+      margin-bottom: -1px;
+      pointer-events: none;
+    }
+
+    .transicao-creme-marrom svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
+    /* Transição longa de 240px: Marrom Noite -> Verde Escuro -> Verde Mata (sem linha no topo) */
+    .transicao-marrom-verde {
+      height: 240px;
+      width: 100%;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      border: 0;
+      background: linear-gradient(
+        180deg,
+        #3B0E00 0%,
+        #223825 56%,
+        #2F4A33 100%
+      );
+    }
+
+    /* Mar de Morros em 3 camadas (Hero -> Creme) estendido 20px além das bordas */
+    .mar-de-morros {
+      width: 100%;
+      line-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .mar-de-morros svg {
+      width: calc(100% + 40px);
+      max-width: none;
+      margin-left: -20px;
+      height: clamp(48px, 8.5vw, 118px);
+      display: block;
+    }
+
+    .morro-layer {
+      will-change: transform;
+      transition: transform 90ms linear;
+    }
+
+    /* Divisor SVG do logo (3 telhados, 2 chaminés e curvas da serra) */
+    .divisor-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-8) var(--sp-4) var(--sp-4);
+      overflow: hidden;
+    }
+
+    .divisor-logo-svg {
+      width: min(100%, 560px);
+      height: auto;
+    }
+
+    .divisor-logo-svg .traco-serra {
+      stroke-dasharray: 760;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1350ms var(--curva);
+    }
+
+    .js-ready .divisor-logo-svg .traco-serra {
+      stroke-dashoffset: 760;
+    }
+
+    .js-ready .divisor-logo-svg.is-drawn .traco-serra {
+      stroke-dashoffset: 0;
+    }
+
+    .divisor-logo-svg .telhado-fill {
+      transition: opacity 700ms var(--curva) 220ms, transform 700ms var(--curva) 220ms;
+    }
+
+    .js-ready .divisor-logo-svg .telhado-fill {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .js-ready .divisor-logo-svg.is-drawn .telhado-fill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Friso de ladrilho hidráulico mineiro (do DS) */
+    .friso-ladrilho {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: var(--sp-3);
+      opacity: 0.65;
+    }
+
+    .friso-ladrilho::before,
+    .friso-ladrilho::after {
+      content: "";
+      height: 1px;
+      width: min(22vw, 140px);
+      background-color: var(--marrom);
+      opacity: 0.25;
+    }
+
+    /* Revelações suaves ao rolar */
+    .js-ready .revelar {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 650ms var(--curva), transform 650ms var(--curva);
+    }
+
+    .js-ready .revelar.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .revelar-foto {
+      clip-path: inset(8% 0 8% 0 round var(--raio-foto));
+      opacity: 0;
+      transform: translateY(16px);
+      transition: clip-path 850ms var(--curva), opacity 650ms var(--curva), transform 850ms var(--curva);
+    }
+
+    .js-ready .revelar-foto.is-visible {
+      clip-path: inset(0% 0 0% 0 round var(--raio-foto));
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       5. HEADER FIXO (MOBILE: LOGO + RESERVAR COMPACTO, SEM HAMBÚRGUER)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      color: var(--creme);
+      border-bottom: 1px solid transparent;
+      transition: background-color 260ms var(--curva), color 260ms var(--curva), border-color 260ms ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--creme);
+      color: var(--marrom);
+      border-bottom-color: var(--linha-marrom);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--amarelo);
+      background-color: var(--amarelo);
+      flex-shrink: 0;
+    }
+
+    .brand-nome {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: var(--sp-8);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .header-nav a {
+      padding-block: 0.35rem;
+      position: relative;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms var(--curva);
+    }
+
+    .header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-cta {
+      min-height: 48px;
+      padding: 0.65rem 1.05rem;
+      font-size: 0.875rem;
+    }
+
+    .site-header:not(.is-scrolled) .header-cta {
+      background-color: var(--amarelo);
+      border-color: var(--amarelo);
+      color: var(--marrom);
+    }
+
+    .site-header:not(.is-scrolled) .header-cta:hover {
+      background-color: var(--creme);
+      border-color: var(--creme);
+      color: var(--marrom);
+    }
+
+    /* ==========================================================================
+       6. DOBRA 1A: HERO (100svh, 330084422.jpg EM MOBILE E DESKTOP, MAR DE MORROS NA BASE)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 84px;
+      padding-bottom: clamp(5.2rem, 12vh, 8.2rem);
+      overflow: hidden;
+      background-color: var(--verde-escuro);
+      color: var(--creme);
+    }
+
+    .hero-picture {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      clip-path: inset(10% 8% 18% 8% round 28px);
+      animation: heroAbertura 1400ms var(--curva) forwards;
+      will-change: clip-path;
+    }
+
+    @keyframes heroAbertura {
+      from {
+        clip-path: inset(10% 8% 18% 8% round 28px);
+      }
+      to {
+        clip-path: inset(0% 0% 0% 0% round 0px);
+      }
+    }
+
+    .hero-parallax {
+      position: absolute;
+      top: -6%;
+      left: -18px;
+      width: calc(100% + 36px);
+      height: 126%;
+      will-change: transform;
+    }
+
+    .hero-picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      transform: scale(1.08);
+      animation: heroZoom 6s var(--curva) forwards;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+
+    /* Feixe diagonal suave de luz da manhã */
+    .hero-luz {
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      left: -30%;
+      width: 160%;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(247, 234, 76, 0.16) 0%, rgba(247, 234, 76, 0) 55%);
+      mix-blend-mode: soft-light;
+      animation: luzManha 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes luzManha {
+      from { transform: translateX(-14%); }
+      to { transform: translateX(14%); }
+    }
+
+    /* Sobreposição escura em toda a altura (topo 0.55->0.15 em 30%, base 0.88->0.35 em 55%) */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(24, 9, 2, 0.55) 0%, rgba(24, 9, 2, 0.15) 30%, rgba(24, 9, 2, 0) 50%),
+        linear-gradient(to top, rgba(24, 9, 2, 0.88) 0%, rgba(24, 9, 2, 0.35) 55%, rgba(24, 9, 2, 0) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+      will-change: transform;
+    }
+
+    .hero-chapeu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin: 0 0 0.65rem;
+    }
+
+    .hero-chapeu::before {
+      content: "";
+      width: 36px;
+      height: 1.5px;
+      background-color: var(--amarelo);
+      flex-shrink: 0;
+    }
+
+    .hero-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(2.05rem, 8.6vw, 4.35rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.022em;
+      color: var(--creme);
+      max-width: 18ch;
+      margin: 0 0 0.85rem;
+    }
+
+    .hero-linha {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+    }
+
+    .hero-linha-inner {
+      display: block;
+      transform: translateY(105%);
+      animation: heroLinhaSobe 700ms var(--curva) forwards;
+    }
+
+    .hero-linha-1 .hero-linha-inner {
+      animation-delay: 1420ms;
+    }
+
+    .hero-linha-2 .hero-linha-inner {
+      animation-delay: 1510ms;
+    }
+
+    @keyframes heroLinhaSobe {
+      from { transform: translateY(105%); }
+      to { transform: translateY(0); }
+    }
+
+    .hero-titulo em {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--amarelo);
+    }
+
+    .hero-pincelada {
+      position: absolute;
+      left: -2%;
+      bottom: -0.1em;
+      width: 104%;
+      height: 0.24em;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .hero-pincelada path {
+      stroke: rgba(247, 234, 76, 0.55);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: heroPincelada 900ms var(--curva) 2160ms forwards;
+    }
+
+    @keyframes heroPincelada {
+      from { stroke-dashoffset: 240; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-subtitulo {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--creme);
+      max-width: 38ch;
+      margin: 0 0 1.25rem;
+    }
+
+    .hero-cta {
+      width: 100%;
+      min-height: 54px;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      text-shadow: none;
+    }
+
+    .hero-prova {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: rgba(247, 241, 227, 0.85);
+    }
+
+    /* Entrada sequencial após a abertura do arco (1400ms) */
+    .hero-seq {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroEntrada 580ms var(--curva) forwards;
+    }
+
+    .hero-seq-1 { animation-delay: 1320ms; }
+    .hero-seq-3 { animation-delay: 1700ms; }
+    .hero-seq-4 { animation-delay: 1820ms; }
+    .hero-seq-5 { animation-delay: 1940ms; }
+
+    @keyframes heroEntrada {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Indicador de rolagem: linha de 40px com bolinha amarela descendo */
+    .hero-scroll-line {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(3.4rem, 7.2vw, 6.2rem);
+      z-index: 4;
+      width: 1.5px;
+      height: 40px;
+      transform: translateX(-50%);
+      background-color: rgba(247, 241, 227, 0.35);
+      opacity: 0;
+      animation: heroEntrada 500ms var(--curva) 2050ms forwards;
+    }
+
+    .hero-scroll-line::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amarelo);
+      transform: translate(-50%, 0);
+      animation: scrollBolinha 2s var(--curva) infinite;
+    }
+
+    @keyframes scrollBolinha {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+      }
+      18% {
+        opacity: 1;
+      }
+      82% {
+        opacity: 1;
+        transform: translate(-50%, 34px);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, 34px);
+      }
+    }
+
+    /* Mar de morros na base do Hero (#C9D3C4, #6F886D, #F7F1E3) */
+    .hero-morros {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      z-index: 3;
+    }
+
+    /* ==========================================================================
+       7. DOBRA 1B: FAIXA DE FATOS (DENTRO DO DEGRADÊ SOL SUAVE)
+       ========================================================================== */
+    .faixa-fatos {
+      padding-top: var(--sp-2);
+    }
+
+    .fatos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fato-item {
+      padding: var(--sp-6) var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .fato-item:nth-child(odd) {
+      border-right: 1px solid var(--linha-marrom);
+      padding-left: 0;
+    }
+
+    .fato-item:nth-child(even) {
+      padding-left: var(--sp-4);
+      padding-right: 0;
+    }
+
+    .fato-item:nth-child(1),
+    .fato-item:nth-child(2) {
+      border-bottom: 1px solid var(--linha-marrom);
+    }
+
+    .fato-valor {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.55rem, 6.2vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--marrom);
+    }
+
+    .fato-legenda {
+      font-size: 0.875rem;
+      line-height: 1.35;
+      color: var(--marrom-suave);
+    }
+
+    /* ==========================================================================
+       8. DOBRA 2: UMA FAZENDA INTEIRA (#fazenda)
+       ========================================================================== */
+    .secao-fazenda {
+      padding-top: var(--sp-8);
+    }
+
+    .fazenda-cabecalho {
+      margin-bottom: var(--sp-10);
+    }
+
+    .fazenda-chapeu {
+      margin: 0 0 var(--sp-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--marrom-suave);
+    }
+
+    .fazenda-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(2rem, 8vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--marrom);
+      margin: 0 0 var(--sp-3);
+    }
+
+    .fazenda-titulo em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .fazenda-apoio {
+      margin: 0;
+      font-size: clamp(1rem, 2.4vw, 1.125rem);
+      line-height: 1.55;
+      color: var(--marrom-suave);
+      max-width: 40ch;
+    }
+
+    .fazenda-lista {
+      position: relative;
+      display: grid;
+      gap: var(--sp-12);
+      padding-bottom: var(--sp-8);
+    }
+
+    /* Linha guia vertical no desktop (marrom a 16%) com ponto amarelo-escuro acompanhando a rolagem */
+    .fazenda-guia {
+      display: none;
+    }
+
+    .fazenda-bloco {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    .fazenda-foto {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      background-color: var(--areia-roca);
+    }
+
+    .fazenda-foto-parallax {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .fazenda-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 950ms var(--curva);
+    }
+
+    /* Revelação por direção na Dobra 2: esquerda->direita nos ímpares, direita->esquerda nos pares + zoom 1.15 -> 1 */
+    .js-ready .fazenda-bloco:nth-of-type(odd) .fazenda-foto.revelar-foto {
+      clip-path: inset(0 100% 0 0 round var(--raio-foto));
+      opacity: 1;
+      transform: none;
+      transition: clip-path 950ms var(--curva);
+    }
+
+    .js-ready .fazenda-bloco:nth-of-type(even) .fazenda-foto.revelar-foto {
+      clip-path: inset(0 0 0 100% round var(--raio-foto));
+      opacity: 1;
+      transform: none;
+      transition: clip-path 950ms var(--curva);
+    }
+
+    .js-ready .fazenda-bloco .fazenda-foto.revelar-foto.is-visible {
+      clip-path: inset(0 0 0 0 round var(--raio-foto));
+    }
+
+    .js-ready .fazenda-bloco .fazenda-foto.revelar-foto img {
+      transform: scale(1.15);
+    }
+
+    .js-ready .fazenda-bloco .fazenda-foto.revelar-foto.is-visible img {
+      transform: scale(1);
+    }
+
+    .fazenda-bloco .fazenda-foto.is-visible:hover img {
+      transform: scale(1.04);
+      transition-duration: 600ms;
+    }
+
+    .fazenda-texto {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-2);
+      padding-top: var(--sp-2);
+    }
+
+    /* Número grande (01-05) em Fraunces itálico 7rem #7A5A00 a 10% atrás do título */
+    .fazenda-num-bg {
+      position: absolute;
+      top: -1.8rem;
+      left: -0.25rem;
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 7rem;
+      line-height: 0.85;
+      color: rgba(122, 90, 0, 0.10);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .fazenda-num,
+    .fazenda-bloco h3,
+    .fazenda-bloco p {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Texto em camadas: número, título e frase entram com 100ms entre si */
+    .js-ready .fazenda-texto .fazenda-camada {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 620ms var(--curva), transform 620ms var(--curva);
+    }
+
+    .js-ready .fazenda-texto .fazenda-camada-1 { transition-delay: 0ms; }
+    .js-ready .fazenda-texto .fazenda-camada-2 { transition-delay: 100ms; }
+    .js-ready .fazenda-texto .fazenda-camada-3 { transition-delay: 200ms; }
+
+    .js-ready .fazenda-texto.is-visible .fazenda-camada {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fazenda-num {
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--amarelo-escuro);
+    }
+
+    .fazenda-bloco h3 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.45rem, 5.5vw, 2.15rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--marrom);
+      margin: 0;
+    }
+
+    .fazenda-bloco p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--marrom-suave);
+      max-width: 42ch;
+    }
+
+    /* Fechamento da Dobra 2 sobre o creme: divisor do logo + frase da chuva centralizada + link WhatsApp */
+    .fazenda-fechamento {
+      padding-bottom: var(--sp-10);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .fazenda-fechamento-frase {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5vw, 1.7rem);
+      font-weight: 400;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: var(--marrom);
+      max-width: 34ch;
+    }
+
+    .link-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--amarelo);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1.5px;
+      transition: color 200ms ease;
+    }
+
+    .link-whatsapp:hover {
+      color: var(--creme);
+    }
+
+    .link-whatsapp--claro {
+      color: var(--marrom);
+    }
+
+    .link-whatsapp--claro:hover {
+      color: var(--verde);
+    }
+
+    /* ==========================================================================
+       9. DOBRA 3: ONDE VOCÊ DORME (#chales) — SEM DUPLICAÇÃO
+       ========================================================================== */
+    .secao-chales {
+      background-color: var(--marrom-noite);
+      color: var(--creme);
+      padding-top: var(--sp-6);
+    }
+
+    .chales-cabecalho {
+      margin-bottom: var(--sp-10);
+    }
+
+    .chales-chapeu {
+      margin: 0 0 var(--sp-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+    }
+
+    .chales-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(2rem, 8vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--creme);
+      margin: 0 0 var(--sp-3);
+    }
+
+    .chales-subtitulo {
+      margin: 0;
+      font-size: clamp(1rem, 2.4vw, 1.125rem);
+      line-height: 1.5;
+      color: rgba(247, 241, 227, 0.9);
+    }
+
+    .chales-lista {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-12);
+      padding-bottom: var(--sp-12);
+    }
+
+    .chale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .chale-foto {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      background-color: var(--marrom);
+      margin-bottom: var(--sp-4);
+    }
+
+    .chale-foto img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 420ms var(--curva), transform 650ms var(--curva);
+    }
+
+    .chale-foto .chale-img-dentro {
+      opacity: 0;
+    }
+
+    .chale-item.ver-dentro .chale-foto .chale-img-dentro {
+      opacity: 1;
+    }
+
+    .chale-foto:hover img {
+      transform: scale(1.04);
+    }
+
+    .chale-meta {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem var(--sp-4);
+      margin-bottom: 0.35rem;
+    }
+
+    .chale-item h3 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5.2vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--creme);
+      margin: 0;
+    }
+
+    .chale-capacidade {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--amarelo);
+    }
+
+    .chale-linha {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: rgba(247, 241, 227, 0.88);
+      max-width: 54ch;
+    }
+
+    .btn-ver-dentro {
+      margin-top: var(--sp-3);
+      min-height: 48px;
+      padding: 0.6rem 1.05rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    /* Bloco Camping (separado, menor, depois dos quartos/chalés) */
+    .chales-camping {
+      border-top: 1px solid var(--linha-creme);
+      padding-block: var(--sp-10) var(--sp-8);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+      align-items: center;
+    }
+
+    .camping-foto {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      background-color: var(--marrom);
+    }
+
+    .camping-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      transition: transform 650ms var(--curva);
+    }
+
+    .camping-foto:hover img {
+      transform: scale(1.04);
+    }
+
+    .camping-texto {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .camping-chapeu {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+    }
+
+    .camping-texto h3 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.3rem, 4.8vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--creme);
+      margin: 0;
+    }
+
+    .camping-texto p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: rgba(247, 241, 227, 0.88);
+      max-width: 50ch;
+    }
+
+    /* Bloco Para Todos (faixa verde mata contínua após degradê de 240px, sem linha) */
+    .chales-para-todos {
+      background-color: var(--verde);
+      color: var(--creme);
+      padding-block: var(--sp-4) var(--sp-12);
+    }
+
+    .para-todos-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-6);
+    }
+
+    .para-todos-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    .para-todos-lista li {
+      padding-bottom: var(--sp-4);
+      border-bottom: 1px solid var(--linha-creme);
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+      line-height: 1.35;
+      color: var(--creme);
+    }
+
+    .para-todos-lista li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    /* ==========================================================================
+       9B. DOBRA 4: UM DIA AQUI (#um-dia) — TRANSIÇÃO VERDE -> CREME-SOL + CLIMA
+       ========================================================================== */
+    .transicao-verde-creme {
+      position: relative;
+      height: 200px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background: linear-gradient(
+        180deg,
+        #2F4A33 0%,
+        #537054 34%,
+        #9EB39C 66%,
+        #FBF4D4 100%
+      );
+      pointer-events: none;
+    }
+
+    .transicao-verde-creme svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
+    .transicao-verde-creme .morro-base-um-dia {
+      transition: fill 600ms var(--curva);
+    }
+
+    .transicao-verde-creme.modo-chuva .morro-base-um-dia {
+      fill: #E4DFC8;
+    }
+
+    .secao-um-dia {
+      position: relative;
+      background-color: var(--creme-sol);
+      color: var(--marrom);
+      padding-block: var(--sp-10) var(--sp-16);
+      transition: background-color 600ms var(--curva);
+      overflow-x: clip;
+    }
+
+    .secao-um-dia::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(201, 211, 196, 0.25) 0%,
+        rgba(201, 211, 196, 0) 48%
+      );
+      opacity: 0;
+      transition: opacity 600ms var(--curva);
+    }
+
+    .secao-um-dia.modo-chuva {
+      background-color: var(--areia-roca);
+    }
+
+    .secao-um-dia.modo-chuva::before {
+      opacity: 1;
+    }
+
+    .secao-um-dia > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .um-dia-cabecalho {
+      margin-bottom: var(--sp-6);
+    }
+
+    .um-dia-chapeu {
+      margin: 0 0 var(--sp-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo-escuro);
+    }
+
+    .um-dia-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(1.95rem, 7.6vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--marrom);
+      max-width: 20ch;
+      margin: 0 0 var(--sp-3);
+    }
+
+    .um-dia-subtitulo {
+      margin: 0;
+      font-size: clamp(1rem, 2.4vw, 1.125rem);
+      line-height: 1.5;
+      color: var(--marrom-suave);
+    }
+
+    /* Seletor Sol / Chuva (segmented control acessível, >= 48px) */
+    .clima-seletor {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: var(--sp-8);
+    }
+
+    .clima-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--raio-foto);
+      border: 1px solid var(--marrom);
+      background-color: transparent;
+      color: var(--marrom);
+      font-family: var(--font-texto);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 240ms var(--curva), color 240ms var(--curva), transform 200ms var(--curva);
+    }
+
+    .clima-tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .clima-tab.is-active,
+    .clima-tab[aria-selected="true"] {
+      background-color: var(--marrom);
+      color: var(--creme);
+    }
+
+    /* Linha do tempo SVG (horizontal no desktop, vertical no mobile) */
+    .um-dia-timeline-wrap {
+      position: relative;
+      padding-left: 1.65rem;
+    }
+
+    .um-dia-linha-mobile {
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background-color: var(--linha-marrom);
+      pointer-events: none;
+    }
+
+    .um-dia-ponto-mobile {
+      position: absolute;
+      left: 50%;
+      top: 0%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--amarelo-escuro);
+      box-shadow: 0 0 0 4px var(--creme-sol);
+      transform: translate(-50%, -50%);
+      transition: box-shadow 600ms var(--curva);
+      will-change: top;
+    }
+
+    .secao-um-dia.modo-chuva .um-dia-ponto-mobile {
+      box-shadow: 0 0 0 4px var(--areia-roca);
+    }
+
+    .um-dia-linha-desktop {
+      display: none;
+    }
+
+    .um-dia-grade {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-10);
+    }
+
+    /* Cartão de momento (sem clip-path; entrada opacity 0->1 + translateY 24px->0 escalonada 120ms) */
+    .dia-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .js-ready .dia-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms var(--curva), transform 700ms var(--curva);
+    }
+
+    .js-ready .dia-card[data-ordem="1"] { transition-delay: 0ms; }
+    .js-ready .dia-card[data-ordem="2"] { transition-delay: 120ms; }
+    .js-ready .dia-card[data-ordem="3"] { transition-delay: 240ms; }
+
+    .js-ready .dia-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dia-modos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+
+    .dia-modo-painel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Com JS: ambos os modos ocupam a mesma célula do grid -> zero salto de altura */
+    .js-ready .dia-modos {
+      gap: 0;
+    }
+
+    .js-ready .dia-modo-painel {
+      grid-area: 1 / 1;
+      transition: opacity 400ms var(--curva), transform 400ms var(--curva), visibility 400ms;
+    }
+
+    .js-ready .dia-modo-painel[aria-hidden="true"] {
+      opacity: 0;
+      transform: translateY(12px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .js-ready .dia-modo-painel[aria-hidden="false"] {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .dia-nojs-rotulo {
+      display: inline-block;
+      margin: 0 0 var(--sp-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--verde);
+    }
+
+    .js-ready .dia-nojs-rotulo {
+      display: none;
+    }
+
+    .dia-foto {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--raio-foto);
+      overflow: hidden;
+      background-color: var(--areia-roca);
+      margin-bottom: var(--sp-4);
+    }
+
+    .dia-foto-parallax {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .dia-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 900ms var(--curva);
+    }
+
+    .js-ready .dia-card:not(.is-visible) .dia-foto img {
+      transform: scale(1.08);
+    }
+
+    .js-ready .dia-card.is-visible .dia-foto img {
+      transform: scale(1);
+    }
+
+    .dia-card.is-visible .dia-foto:hover img {
+      transform: scale(1.03);
+      transition-duration: 550ms;
+    }
+
+    .dia-horario {
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.1;
+      color: var(--amarelo-escuro);
+      margin-bottom: 0.35rem;
+    }
+
+    .dia-card h3 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.3rem, 4.8vw, 1.55rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--marrom);
+      margin: 0 0 0.45rem;
+    }
+
+    .dia-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--marrom-suave);
+    }
+
+    .dia-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: var(--sp-3);
+      list-style: none;
+      padding: 0;
+    }
+
+    .dia-chips li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--marrom);
+      background-color: var(--areia-roca);
+      border: 1px solid rgba(86, 21, 0, 0.12);
+      border-radius: var(--raio-curto);
+      padding: 0.42rem 0.65rem;
+      transition: background-color 600ms var(--curva);
+    }
+
+    .secao-um-dia.modo-chuva .dia-chips li {
+      background-color: var(--creme);
+    }
+
+    /* Bloco final da Dobra 4 */
+    .um-dia-final {
+      margin-top: var(--sp-12);
+      padding-top: var(--sp-8);
+      border-top: 1px solid var(--linha-marrom);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+
+    .um-dia-final-frase {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--marrom);
+      max-width: 30ch;
+    }
+
+    .um-dia-cta {
+      background-color: var(--amarelo);
+      color: var(--marrom);
+      border-color: var(--amarelo);
+      box-shadow: 0 10px 24px -10px rgba(86, 21, 0, 0.32);
+    }
+
+    .um-dia-cta:hover {
+      background-color: var(--marrom);
+      border-color: var(--marrom);
+      color: var(--creme);
+    }
+
+    .um-dia-nota-parque {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--marrom-suave);
+    }
+
+    /* ==========================================================================
+       9C. DOBRA 5: IBITIPOCA (#ibitipoca) — TRANSIÇÕES, CALENDÁRIO, TRILHAS, MAPA
+       ========================================================================== */
+    .transicao-um-dia-ibitipoca {
+      position: relative;
+      height: 220px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background-color: var(--creme-sol);
+      transition: background-color 600ms var(--curva);
+      pointer-events: none;
+    }
+
+    .transicao-um-dia-ibitipoca.modo-chuva {
+      background-color: var(--areia-roca);
+    }
+
+    .transicao-um-dia-ibitipoca svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
+    .transicao-ibitipoca-saida {
+      position: relative;
+      height: 200px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background: linear-gradient(
+        180deg,
+        #223825 0%,
+        #3F5C41 36%,
+        #8FA48D 70%,
+        #F7F1E3 100%
+      );
+      pointer-events: none;
+    }
+
+    .transicao-ibitipoca-saida svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
+    .secao-ibitipoca {
+      background-color: var(--verde-escuro);
+      color: var(--creme);
+      padding-block: var(--sp-10) var(--sp-16);
+      overflow-x: clip;
+    }
+
+    .ibitipoca-cabecalho {
+      margin-bottom: var(--sp-10);
+    }
+
+    .ibitipoca-chapeu {
+      margin: 0 0 var(--sp-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+    }
+
+    .ibitipoca-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(1.95rem, 7.6vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--creme);
+      max-width: 22ch;
+      margin: 0 0 var(--sp-3);
+    }
+
+    .ibitipoca-subtitulo {
+      margin: 0;
+      font-size: clamp(1rem, 2.4vw, 1.125rem);
+      line-height: 1.55;
+      color: rgba(247, 241, 227, 0.9);
+      max-width: 54ch;
+    }
+
+    .ibitipoca-bloco {
+      margin-bottom: var(--sp-12);
+    }
+
+    .ibitipoca-subtitulo-bloco {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--creme);
+      margin: 0 0 var(--sp-2);
+    }
+
+    .ibitipoca-texto-bloco {
+      margin: 0 0 var(--sp-6);
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: rgba(247, 241, 227, 0.88);
+      max-width: 58ch;
+    }
+
+    /* Bloco 1: Calendário 21/12/2026 a 10/01/2027 (7 colunas, 3 semanas, >= 44px no mobile) */
+    .cal-wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .cal-tabela {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      table-layout: fixed;
+    }
+
+    .cal-tabela th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 227, 0.72);
+      padding-bottom: 0.4rem;
+      text-align: center;
+    }
+
+    .cal-celula {
+      position: relative;
+      height: 52px;
+      min-height: 44px;
+      border-radius: var(--raio-curto);
+      background-color: var(--verde);
+      border: 1px solid rgba(247, 241, 227, 0.12);
+      color: var(--creme);
+      text-align: center;
+      vertical-align: middle;
+      padding: 0.25rem 0.15rem;
+    }
+
+    .js-ready .cal-wrap:not(.is-visible) .cal-celula {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .js-ready .cal-wrap .cal-celula {
+      transition: opacity 420ms var(--curva), transform 420ms var(--curva);
+      transition-delay: calc(var(--i, 0) * 20ms);
+    }
+
+    .js-ready .cal-wrap.is-visible .cal-celula {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cal-celula--fechado {
+      background-color: #2B2E2B;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(247, 241, 227, 0.05) 0,
+        rgba(247, 241, 227, 0.05) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      border-color: rgba(247, 241, 227, 0.16);
+      color: rgba(247, 241, 227, 0.72);
+    }
+
+    .cal-dia {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .cal-mes {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      opacity: 0.72;
+      margin-top: 1px;
+    }
+
+    .cal-x {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(247, 241, 227, 0.75);
+      margin-left: 2px;
+    }
+
+    .cal-selo-fechado {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #F6E58D;
+      line-height: 1;
+    }
+
+    .cal-ponto-feriado {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amarelo);
+      margin-top: 3px;
+    }
+
+    .cal-legenda {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1.25rem;
+      margin-top: var(--sp-3);
+      font-size: 0.84rem;
+      color: rgba(247, 241, 227, 0.85);
+    }
+
+    .cal-legenda-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cal-swatch-fechado {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background-color: #2B2E2B;
+      border: 1px solid rgba(247, 241, 227, 0.25);
+      flex-shrink: 0;
+    }
+
+    .cal-nota {
+      margin: var(--sp-3) 0 0;
+      font-size: 0.84rem;
+      color: rgba(247, 241, 227, 0.78);
+    }
+
+    /* Bloco 2 & 3: Cartões em #2F4A33 com borda creme a 12% e entrada escalonada 120ms */
+    .ibitipoca-grade {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    .ibi-card {
+      background-color: var(--verde);
+      border: 1px solid rgba(247, 241, 227, 0.12);
+      border-radius: var(--raio-foto);
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .js-ready .ibi-card {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms var(--curva), transform 650ms var(--curva);
+    }
+
+    .js-ready .ibi-card[data-ordem="1"] { transition-delay: 0ms; }
+    .js-ready .ibi-card[data-ordem="2"] { transition-delay: 120ms; }
+    .js-ready .ibi-card[data-ordem="3"] { transition-delay: 240ms; }
+
+    .js-ready .ibi-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ibi-card h4 {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--creme);
+      margin: 0;
+    }
+
+    .ibi-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(247, 241, 227, 0.9);
+    }
+
+    .ibi-legenda-card {
+      font-size: 0.8rem;
+      color: rgba(247, 241, 227, 0.74);
+      margin-top: auto;
+      padding-top: var(--sp-2);
+    }
+
+    .ibi-chip {
+      display: inline-block;
+      margin-top: var(--sp-2);
+      padding: 0.38rem 0.68rem;
+      border-radius: var(--raio-curto);
+      background-color: rgba(247, 234, 76, 0.14);
+      border: 1px solid rgba(247, 234, 76, 0.38);
+      color: var(--amarelo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .ibi-nota-valores {
+      margin: var(--sp-4) 0 0;
+      font-size: 0.86rem;
+      color: rgba(247, 241, 227, 0.82);
+    }
+
+    /* Bloco 3: Ilustração SVG de linha em amarelo nas trilhas */
+    .trilha-icone {
+      width: 44px;
+      height: 44px;
+      margin-bottom: var(--sp-2);
+      color: var(--amarelo);
+    }
+
+    .trilha-icone .trilha-traco {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1100ms var(--curva) 180ms;
+    }
+
+    .js-ready .ibi-card:not(.is-visible) .trilha-icone .trilha-traco {
+      stroke-dashoffset: 180;
+    }
+
+    .js-ready .ibi-card.is-visible .trilha-icone .trilha-traco {
+      stroke-dashoffset: 0;
+    }
+
+    .trilha-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--amarelo);
+    }
+
+    /* Bloco 4: Mapa SVG simples da estrada até a pousada */
+    .mapa-estrada-card {
+      background-color: var(--verde);
+      border: 1px solid rgba(247, 241, 227, 0.12);
+      border-radius: var(--raio-foto);
+      padding: var(--sp-6);
+    }
+
+    .mapa-estrada-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: var(--sp-4);
+    }
+
+    .mapa-estrada-svg .estrada-linha {
+      stroke-dasharray: 980;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1500ms var(--curva);
+    }
+
+    .js-ready .mapa-estrada-svg:not(.is-drawn) .estrada-linha {
+      stroke-dashoffset: 980;
+    }
+
+    .js-ready .mapa-estrada-svg.is-drawn .estrada-linha {
+      stroke-dashoffset: 0;
+    }
+
+    .mapa-distancias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--amarelo);
+      margin-bottom: var(--sp-2);
+    }
+
+    .mapa-texto {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(247, 241, 227, 0.88);
+    }
+
+    /* Bloco 5: Link oficial + CTA WhatsApp */
+    .ibitipoca-final {
+      border-top: 1px solid var(--linha-creme);
+      padding-top: var(--sp-10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--sp-6);
+    }
+
+    .ibitipoca-final .btn {
+      white-space: normal;
+      max-width: 100%;
+    }
+
+    .ibitipoca-final-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+
+    .ibitipoca-final-frase {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--creme);
+      max-width: 28ch;
+    }
+
+    /* ==========================================================================
+       9D. DOBRA 6 (FINAL): QUEM JÁ FOI + DÚVIDAS + CONTATO (#contato)
+       ========================================================================== */
+    .secao-contato {
+      background-color: var(--creme);
+      color: var(--marrom);
+      overflow-x: clip;
+    }
+
+    .contato-clara {
+      padding-block: var(--sp-2) var(--sp-4);
+    }
+
+    /* Bloco 1: Notas compactas (empilham no mobile, 1 linha no desktop) */
+    .notas-bloco {
+      padding-bottom: var(--sp-4);
+      border-bottom: 1px solid var(--linha-marrom);
+      margin-bottom: var(--sp-4);
+    }
+
+    .notas-faixa {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .nota-selo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.6rem;
+    }
+
+    .nota-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--marrom);
+    }
+
+    .nota-estrelas {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--amarelo-escuro);
+    }
+
+    .nota-legenda {
+      font-size: 0.84rem;
+      color: var(--marrom-suave);
+    }
+
+    .notas-rodape {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.2rem 1rem;
+    }
+
+    .notas-frase {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      color: var(--marrom);
+    }
+
+    .notas-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--marrom);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .notas-link:hover {
+      color: var(--verde);
+    }
+
+    /* Bloco 2: Dúvidas rápidas (<details>/<summary> nativos, 48px toque, foco amarelo) */
+    .faq-bloco {
+      margin-bottom: var(--sp-2);
+    }
+
+    .faq-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--marrom);
+      margin: 0 0 var(--sp-2);
+    }
+
+    .faq-lista {
+      border-top: 1px solid var(--linha-marrom);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--linha-marrom);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      min-height: 48px;
+      padding: 0.55rem 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--marrom);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:focus-visible {
+      outline: 2.5px solid var(--amarelo-escuro);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .faq-seta {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--marrom-suave);
+      transition: transform 240ms var(--curva);
+    }
+
+    .faq-item[open] .faq-seta {
+      transform: rotate(180deg);
+    }
+
+    .faq-resposta {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--marrom-suave);
+      max-width: 62ch;
+    }
+
+    /* Transição 160px Creme -> Marrom Noite com 2 serras (#8A5A40, #561500) + telhadinho do logo */
+    .transicao-final-marrom {
+      position: relative;
+      height: 160px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+      background: linear-gradient(
+        180deg,
+        #F7F1E3 0%,
+        #CFA688 42%,
+        #6E331D 76%,
+        #3B0E00 100%
+      );
+      pointer-events: none;
+    }
+
+    .transicao-final-marrom svg {
+      position: absolute;
+      inset: 0;
+      left: -20px;
+      width: calc(100% + 40px);
+      max-width: none;
+      height: 100%;
+      display: block;
+    }
+
+    /* Bloco 3: Convite final + Rodapé mínimo (sobre #3B0E00) */
+    .contato-escura {
+      background-color: var(--marrom-noite);
+      color: var(--creme);
+      padding-top: var(--sp-3);
+      padding-bottom: var(--sp-6);
+    }
+
+    .convite-final {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding-bottom: var(--sp-6);
+    }
+
+    .convite-titulo {
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 60, "WONK" 0;
+      font-size: clamp(1.75rem, 6.8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--creme);
+      max-width: 20ch;
+      margin: 0;
+    }
+
+    .convite-subtexto {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: rgba(247, 241, 227, 0.9);
+    }
+
+    .convite-cta {
+      width: 100%;
+      min-height: 52px;
+      font-size: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .convite-micro {
+      margin: 0;
+      font-size: 0.8rem;
+      color: rgba(247, 241, 227, 0.78);
+    }
+
+    /* Rodapé mínimo dentro da mesma dobra */
+    .rodape-minimo {
+      border-top: 1px solid var(--linha-creme);
+      padding-top: var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .rodape-topo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .rodape-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--amarelo);
+      background-color: var(--amarelo);
+      flex-shrink: 0;
+    }
+
+    .rodape-endereco {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: rgba(247, 241, 227, 0.88);
+    }
+
+    .rodape-baixo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+    }
+
+    .rodape-links {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-4);
+    }
+
+    .rodape-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--amarelo);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .rodape-links a:hover {
+      color: var(--creme);
+    }
+
+    .rodape-copy {
+      margin: 0;
+      font-size: 0.78rem;
+      color: rgba(247, 241, 227, 0.72);
+    }
+
+    /* ==========================================================================
+       10. BARRA FIXA DE WHATSAPP NO MOBILE
+       ========================================================================== */
+    .barra-mobile {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      background-color: var(--marrom);
+      color: var(--creme);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transform: translateY(110%);
+      transition: transform 280ms var(--curva);
+      border-top: 1px solid rgba(247, 234, 76, 0.25);
+    }
+
+    .barra-mobile.is-visible {
+      transform: translateY(0);
+    }
+
+    .barra-mobile-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding-inline: var(--sp-4);
+    }
+
+    .barra-mobile-texto {
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .barra-mobile-cta {
+      min-height: 48px;
+      padding: 0.65rem 1.05rem;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVIDADE PROGRESSIVA (TABLET E DESKTOP >= 900px)
+       ========================================================================== */
+    @media (min-width: 600px) {
+      .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+        padding-inline: var(--sp-6);
+      }
+
+      .hero-cta {
+        width: auto;
+        padding-inline: 1.85rem;
+      }
+
+      .convite-cta {
+        width: auto;
+        padding-inline: 1.9rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+        padding-inline: var(--sp-8);
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .header-inner {
+        min-height: 76px;
+      }
+
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .hero-titulo {
+        max-width: 24ch;
+        margin-bottom: 1rem;
+      }
+
+      .hero-subtitulo {
+        font-size: 1.1rem;
+        margin-bottom: 1.65rem;
+      }
+
+      .hero-cta {
+        margin-bottom: 0.95rem;
+      }
+
+      /* Faixa de fatos em uma linha no desktop */
+      .fatos-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .fato-item {
+        padding: var(--sp-8) var(--sp-6);
+        border-bottom: 0 !important;
+        border-right: 1px solid var(--linha-marrom);
+      }
+
+      .fato-item:first-child {
+        padding-left: 0;
+      }
+
+      .fato-item:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      /* Dobra 2 no desktop: fotos verticais 3:4, parallax interno, linha guia central e texto sticky */
+      .secao-fazenda {
+        padding-top: var(--sp-10);
+      }
+
+      .fazenda-cabecalho {
+        margin-bottom: var(--sp-16);
+      }
+
+      .fazenda-lista {
+        gap: var(--sp-20);
+        padding-bottom: var(--sp-12);
+      }
+
+      .fazenda-guia {
+        display: block;
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: var(--sp-12);
+        width: 1px;
+        transform: translateX(-50%);
+        background-color: var(--linha-marrom);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .fazenda-guia-ponto {
+        position: absolute;
+        left: 50%;
+        top: 0%;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--amarelo-escuro);
+        box-shadow: 0 0 0 4px var(--creme);
+        transform: translate(-50%, -50%);
+        will-change: top;
+      }
+
+      .fazenda-bloco {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--sp-12);
+        align-items: start;
+      }
+
+      .fazenda-bloco .fazenda-foto {
+        grid-column: 1 / 7;
+      }
+
+      .fazenda-bloco .fazenda-foto--vertical {
+        aspect-ratio: 3 / 4;
+        max-width: 540px;
+      }
+
+      /* Imagem 12% maior que a moldura no desktop para parallax de -6% a +6% */
+      .fazenda-foto-parallax {
+        height: 112%;
+        margin-top: -6%;
+      }
+
+      .fazenda-bloco .fazenda-texto {
+        grid-column: 8 / 13;
+        position: sticky;
+        top: 120px;
+        padding-top: var(--sp-6);
+      }
+
+      .fazenda-bloco:nth-of-type(even) .fazenda-foto {
+        grid-column: 7 / 13;
+        order: 2;
+        justify-self: end;
+        width: 100%;
+      }
+
+      .fazenda-bloco:nth-of-type(even) .fazenda-texto {
+        grid-column: 1 / 6;
+        order: 1;
+      }
+
+      .fazenda-num-bg {
+        top: -2.2rem;
+        left: -0.4rem;
+      }
+
+      /* Dobra 3 no desktop */
+      .chales-cabecalho {
+        margin-bottom: var(--sp-16);
+      }
+
+      .chales-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--sp-10);
+        row-gap: var(--sp-16);
+        padding-bottom: var(--sp-16);
+      }
+
+      .chales-camping {
+        grid-template-columns: 320px 1fr;
+        gap: var(--sp-10);
+        padding-block: var(--sp-12) var(--sp-10);
+      }
+
+      .para-todos-lista {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-8);
+      }
+
+      .para-todos-lista li {
+        padding-bottom: 0;
+        border-bottom: 0;
+        padding-right: var(--sp-6);
+        border-right: 1px solid var(--linha-creme);
+      }
+
+      .para-todos-lista li:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      /* Dobra 4 no desktop: 3 colunas, linha do tempo SVG horizontal com ponto + parallax ±4% */
+      .secao-um-dia {
+        padding-block: var(--sp-12) var(--sp-20);
+      }
+
+      .um-dia-timeline-wrap {
+        padding-left: 0;
+      }
+
+      .um-dia-linha-mobile {
+        display: none;
+      }
+
+      .um-dia-linha-desktop {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 44px;
+        margin-bottom: var(--sp-6);
+      }
+
+      .um-dia-linha-desktop svg {
+        width: 100%;
+        height: 44px;
+        overflow: visible;
+      }
+
+      .um-dia-linha-desktop .um-dia-traco {
+        stroke-dasharray: 1200;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1350ms var(--curva);
+      }
+
+      .js-ready .um-dia-linha-desktop .um-dia-traco {
+        stroke-dashoffset: 1200;
+      }
+
+      .js-ready .um-dia-linha-desktop.is-drawn .um-dia-traco {
+        stroke-dashoffset: 0;
+      }
+
+      .um-dia-ponto-desktop {
+        position: absolute;
+        top: 50%;
+        left: 0%;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background-color: var(--amarelo-escuro);
+        box-shadow: 0 0 0 4px var(--creme-sol);
+        transform: translate(-50%, -50%);
+        transition: box-shadow 600ms var(--curva);
+        will-change: left;
+      }
+
+      .secao-um-dia.modo-chuva .um-dia-ponto-desktop {
+        box-shadow: 0 0 0 4px var(--areia-roca);
+      }
+
+      .um-dia-grade {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-8);
+        align-items: start;
+      }
+
+      .dia-foto-parallax {
+        height: 108%;
+        margin-top: -4%;
+      }
+
+      /* Dobra 5 no desktop: 3 colunas para Antes de ir e Trilhas */
+      .secao-ibitipoca {
+        padding-block: var(--sp-12) var(--sp-20);
+      }
+
+      .ibitipoca-grade {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-6);
+      }
+
+      .cal-celula {
+        height: 62px;
+      }
+
+      /* Dobra 6 no desktop: notas em 1 linha, convite centralizado */
+      .contato-clara {
+        padding-block: var(--sp-6) var(--sp-8);
+      }
+
+      .notas-faixa {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-8);
+      }
+
+      .nota-selo {
+        gap: 0.6rem;
+      }
+
+      .faq-lista {
+        max-width: 780px;
+      }
+
+      .contato-escura {
+        padding-block: var(--sp-8) var(--sp-10);
+      }
+
+      .convite-final {
+        align-items: center;
+        text-align: center;
+        padding-bottom: var(--sp-10);
+      }
+
+      .rodape-minimo {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .barra-mobile {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       12. RESPEITO TOTAL A PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-picture,
+      .hero-picture img,
+      .hero-linha-inner,
+      .hero-pincelada path,
+      .hero-seq,
+      .hero-scroll-line,
+      .hero-scroll-line::after {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+
+      .hero-luz {
+        display: none !important;
+      }
+
+      .hero-parallax {
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        transform: none !important;
+      }
+
+      .hero-scroll-line {
+        transform: translateX(-50%) !important;
+        opacity: 0.7 !important;
+      }
+
+      .hero-scroll-line::after {
+        transform: translate(-50%, 16px) !important;
+      }
+
+      .fazenda-foto-parallax,
+      .fazenda-num-bg,
+      .dia-foto-parallax {
+        height: 100% !important;
+        margin-top: 0 !important;
+        transform: none !important;
+      }
+
+      .btn,
+      .site-header,
+      .barra-mobile,
+      .morro-layer,
+      .revelar,
+      .revelar-foto,
+      .fazenda-camada,
+      .fazenda-foto img,
+      .chale-foto img,
+      .camping-foto img,
+      .secao-um-dia,
+      .secao-um-dia::before,
+      .transicao-verde-creme .morro-base-um-dia,
+      .clima-tab,
+      .dia-card,
+      .dia-modo-painel,
+      .dia-foto img,
+      .um-dia-linha-desktop .um-dia-traco,
+      .transicao-um-dia-ibitipoca,
+      .cal-celula,
+      .ibi-card,
+      .trilha-icone .trilha-traco,
+      .mapa-estrada-svg .estrada-linha,
+      .faq-seta,
+      .divisor-logo-svg .traco-serra,
+      .divisor-logo-svg .telhado-fill {
+        transition: none !important;
+        transform: none !important;
+      }
+
+      .js-ready .revelar,
+      .js-ready .revelar-foto,
+      .js-ready .fazenda-texto .fazenda-camada,
+      .js-ready .fazenda-bloco .fazenda-foto.revelar-foto,
+      .js-ready .fazenda-bloco .fazenda-foto.revelar-foto img,
+      .js-ready .dia-card,
+      .js-ready .dia-card .dia-foto img,
+      .js-ready .cal-wrap .cal-celula,
+      .js-ready .ibi-card,
+      .js-ready .divisor-logo-svg .telhado-fill {
+        opacity: 1 !important;
+        clip-path: none !important;
+        transform: none !important;
+      }
+
+      .js-ready .divisor-logo-svg .traco-serra,
+      .js-ready .um-dia-linha-desktop .um-dia-traco,
+      .js-ready .ibi-card .trilha-icone .trilha-traco,
+      .js-ready .mapa-estrada-svg .estrada-linha {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Chalé da Serra Ibitipoca — Início">
+        <img
+          src="../fotos/logo-chale-da-serra.jpg"
+          alt="Logo da Pousada Chalé da Serra"
+          class="brand-logo"
+          width="225"
+          height="225"
+        />
+        <span class="brand-nome">Chalé da Serra</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Seções da página">
+        <a href="#fazenda">Fazenda</a>
+        <a href="#chales">Chalés</a>
+        <a href="#ibitipoca">Ibitipoca</a>
+        <a href="#como-chegar">Como chegar</a>
+      </nav>
+
+      <a
+        href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+        target="_blank"
+        rel="noopener"
+        class="btn btn-solido header-cta cta-whatsapp"
+        data-posicao="header"
+      >
+        Reservar
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         DOBRA 1A: HERO (100svh) + ABERTURA EM ARCO + LUZ DE MANHÃ + MAR DE MORROS
+         ==================================================================== -->
+    <section class="hero fundo-escuro" id="hero">
+      <div class="hero-picture">
+        <div class="hero-parallax" id="heroParallax">
+          <img
+            src="../fotos/baixadas/330084422.jpg"
+            alt="Açude espelhando o céu azul, o barranco de terra vermelha e os morros verdes da Pousada Chalé da Serra em Ibitipoca"
+            width="1024"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-luz" aria-hidden="true"></div>
+
+      <div class="container hero-content" id="heroContent">
+        <p class="hero-chapeu hero-seq hero-seq-1">
+          POUSADA E PESQUEIRO · KM 12 DA ESTRADA DE IBITIPOCA
+        </p>
+
+        <h1 class="hero-titulo">
+          <span class="hero-linha hero-linha-1">
+            <span class="hero-linha-inner">Uma fazenda inteira a 12 km</span>
+          </span>
+          <span class="hero-linha hero-linha-2">
+            <span class="hero-linha-inner">do Parque do <em>Ibitipoca<svg class="hero-pincelada" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q64 4 128 11 T216 8"/></svg></em></span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitulo hero-seq hero-seq-3">
+          Chalés de madeira, pesqueiro, cavalos e comida caseira. Trilha de manhã, roça à tarde.
+        </p>
+
+        <a
+          href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+          target="_blank"
+          rel="noopener"
+          class="btn btn-solido hero-cta cta-whatsapp hero-seq hero-seq-4"
+          data-posicao="hero"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+          </svg>
+          Ver datas no WhatsApp
+        </a>
+
+        <p class="hero-prova hero-seq hero-seq-5">
+          <span class="confirmar">★ 4,6 no Google · 206 avaliações</span>
+        </p>
+      </div>
+
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+
+      <!-- Transição Mar de Morros em 3 camadas (#C9D3C4, #6F886D, #F7F1E3), viewBox -20 a 1460 -->
+      <div class="mar-de-morros hero-morros" aria-hidden="true">
+        <svg viewBox="-20 0 1480 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="morro-layer" data-speed="0.05" d="M-40 72 Q260 12 560 56 T1140 40 T1480 66 V132 H-40 Z" fill="#C9D3C4"/>
+          <path class="morro-layer" data-speed="0.025" d="M-40 94 Q380 42 760 84 T1480 60 V132 H-40 Z" fill="#6F886D"/>
+          <path d="M-40 112 Q440 66 900 104 T1480 92 V132 H-40 Z" fill="#F7F1E3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCO CONTÍNUO EM DEGRADÊ SOL SUAVE (#F7F1E3 -> #FBF4D4 -> #F7F1E3):
+         FAIXA DE FATOS + DIVISOR SVG DO LOGO + DOBRA 2 (A FAZENDA)
+         ==================================================================== -->
+    <div class="secao-sol-suave">
+
+      <!-- DOBRA 1B: FAIXA DE FATOS -->
+      <section class="faixa-fatos" id="fatos" aria-label="Informações principais da pousada">
+        <div class="container">
+          <div class="fatos-grid">
+            <div class="fato-item">
+              <span class="fato-valor"><span class="confirmar"><span class="js-contador" data-alvo="12">12</span> km</span></span>
+              <span class="fato-legenda">do Parque Estadual</span>
+            </div>
+
+            <div class="fato-item">
+              <span class="fato-valor"><span class="confirmar"><span class="js-contador" data-alvo="9">9</span> km</span></span>
+              <span class="fato-legenda">da vila de Conceição</span>
+            </div>
+
+            <div class="fato-item">
+              <span class="fato-valor">Pesqueiro</span>
+              <span class="fato-legenda">e passeio a cavalo</span>
+            </div>
+
+            <div class="fato-item">
+              <span class="fato-valor">Restaurante</span>
+              <span class="fato-legenda">dentro da fazenda</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divisor SVG do logo (desenha o traço ao entrar na tela) + friso de ladrilho -->
+      <div class="divisor-logo-wrap" aria-hidden="true">
+        <svg class="divisor-logo-svg js-draw-svg" viewBox="0 0 680 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="telhado-fill" d="M214 96 L252 54 L305 61 L293 75 L254 63 L223 96 Z" fill="#561500"/>
+          <path class="telhado-fill" d="M266 52 L322 12 L354 17 L354 8 L367 8 L367 20 L388 23 L414 48 L398 45 L380 28 L377 28 L377 38 L363 35 L363 23 L325 18 L276 54 Z" fill="#561500"/>
+          <path class="traco-serra" d="M279 56 L326 22" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="telhado-fill" d="M294 76 L342 34 L381 41 L381 30 L393 30 L393 43 L424 49 L456 80 L380 58 L344 42 L305 76 Z" fill="#561500"/>
+          <path class="traco-serra" d="M310 77 L346 46" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="traco-serra" d="M24 118 Q245 64 472 98" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+          <path class="traco-serra" d="M286 98 Q465 56 656 120" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+          <path class="traco-serra" d="M332 98 Q478 74 590 112" stroke="#561500" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <div class="friso-ladrilho">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" stroke="#561500" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="#2F4A33"/></svg>
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect x="5" y="5" width="18" height="18" transform="rotate(45 14 5)" stroke="#561500" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#561500"/></svg>
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11L14 2Z" stroke="#561500" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="#2F4A33"/></svg>
+        </div>
+      </div>
+
+      <!-- DOBRA 2: UMA FAZENDA INTEIRA -->
+      <section class="secao-fazenda" id="fazenda">
+        <div class="container">
+          <header class="fazenda-cabecalho revelar">
+            <p class="fazenda-chapeu">A FAZENDA</p>
+            <h2 class="fazenda-titulo">Tudo isso dentro da <em>porteira</em>.</h2>
+            <p class="fazenda-apoio">Você estaciona uma vez e o dia se resolve a pé.</p>
+          </header>
+
+          <div class="fazenda-lista" id="fazendaLista">
+            <div class="fazenda-guia" aria-hidden="true">
+              <span class="fazenda-guia-ponto" id="fazendaGuiaPonto"></span>
+            </div>
+
+            <article class="fazenda-bloco">
+              <div class="fazenda-foto revelar-foto">
+                <div class="fazenda-foto-parallax js-foto-parallax">
+                  <img
+                    src="../fotos/baixadas/299683363.jpg"
+                    alt="Água corrente da fazenda descendo para o lago cercado por mata verde em Ibitipoca"
+                    width="1024"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="fazenda-texto revelar">
+                <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">01</span>
+                <span class="fazenda-num fazenda-camada fazenda-camada-1">01</span>
+                <h3 class="fazenda-camada fazenda-camada-2">Cachoeira da fazenda</h3>
+                <p class="fazenda-camada fazenda-camada-3">Cachoeira dentro da propriedade. Dá para tomar banho.</p>
+              </div>
+            </article>
+
+            <article class="fazenda-bloco">
+              <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
+                <div class="fazenda-foto-parallax js-foto-parallax">
+                  <img
+                    src="../fotos/baixadas/299683365.jpg"
+                    alt="Margem gramada do pesqueiro da fazenda com dois pescadores de costas olhando para o lago"
+                    width="576"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 40%;"
+                  />
+                </div>
+              </div>
+              <div class="fazenda-texto revelar">
+                <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">02</span>
+                <span class="fazenda-num fazenda-camada fazenda-camada-1">02</span>
+                <h3 class="fazenda-camada fazenda-camada-2">Pesqueiro</h3>
+                <p class="fazenda-camada fazenda-camada-3">Lago para pescar com as crianças. Valores pelo WhatsApp.</p>
+              </div>
+            </article>
+
+            <article class="fazenda-bloco">
+              <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
+                <div class="fazenda-foto-parallax js-foto-parallax">
+                  <img
+                    src="../fotos/baixadas/668650996.jpg"
+                    alt="Cavalos selados junto à cerca branca no pasto da Pousada Chalé da Serra"
+                    width="576"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 40%;"
+                  />
+                </div>
+              </div>
+              <div class="fazenda-texto revelar">
+                <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">03</span>
+                <span class="fazenda-num fazenda-camada fazenda-camada-1">03</span>
+                <h3 class="fazenda-camada fazenda-camada-2">Cavalos</h3>
+                <p class="fazenda-camada fazenda-camada-3">Passeio a cavalo pelos pastos. Valores pelo WhatsApp. <span class="confirmar">Idade mínima a confirmar</span></p>
+              </div>
+            </article>
+
+            <article class="fazenda-bloco">
+              <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
+                <div class="fazenda-foto-parallax js-foto-parallax">
+                  <img
+                    src="../fotos/baixadas/905876481.jpg"
+                    alt="Varanda coberta com telhado de barro, churrasqueira, bancada de ladrilho e mesa posta"
+                    width="576"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: center 62%;"
+                  />
+                </div>
+              </div>
+              <div class="fazenda-texto revelar">
+                <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">04</span>
+                <span class="fazenda-num fazenda-camada fazenda-camada-1">04</span>
+                <h3 class="fazenda-camada fazenda-camada-2">Mesa da fazenda</h3>
+                <p class="fazenda-camada fazenda-camada-3">Restaurante da pousada, cozinha para os hóspedes e churrasqueira na varanda.</p>
+              </div>
+            </article>
+
+            <article class="fazenda-bloco">
+              <div class="fazenda-foto fazenda-foto--vertical revelar-foto">
+                <div class="fazenda-foto-parallax js-foto-parallax">
+                  <img
+                    src="../fotos/baixadas/668658460.jpg"
+                    alt="Mesa de pebolim na varanda de madeira coberta com vista para o pasto"
+                    width="431"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: center 68%;"
+                  />
+                </div>
+              </div>
+              <div class="fazenda-texto revelar">
+                <span class="fazenda-num-bg js-num-parallax" aria-hidden="true">05</span>
+                <span class="fazenda-num fazenda-camada fazenda-camada-1">05</span>
+                <h3 class="fazenda-camada fazenda-camada-2">Jogos e conversa</h3>
+                <p class="fazenda-camada fazenda-camada-3">Pebolim e sinuca na varanda para a tarde de chuva.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Divisor SVG do logo acima do fechamento da Dobra 2 -->
+          <div class="divisor-logo-wrap" aria-hidden="true">
+            <svg class="divisor-logo-svg js-draw-svg" viewBox="0 0 680 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="telhado-fill" d="M214 96 L252 54 L305 61 L293 75 L254 63 L223 96 Z" fill="#561500"/>
+              <path class="telhado-fill" d="M266 52 L322 12 L354 17 L354 8 L367 8 L367 20 L388 23 L414 48 L398 45 L380 28 L377 28 L377 38 L363 35 L363 23 L325 18 L276 54 Z" fill="#561500"/>
+              <path class="traco-serra" d="M279 56 L326 22" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="telhado-fill" d="M294 76 L342 34 L381 41 L381 30 L393 30 L393 43 L424 49 L456 80 L380 58 L344 42 L305 76 Z" fill="#561500"/>
+              <path class="traco-serra" d="M310 77 L346 46" stroke="#561500" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="traco-serra" d="M24 118 Q245 64 472 98" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+              <path class="traco-serra" d="M286 98 Q465 56 656 120" stroke="#561500" stroke-width="5" stroke-linecap="round"/>
+              <path class="traco-serra" d="M332 98 Q478 74 590 112" stroke="#561500" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Fechamento da Dobra 2 sobre o creme, centralizado, sem caixa -->
+          <div class="fazenda-fechamento revelar">
+            <p class="fazenda-fechamento-frase">Chove? Tem restaurante, jogos e lareira nos chalés de alvenaria. É só pedir a lenha.</p>
+            <a
+              href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+              target="_blank"
+              rel="noopener"
+              class="link-whatsapp link-whatsapp--claro cta-whatsapp"
+              data-posicao="fazenda"
+            >
+              Ver datas no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Transição única de 320px: Creme -> Marrom Noite com 3 silhuetas de morro (#EDE2CA, #8A5A40, #561500 + telhados do logo) -->
+    <div class="transicao-creme-marrom" aria-hidden="true">
+      <svg viewBox="-20 0 1480 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="morroMarromFundo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#561500"/>
+            <stop offset="68%" stop-color="#481100"/>
+            <stop offset="100%" stop-color="#3B0E00"/>
+          </linearGradient>
+        </defs>
+        <path class="morro-layer" data-speed="0.045" d="M-40 120 Q290 48 610 108 T1180 76 T1480 116 V322 H-40 Z" fill="#EDE2CA" fill-opacity="0.72"/>
+        <path class="morro-layer" data-speed="0.028" d="M-40 184 Q360 112 740 170 T1480 146 V322 H-40 Z" fill="#8A5A40" fill-opacity="0.82"/>
+        <path d="M-40 244 Q430 182 880 232 T1480 214 V322 H-40 Z" fill="url(#morroMarromFundo)"/>
+        <!-- Silhueta dos telhados do logo assentada sobre o terceiro morro (#561500) -->
+        <path d="M800 225 L824 196 L856 201 L848 210 L826 202 L808 225 Z M832 195 L868 168 L889 172 L889 165 L898 165 L898 174 L912 177 L929 194 Z M850 212 L882 183 L908 188 L908 180 L917 180 L917 190 L937 195 L958 216 Z" fill="#561500"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         DOBRA 3: ONDE VOCÊ DORME (#chales) — SEÇÃO ÚNICA
+         ==================================================================== -->
+    <section class="secao-chales fundo-escuro" id="chales">
+      <div class="container">
+        <header class="chales-cabecalho revelar">
+          <p class="chales-chapeu">ACOMODAÇÕES</p>
+          <h2 class="chales-titulo">Escolha o seu canto.</h2>
+          <p class="chales-subtitulo">Todos os quartos e chalés têm banheiro privativo.</p>
+        </header>
+
+        <div class="chales-lista">
+          <!-- 1. Chalé de alvenaria com lareira -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/429120359.jpg"
+                alt="Dois chalés de tijolinho à vista com telhado de barro ao pé da encosta verde"
+                width="1024"
+                height="461"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 55%;"
+              />
+              <img
+                class="chale-img-dentro"
+                src="../fotos/baixadas/298729607.jpg"
+                alt="Interior do chalé de alvenaria com parede de tijolinho, janela de madeira e cama de casal"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 50%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Chalé de alvenaria com lareira</h3>
+              <span class="chale-capacidade">Até 3 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">2 unidades em tijolinho, cama de casal e 1 de solteiro. Lareira acesa a qualquer hora do ano: peça a lenha.</p>
+            <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
+              Ver por dentro
+            </button>
+          </article>
+
+          <!-- 2. Chalé de madeira -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/608122603.jpg"
+                alt="Fachada triangular em madeira do chalé da pousada"
+                width="431"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 45%;"
+              />
+              <img
+                class="chale-img-dentro"
+                src="../fotos/baixadas/608124109.jpg"
+                alt="Interior todo revestido em madeira do chalé com cama de casal e acesso ao banheiro"
+                width="431"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 65%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Chalé de madeira</h3>
+              <span class="chale-capacidade">Até 2 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">1 unidade em madeira, com cama de casal.</p>
+            <button type="button" class="btn btn-contorno btn-ver-dentro js-ver-dentro" aria-pressed="false">
+              Ver por dentro
+            </button>
+          </article>
+
+          <!-- 3 e 4. Quartos redondos (fotos 298708538 e 423379277 são do mesmo ambiente; mantida 298708538 com a frase solicitada) -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/298708538.jpg"
+                alt="Quarto redondo com cama e beliche em madeira maciça"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 50%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Quartos redondos</h3>
+              <span class="chale-capacidade">De 3 a 5 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">Quarto redondo casal e beliche (de 4 a 5 pessoas) e quarto redondo solteiro e beliche (de 3 a 4 pessoas). Os dois quartos redondos têm a mesma estrutura.</p>
+          </article>
+
+          <!-- 5. Quarto família -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/180262678.jpg"
+                alt="Quarto família com quatro camas de solteiro alinhadas"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 55%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Quarto família</h3>
+              <span class="chale-capacidade">Até 4 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">4 camas de solteiro no mesmo quarto.</p>
+          </article>
+
+          <!-- 6. Quarto triplo -->
+          <article class="chale-item">
+            <div class="chale-foto revelar-foto">
+              <img
+                src="../fotos/baixadas/298727780.jpg"
+                alt="Quarto triplo com três camas de solteiro e janela aberta para o verde"
+                width="1024"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="object-position: center 55%;"
+              />
+            </div>
+            <div class="chale-meta revelar">
+              <h3>Quarto triplo</h3>
+              <span class="chale-capacidade">Até 3 pessoas</span>
+            </div>
+            <p class="chale-linha revelar">3 camas de solteiro.</p>
+          </article>
+        </div>
+
+        <!-- Bloco Camping (separado, menor) -->
+        <article class="chales-camping">
+          <div class="camping-foto revelar-foto">
+            <img
+              src="../fotos/baixadas/905874654.jpg"
+              alt="Cabanas triangulares de madeira com telhado verde para camping sob os eucaliptos"
+              width="576"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="camping-texto revelar">
+            <p class="camping-chapeu">CAMPING</p>
+            <h3>Cabanas de madeira para camping</h3>
+            <p>Cabanas de madeira para camping. 2 unidades sem banheiro próprio: use os banheiros compartilhados da fazenda. Valores e disponibilidade pelo WhatsApp.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Transição longa de 240px: Marrom Noite -> Verde Escuro -> Verde Mata (sem linha no topo) -->
+      <div class="transicao-marrom-verde" aria-hidden="true"></div>
+
+      <!-- Bloco Para Todos -->
+      <div class="chales-para-todos fundo-escuro">
+        <div class="container para-todos-inner">
+          <ul class="para-todos-lista revelar">
+            <li>Cozinha compartilhada para todos os hóspedes.</li>
+            <li>Banheiros de uso comum, fora dos quartos.</li>
+            <li>Café da manhã no restaurante da pousada, conforme a tarifa escolhida.</li>
+          </ul>
+
+          <a
+            href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+            target="_blank"
+            rel="noopener"
+            class="link-whatsapp cta-whatsapp"
+            data-posicao="chales"
+          >
+            Dizer as datas e quantas pessoas
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TRANSIÇÃO VERDE MATA (#2F4A33) -> CREME-SOL (#FBF4D4) (~200px, 2 morros)
+         ==================================================================== -->
+    <div class="transicao-verde-creme" id="transicaoUmDia" aria-hidden="true">
+      <svg viewBox="-20 0 1480 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="morro-layer" data-speed="0.04" d="M-40 88 Q320 26 680 78 T1480 62 V202 H-40 Z" fill="#6F886D" fill-opacity="0.72"/>
+        <path class="morro-layer" data-speed="0.025" d="M-40 132 Q400 76 820 124 T1480 104 V202 H-40 Z" fill="#C9D3C4" fill-opacity="0.86"/>
+        <path class="morro-base-um-dia" d="M-40 172 Q460 126 920 166 T1480 152 V202 H-40 Z" fill="#FBF4D4"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         DOBRA 4: UM DIA AQUI (#um-dia) — SOL / CHUVA EM 3 MOMENTOS
+         ==================================================================== -->
+    <section class="secao-um-dia" id="um-dia" aria-labelledby="tituloUmDia">
+      <div class="container">
+        <header class="um-dia-cabecalho revelar">
+          <p class="um-dia-chapeu">UM DIA NA FAZENDA</p>
+          <h2 class="um-dia-titulo" id="tituloUmDia">Dá pra encher o dia sem sair da porteira.</h2>
+          <p class="um-dia-subtitulo">E se o tempo virar, também.</p>
+        </header>
+
+        <!-- Seletor Sol / Chuva (segmented control acessível) -->
+        <div class="clima-seletor" role="tablist" aria-label="Escolha o clima do dia">
+          <button
+            type="button"
+            role="tab"
+            id="tabSol"
+            class="clima-tab is-active"
+            aria-selected="true"
+            aria-controls="umDiaTimeline"
+            data-clima="sol"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            Dia de sol
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tabChuva"
+            class="clima-tab"
+            aria-selected="false"
+            aria-controls="umDiaTimeline"
+            data-clima="chuva"
+            tabindex="-1"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+            Dia de chuva
+          </button>
+        </div>
+
+        <!-- Linha do tempo (3 momentos) -->
+        <div class="um-dia-timeline-wrap" id="umDiaTimeline" role="tabpanel" aria-labelledby="tabSol">
+          <!-- Linha guia vertical no mobile -->
+          <div class="um-dia-linha-mobile" aria-hidden="true">
+            <span class="um-dia-ponto-mobile" id="umDiaPontoMobile"></span>
+          </div>
+
+          <!-- Linha SVG do logo no desktop (traço desenha no scroll + ponto acompanha) -->
+          <div class="um-dia-linha-desktop js-draw-svg" id="umDiaLinhaDesktop" aria-hidden="true">
+            <svg viewBox="0 0 1160 44" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="um-dia-traco" d="M12 26 Q240 6 480 24 T940 20 T1148 26" stroke="#561500" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="um-dia-traco" d="M542 22 L566 6 L584 9 L598 22" stroke="#561500" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="um-dia-ponto-desktop" id="umDiaPontoDesktop"></span>
+          </div>
+
+          <div class="um-dia-grade" id="umDiaGrade">
+            <!-- MOMENTO 1: MANHÃ (igual nos dois modos) -->
+            <article class="dia-card" data-ordem="1">
+              <div class="dia-foto">
+                <div class="dia-foto-parallax js-dia-parallax">
+                  <img
+                    src="../fotos/baixadas/905876481.jpg"
+                    alt="Mesa posta na varanda da fazenda para o café da manhã no Chalé da Serra"
+                    width="576"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 50%;"
+                  />
+                </div>
+              </div>
+              <span class="dia-horario">Manhã</span>
+              <h3>Café da manhã no restaurante</h3>
+              <p>
+                Acorde, desça até o restaurante da pousada e tome café antes de decidir o dia.
+                <span class="confirmar so-revisao">Café incluso depende da tarifa.</span>
+              </p>
+            </article>
+
+            <!-- MOMENTO 2: TARDE (alterna Sol / Chuva sem salto de altura) -->
+            <article class="dia-card" data-ordem="2">
+              <div class="dia-modos">
+                <div class="dia-modo-painel" data-painel="sol" aria-hidden="false">
+                  <div class="dia-foto">
+                    <div class="dia-foto-parallax js-dia-parallax">
+                      <img
+                        src="../fotos/baixadas/299683363.jpg"
+                        alt="Cachoeira dentro da fazenda do Chalé da Serra"
+                        width="1024"
+                        height="768"
+                        loading="lazy"
+                        decoding="async"
+                        style="object-position: 50% 50%;"
+                      />
+                    </div>
+                  </div>
+                  <span class="dia-horario">Tarde</span>
+                  <h3>Cachoeira, lago e cavalo</h3>
+                  <p>A cachoeira é dentro da fazenda e dá para nadar. Tem pesqueiro para pescar e passeio a cavalo. Valores de pesca e cavalo pelo WhatsApp.</p>
+                  <ul class="dia-chips" aria-label="Atividades da tarde de sol">
+                    <li>Cachoeira</li>
+                    <li>Pesqueiro</li>
+                    <li>Cavalo</li>
+                  </ul>
+                </div>
+
+                <div class="dia-modo-painel" data-painel="chuva" aria-hidden="true">
+                  <span class="dia-nojs-rotulo">Em dia de chuva</span>
+                  <div class="dia-foto">
+                    <div class="dia-foto-parallax js-dia-parallax">
+                      <img
+                        src="../fotos/baixadas/668658460.jpg"
+                        alt="Mesa de pebolim e jogos na varanda coberta do Chalé da Serra"
+                        width="431"
+                        height="768"
+                        loading="lazy"
+                        decoding="async"
+                        style="object-position: 50% 62%;"
+                      />
+                    </div>
+                  </div>
+                  <span class="dia-horario">Tarde</span>
+                  <h3>Jogos e conversa na varanda</h3>
+                  <p>Pebolim e sinuca na varanda para a tarde de chuva.</p>
+                  <ul class="dia-chips" aria-label="Atividades da tarde de chuva">
+                    <li>Pebolim</li>
+                    <li>Sinuca</li>
+                    <li>Restaurante</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- MOMENTO 3: NOITE (alterna Sol / Chuva sem salto de altura) -->
+            <article class="dia-card" data-ordem="3">
+              <div class="dia-modos">
+                <div class="dia-modo-painel" data-painel="sol" aria-hidden="false">
+                  <div class="dia-foto">
+                    <div class="dia-foto-parallax js-dia-parallax">
+                      <img
+                        src="../fotos/baixadas/298729607.jpg"
+                        alt="Interior aconchegante do chalé de alvenaria do Chalé da Serra à noite"
+                        width="1024"
+                        height="768"
+                        loading="lazy"
+                        decoding="async"
+                        style="object-position: 50% 50%;"
+                      />
+                    </div>
+                  </div>
+                  <span class="dia-horario">Noite</span>
+                  <h3><span class="confirmar so-revisao">Jantar e </span>Silêncio de serra</h3>
+                  <p><span class="confirmar so-revisao">Jante no restaurante e </span>Feche o dia na varanda, com silêncio de serra.</p>
+                </div>
+
+                <div class="dia-modo-painel" data-painel="chuva" aria-hidden="true">
+                  <span class="dia-nojs-rotulo">Em dia de chuva</span>
+                  <div class="dia-foto">
+                    <div class="dia-foto-parallax js-dia-parallax">
+                      <img
+                        src="../fotos/baixadas/298729607.jpg"
+                        alt="Interior do chalé de alvenaria com lareira pronta para noites de chuva"
+                        width="1024"
+                        height="768"
+                        loading="lazy"
+                        decoding="async"
+                        style="object-position: 50% 50%;"
+                      />
+                    </div>
+                  </div>
+                  <span class="dia-horario">Noite</span>
+                  <h3>Lareira acesa</h3>
+                  <p>Nos chalés de alvenaria a lareira funciona sempre. É só pedir a lenha.</p>
+                  <ul class="dia-chips" aria-label="Acomodação com lareira">
+                    <li>Chalés de alvenaria</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bloco final da Dobra 4 -->
+        <div class="um-dia-final revelar">
+          <p class="um-dia-final-frase">Cada dia é um. A gente monta o seu pelo WhatsApp.</p>
+          <a
+            href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-solido um-dia-cta cta-whatsapp"
+            data-posicao="um-dia"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+            </svg>
+            Ver datas no WhatsApp
+          </a>
+          <p class="um-dia-nota-parque confirmar so-revisao">Parque Estadual do Ibitipoca a 12 km. Veja horários na próxima dobra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TRANSIÇÃO CREME-SOL (#FBF4D4) -> VERDE-ESCURO (#223825) (~220px, 3 serras)
+         ==================================================================== -->
+    <div class="transicao-um-dia-ibitipoca" id="transicaoIbitipocaEntrada" aria-hidden="true">
+      <svg viewBox="-20 0 1480 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="serraVerdeFundo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2F4A33"/>
+            <stop offset="68%" stop-color="#27402A"/>
+            <stop offset="100%" stop-color="#223825"/>
+          </linearGradient>
+        </defs>
+        <path class="morro-layer" data-speed="0.045" d="M-40 82 Q290 22 620 74 T1180 48 T1480 80 V222 H-40 Z" fill="#C9D3C4" fill-opacity="0.78"/>
+        <path class="morro-layer" data-speed="0.028" d="M-40 132 Q380 72 780 124 T1480 98 V222 H-40 Z" fill="#6F886D" fill-opacity="0.88"/>
+        <path d="M-40 176 Q440 124 900 168 T1480 154 V222 H-40 Z" fill="url(#serraVerdeFundo)"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         DOBRA 5: IBITIPOCA (#ibitipoca) — GUIA PRÁTICO DO PARQUE ESTADUAL
+         ==================================================================== -->
+    <section class="secao-ibitipoca fundo-escuro" id="ibitipoca" aria-labelledby="tituloIbitipoca">
+      <div class="container">
+        <header class="ibitipoca-cabecalho revelar">
+          <p class="ibitipoca-chapeu">PARQUE ESTADUAL DO IBITIPOCA</p>
+          <h2 class="ibitipoca-titulo" id="tituloIbitipoca">A porta de entrada do Ibitipoca fica perto da gente.</h2>
+          <p class="ibitipoca-subtitulo">
+            Trilha de manhã, cachoeira e lareira à noite. Veja como planejar o passeio.
+            <span class="confirmar">Parque a 12 km da pousada.</span>
+          </p>
+        </header>
+
+        <!-- BLOCO 1: CALENDÁRIO DO FIM DE ANO (21/12/2026 a 10/01/2027) -->
+        <div class="ibitipoca-bloco">
+          <h3 class="ibitipoca-subtitulo-bloco revelar">Quando o parque abre</h3>
+          <p class="ibitipoca-texto-bloco revelar">
+            Aberto de terça a domingo, inclusive feriados, das 7h às 17h. Fechado às segundas.
+          </p>
+
+          <div class="cal-wrap" id="calendarioParque">
+            <table class="cal-tabela" aria-label="Calendário de funcionamento do Parque Estadual do Ibitipoca de 21 de dezembro de 2026 a 10 de janeiro de 2027">
+              <thead>
+                <tr>
+                  <th scope="col">Seg</th>
+                  <th scope="col">Ter</th>
+                  <th scope="col">Qua</th>
+                  <th scope="col">Qui</th>
+                  <th scope="col">Sex</th>
+                  <th scope="col">Sáb</th>
+                  <th scope="col">Dom</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Semana 1: 21/12 a 27/12/2026 -->
+                <tr>
+                  <td class="cal-celula cal-celula--fechado" style="--i:0" data-dia="21/12" data-status="fechado">
+                    <span class="cal-dia">21<span class="cal-x" aria-hidden="true">×</span></span>
+                    <span class="cal-mes">dez</span>
+                    <span class="cal-selo-fechado" aria-hidden="true">fechado</span>
+                    <span class="sr-only">21 de dezembro, segunda-feira: parque fechado</span>
+                  </td>
+                  <td class="cal-celula" style="--i:1" data-dia="22/12" data-status="aberto">
+                    <span class="cal-dia">22</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:2" data-dia="23/12" data-status="aberto">
+                    <span class="cal-dia">23</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:3" data-dia="24/12" data-status="aberto">
+                    <span class="cal-dia">24</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:4" data-dia="25/12" data-status="feriado">
+                    <span class="cal-dia">25</span>
+                    <span class="cal-ponto-feriado" aria-hidden="true"></span>
+                    <span class="sr-only">25 de dezembro: feriado, parque aberto</span>
+                  </td>
+                  <td class="cal-celula" style="--i:5" data-dia="26/12" data-status="aberto">
+                    <span class="cal-dia">26</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:6" data-dia="27/12" data-status="aberto">
+                    <span class="cal-dia">27</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                </tr>
+
+                <!-- Semana 2: 28/12/2026 a 03/01/2027 -->
+                <tr>
+                  <td class="cal-celula cal-celula--fechado" style="--i:7" data-dia="28/12" data-status="fechado">
+                    <span class="cal-dia">28<span class="cal-x" aria-hidden="true">×</span></span>
+                    <span class="cal-selo-fechado">fechado</span>
+                    <span class="sr-only">28 de dezembro, segunda-feira da semana de Réveillon: parque fechado</span>
+                  </td>
+                  <td class="cal-celula" style="--i:8" data-dia="29/12" data-status="aberto">
+                    <span class="cal-dia">29</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:9" data-dia="30/12" data-status="aberto">
+                    <span class="cal-dia">30</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:10" data-dia="31/12" data-status="aberto">
+                    <span class="cal-dia">31</span>
+                    <span class="cal-mes">dez</span>
+                  </td>
+                  <td class="cal-celula" style="--i:11" data-dia="01/01" data-status="feriado">
+                    <span class="cal-dia">01</span>
+                    <span class="cal-ponto-feriado" aria-hidden="true"></span>
+                    <span class="sr-only">1 de janeiro: feriado, parque aberto</span>
+                  </td>
+                  <td class="cal-celula" style="--i:12" data-dia="02/01" data-status="aberto">
+                    <span class="cal-dia">02</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:13" data-dia="03/01" data-status="aberto">
+                    <span class="cal-dia">03</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                </tr>
+
+                <!-- Semana 3: 04/01 a 10/01/2027 -->
+                <tr>
+                  <td class="cal-celula cal-celula--fechado" style="--i:14" data-dia="04/01" data-status="fechado">
+                    <span class="cal-dia">04<span class="cal-x" aria-hidden="true">×</span></span>
+                    <span class="cal-selo-fechado">fechado</span>
+                    <span class="sr-only">4 de janeiro, segunda-feira da semana de Réveillon: parque fechado</span>
+                  </td>
+                  <td class="cal-celula" style="--i:15" data-dia="05/01" data-status="aberto">
+                    <span class="cal-dia">05</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:16" data-dia="06/01" data-status="aberto">
+                    <span class="cal-dia">06</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:17" data-dia="07/01" data-status="aberto">
+                    <span class="cal-dia">07</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:18" data-dia="08/01" data-status="aberto">
+                    <span class="cal-dia">08</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:19" data-dia="09/01" data-status="aberto">
+                    <span class="cal-dia">09</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                  <td class="cal-celula" style="--i:20" data-dia="10/01" data-status="aberto">
+                    <span class="cal-dia">10</span>
+                    <span class="cal-mes">jan</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="cal-legenda">
+              <span class="cal-legenda-item">
+                <span class="cal-swatch-fechado" aria-hidden="true"></span>
+                Cinza escuro = fechado.
+              </span>
+              <span class="cal-legenda-item">
+                <span class="cal-ponto-feriado" aria-hidden="true"></span>
+                <span class="confirmar">25/12 e 01/01: feriado, parque aberto.</span>
+              </span>
+            </div>
+            <p class="cal-nota">
+              <span class="confirmar">Confira feriados e mudanças no site oficial antes de ir.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- BLOCO 2: ANTES DE IR (3 cartões) -->
+        <div class="ibitipoca-bloco">
+          <h3 class="ibitipoca-subtitulo-bloco revelar">Antes de ir</h3>
+
+          <div class="ibitipoca-grade">
+            <article class="ibi-card" data-ordem="1">
+              <h4>Ingresso</h4>
+              <p><span class="confirmar">R$ 34</span> inteira, <span class="confirmar">R$ 17</span> meia.</p>
+              <span class="ibi-legenda-card">Valores de 2026.</span>
+            </article>
+
+            <article class="ibi-card" data-ordem="2">
+              <h4>Estacionamento</h4>
+              <p><span class="confirmar">R$ 36</span> de terça a sexta. <span class="confirmar">R$ 46</span> em fins de semana e feriados. Moto <span class="confirmar">R$ 26</span>.</p>
+              <span class="ibi-legenda-card">Valores de 2026.</span>
+            </article>
+
+            <article class="ibi-card" data-ordem="3">
+              <h4>Limite de visitantes</h4>
+              <p>O parque recebe cerca de <span class="confirmar">1.000</span> visitantes por dia. Chegue cedo.</p>
+              <span class="ibi-chip">Ingresso vale por 7 dias</span>
+            </article>
+          </div>
+
+          <p class="ibi-nota-valores">Valores de 2026, conferir no site oficial.</p>
+        </div>
+
+        <!-- BLOCO 3: ESCOLHA SUA TRILHA (3 cartões com ilustrações SVG em linha amarela) -->
+        <div class="ibitipoca-bloco">
+          <h3 class="ibitipoca-subtitulo-bloco revelar">Escolha sua trilha</h3>
+
+          <div class="ibitipoca-grade">
+            <article class="ibi-card" data-ordem="1">
+              <svg class="trilha-icone" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="trilha-traco" d="M22 6 C22 6 10 20 10 28 C10 34.6 15.4 39 22 39 C28.6 39 34 34.6 34 28 C34 20 22 6 22 6 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="trilha-traco" d="M16 28 C16 31.3 18.7 34 22 34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <h4>Circuito das Águas</h4>
+              <div class="trilha-meta">
+                <span>Cerca de 5 km</span>
+                <span>Entrada até as 15h</span>
+              </div>
+              <p>O mais curto, para quem quer água e pouco esforço.</p>
+            </article>
+
+            <article class="ibi-card" data-ordem="2">
+              <svg class="trilha-icone" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="trilha-traco" d="M4 35 L16 14 L25 27 L31 18 L40 35 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="trilha-traco" d="M12 22 L16 25 L20 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h4>Circuito do Pião</h4>
+              <div class="trilha-meta">
+                <span>Cerca de 10 km</span>
+                <span>Entrada até as 12h</span>
+              </div>
+              <p>Mais longo, pede saída cedo.</p>
+            </article>
+
+            <article class="ibi-card" data-ordem="3">
+              <svg class="trilha-icone" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path class="trilha-traco" d="M9 36 V20 C9 12.8 14.8 7 22 7 C29.2 7 35 12.8 35 20 V36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="trilha-traco" d="M5 36 H39" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="trilha-traco" d="M15 26 Q22 20 29 26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <h4>Janela do Céu</h4>
+              <div class="trilha-meta">
+                <span>Cerca de 16 km</span>
+                <span>Entrada das 7h às 9h · limite de 240 pessoas por dia</span>
+              </div>
+              <p>A mais procurada. Chegue cedo, o limite é diário.</p>
+            </article>
+          </div>
+
+          <p class="ibi-nota-valores">
+            <span class="confirmar">Regras e vagas podem mudar. Confirme no site oficial.</span>
+          </p>
+        </div>
+
+        <!-- BLOCO 4: MAPA DA ESTRADA ATÉ A POUSADA (SVG simples desenhando no scroll) -->
+        <div class="ibitipoca-bloco">
+          <h3 class="ibitipoca-subtitulo-bloco revelar">No caminho do parque</h3>
+
+          <div class="mapa-estrada-card revelar">
+            <svg class="mapa-estrada-svg js-draw-svg" viewBox="0 0 880 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajeto ligando Conceição de Ibitipoca, Chalé da Serra e o Parque Estadual do Ibitipoca">
+              <!-- Linha sinuosa da estrada -->
+              <path class="estrada-linha" d="M78 118 C190 118 240 62 340 78 C400 88 420 96 440 96 C470 96 520 124 620 90 C690 66 740 82 802 82" stroke="#F7EA4C" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Ponto 1: Conceição de Ibitipoca (vila) -->
+              <circle cx="78" cy="118" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
+              <text x="78" y="150" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Conceição de Ibitipoca</text>
+              <text x="78" y="167" text-anchor="middle" fill="#C9D3C4" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(vila)</text>
+
+              <!-- Ponto 2: Chalé da Serra com telhado do logo -->
+              <g transform="translate(404, 34)">
+                <path d="M12 40 L26 24 L45 27 L41 32 L27 28 L16 40 Z" fill="#F7EA4C"/>
+                <path d="M29 24 L48 10 L59 12 L59 8 L64 8 L64 13 L71 14 L80 23 L74 22 L68 16 L67 16 L67 20 L62 19 L62 14 L49 12 L33 25 Z" fill="#F7EA4C"/>
+                <path d="M39 33 L56 18 L69 21 L69 17 L74 17 L74 22 L84 24 L94 35 L68 27 L56 21 L43 33 Z" fill="#F7EA4C"/>
+              </g>
+              <circle cx="440" cy="96" r="10" fill="#F7EA4C" stroke="#223825" stroke-width="3"/>
+              <text x="440" y="132" text-anchor="middle" fill="#F7EA4C" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="500">Chalé da Serra</text>
+
+              <!-- Ponto 3: Parque -->
+              <circle cx="802" cy="82" r="8" fill="#F7F1E3" stroke="#223825" stroke-width="3"/>
+              <text x="802" y="116" text-anchor="middle" fill="#F7F1E3" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Parque</text>
+            </svg>
+
+            <div class="mapa-distancias">
+              <span class="confirmar">9 km da vila</span>
+              <span class="confirmar">12 km do parque</span>
+            </div>
+            <p class="mapa-texto"><span class="confirmar">Fica no caminho entre a vila e o parque.</span></p>
+          </div>
+        </div>
+
+        <!-- BLOCO 5: LINK OFICIAL E CTA WHATSAPP -->
+        <div class="ibitipoca-final revelar">
+          <a
+            href="https://www.parquedoibitipoca.com.br"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-contorno"
+            aria-label="Ver regras e horários no site oficial do parque (abre em nova aba)"
+          >
+            Ver regras e horários no site oficial do parque
+          </a>
+
+          <div class="ibitipoca-final-cta-wrap">
+            <p class="ibitipoca-final-frase">Escolheu a trilha? A gente guarda o quarto.</p>
+            <a
+              href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+              target="_blank"
+              rel="noopener"
+              class="btn btn-solido cta-whatsapp"
+              data-posicao="ibitipoca"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+              Ver datas no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TRANSIÇÃO DE SAÍDA: VERDE-ESCURO (#223825) -> CREME (#F7F1E3) (~200px, 2 morros)
+         ==================================================================== -->
+    <div class="transicao-ibitipoca-saida" aria-hidden="true">
+      <svg viewBox="-20 0 1480 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="morro-layer" data-speed="0.04" d="M-40 86 Q340 24 720 78 T1480 60 V202 H-40 Z" fill="#6F886D" fill-opacity="0.72"/>
+        <path class="morro-layer" data-speed="0.025" d="M-40 132 Q420 74 840 124 T1480 106 V202 H-40 Z" fill="#C9D3C4" fill-opacity="0.88"/>
+        <path d="M-40 172 Q460 126 920 166 T1480 152 V202 H-40 Z" fill="#F7F1E3"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         DOBRA 6 (FINAL): QUEM JÁ FOI + DÚVIDAS + CONTATO (#contato)
+         ==================================================================== -->
+    <section class="secao-contato" id="contato" data-dobra-final aria-labelledby="tituloContato">
+      <div class="contato-clara">
+        <div class="container">
+
+          <!-- BLOCO 1: NOTA DE QUEM JÁ FOI -->
+          <div class="notas-bloco revelar">
+            <div class="notas-faixa">
+              <div class="nota-selo">
+                <span class="nota-titulo"><span class="confirmar">4,6</span> no Google</span>
+                <span class="nota-estrelas" role="img" aria-label="Nota 4,6 de 5 no Google">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </span>
+                <span class="nota-legenda"><span class="confirmar">206</span> avaliações</span>
+              </div>
+
+              <div class="nota-selo">
+                <span class="nota-titulo"><span class="confirmar">8,5</span> no Booking</span>
+                <span class="nota-legenda">avaliações de hóspedes</span>
+              </div>
+            </div>
+
+            <div class="notas-rodape">
+              <p class="notas-frase"><span class="confirmar">O pessoal volta pela calma e pela comida.</span></p>
+              <a href="#" class="notas-link confirmar">Ver todas as avaliações</a>
+            </div>
+
+            <!-- Colar depoimentos reais autorizados aqui e remover o atributo hidden -->
+            <ul class="depoimentos" hidden>
+              <li>
+                <blockquote></blockquote>
+                <cite><span class="dep-nome"></span> <span class="dep-origem"></span></cite>
+              </li>
+              <li>
+                <blockquote></blockquote>
+                <cite><span class="dep-nome"></span> <span class="dep-origem"></span></cite>
+              </li>
+              <li>
+                <blockquote></blockquote>
+                <cite><span class="dep-nome"></span> <span class="dep-origem"></span></cite>
+              </li>
+            </ul>
+          </div>
+
+          <!-- BLOCO 2: DÚVIDAS RÁPIDAS (5 itens, acordeão nativo) -->
+          <div class="faq-bloco revelar">
+            <h2 class="faq-titulo">Antes de falar com a gente.</h2>
+
+            <div class="faq-lista" id="faqLista">
+              <details class="faq-item">
+                <summary>
+                  <span>O café da manhã está incluso?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Depende da tarifa escolhida. A gente confirma quando você pedir as datas.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Quanto custa?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Os valores mudam conforme data e tipo de quarto ou chalé. É só chamar no WhatsApp que a gente informa.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Tem cozinha para o hóspede?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Tem uma cozinha que todos podem usar e banheiros compartilhados fora dos quartos e chalés. Todos os quartos e chalés têm banheiro próprio.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>A lareira funciona?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta">Nos chalés de alvenaria a lareira funciona sempre. É só pedir a lenha.</p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Aceita animais, qual o horário de check-in e check-out?</span>
+                  <svg class="faq-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </summary>
+                <p class="faq-resposta"><span class="confirmar">Pergunte pelo WhatsApp que a gente responde.</span></p>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Transição de 160px Creme -> Marrom Noite com 2 serras (#8A5A40, #561500) + telhadinho do logo -->
+      <div class="transicao-final-marrom" aria-hidden="true">
+        <svg viewBox="-20 0 1480 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="serraFinalMarrom" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#561500"/>
+              <stop offset="72%" stop-color="#451000"/>
+              <stop offset="100%" stop-color="#3B0E00"/>
+            </linearGradient>
+          </defs>
+          <path class="morro-layer" data-speed="0.035" d="M-40 76 Q340 20 720 68 T1480 54 V162 H-40 Z" fill="#8A5A40" fill-opacity="0.82"/>
+          <path d="M-40 116 Q440 68 900 108 T1480 96 V162 H-40 Z" fill="url(#serraFinalMarrom)"/>
+          <!-- Telhadinho do logo sobre a silhueta da serra -->
+          <path d="M778 102 L796 80 L820 84 L814 91 L798 85 L784 102 Z M802 80 L830 58 L846 61 L846 56 L853 56 L853 63 L864 65 L877 79 Z M816 93 L840 71 L860 75 L860 69 L867 69 L867 77 L882 80 L898 96 Z" fill="#561500"/>
+        </svg>
+      </div>
+
+      <!-- BLOCO 3: CONVITE FINAL + RODAPÉ MÍNIMO -->
+      <div class="contato-escura fundo-escuro">
+        <div class="container">
+          <div class="convite-final revelar">
+            <h2 class="convite-titulo" id="tituloContato">Escolha as datas. A gente cuida do resto.</h2>
+            <p class="convite-subtexto">Chame no WhatsApp e a gente responde com as datas livres.</p>
+            <a
+              href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+              target="_blank"
+              rel="noopener"
+              class="btn btn-solido convite-cta cta-whatsapp"
+              data-posicao="final"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+              Ver datas no WhatsApp
+            </a>
+            <p class="convite-micro">Resposta direto com a pousada.</p>
+          </div>
+
+          <footer class="rodape-minimo">
+            <div class="rodape-topo">
+              <img
+                src="../fotos/logo-chale-da-serra.jpg"
+                alt="Logo da Pousada Chalé da Serra"
+                class="rodape-logo"
+                width="225"
+                height="225"
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="rodape-endereco">
+                Pousada e pesqueiro · Estrada de Ibitipoca
+                <span class="confirmar so-revisao">Endereço completo a confirmar</span>
+              </p>
+            </div>
+
+            <div class="rodape-baixo">
+              <div class="rodape-links">
+                <a
+                  href="https://www.instagram.com/chaledaserraibitipoca/"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram da Pousada Chalé da Serra (abre em nova aba)"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+                  target="_blank"
+                  rel="noopener"
+                  class="cta-whatsapp"
+                  data-posicao="final"
+                >
+                  WhatsApp
+                </a>
+              </div>
+              <p class="rodape-copy">© 2026 Chalé da Serra</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- JSON-LD FAQPage (apenas as 4 primeiras perguntas confirmadas) -->
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "O café da manhã está incluso?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Depende da tarifa escolhida. A gente confirma quando você pedir as datas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quanto custa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Os valores mudam conforme data e tipo de quarto ou chalé. É só chamar no WhatsApp que a gente informa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Tem cozinha para o hóspede?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tem uma cozinha que todos podem usar e banheiros compartilhados fora dos quartos e chalés. Todos os quartos e chalés têm banheiro próprio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "A lareira funciona?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nos chalés de alvenaria a lareira funciona sempre. É só pedir a lenha."
+              }
+            }
+          ]
+        }
+      </script>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       BARRA FIXA DE WHATSAPP NO MOBILE
+       ====================================================================== -->
+  <aside class="barra-mobile fundo-escuro" id="barraMobile" aria-label="Atalho de reserva pelo WhatsApp">
+    <div class="barra-mobile-inner">
+      <span class="barra-mobile-texto"><span class="confirmar">Fim de ano na fazenda</span></span>
+      <a
+        href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20das%20datas%20no%20Chal%C3%A9%20da%20Serra."
+        target="_blank"
+        rel="noopener"
+        class="btn btn-solido barra-mobile-cta cta-whatsapp"
+        data-posicao="barra-fixa"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.42 1.31-1.97 1.39-.51.07-1.16.1-1.87-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      document.documentElement.classList.add('js-ready');
+      const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Disparo de evento no dataLayer para todo botão/link de WhatsApp
+      document.addEventListener('click', (e) => {
+        const cta = e.target.closest('.cta-whatsapp');
+        if (!cta) return;
+        window.dataLayer.push({
+          event: 'whatsapp_click',
+          posicao: cta.getAttribute('data-posicao') || ''
+        });
+      });
+
+      // 2. Header transparente no hero -> fundo creme após rolar 60px
+      //    + Hero parallax (scroll 0.18x foto, 0.06x conteúdo + pointermove ±10px desktop via rAF)
+      //    + Morros + Dobra 2 (parallax interno -6%..+6%, números 7rem mais lentos, ponto na linha guia)
+      const header = document.getElementById('siteHeader');
+      const heroEl = document.getElementById('hero');
+      const heroParallax = document.getElementById('heroParallax');
+      const heroContent = document.getElementById('heroContent');
+      const morros = document.querySelectorAll('.morro-layer');
+      const fotosParallax = document.querySelectorAll('.js-foto-parallax');
+      const numsParallax = document.querySelectorAll('.js-num-parallax');
+      const fazendaLista = document.getElementById('fazendaLista');
+      const fazendaGuiaPonto = document.getElementById('fazendaGuiaPonto');
+      const diaFotosParallax = document.querySelectorAll('.js-dia-parallax');
+      const umDiaTimeline = document.getElementById('umDiaTimeline');
+      const umDiaPontoDesktop = document.getElementById('umDiaPontoDesktop');
+      const umDiaPontoMobile = document.getElementById('umDiaPontoMobile');
+
+      let mouseAlvoX = 0;
+      let mouseAlvoY = 0;
+      let mouseAtualX = 0;
+      let mouseAtualY = 0;
+      let rafAtivo = false;
+
+      function isDesktopFine() {
+        return window.innerWidth >= 900 && window.matchMedia('(pointer: fine)').matches;
+      }
+
+      function atualizarMovimento() {
+        rafAtivo = false;
+        const y = window.scrollY || 0;
+        const vh = window.innerHeight || 800;
+        const desktop = window.innerWidth >= 900;
+
+        if (header) header.classList.toggle('is-scrolled', y > 60);
+
+        if (reduzMovimento) return;
+
+        // Parallax do Hero (foto 0.18x + mouse até ±10px no desktop; conteúdo 0.06x)
+        if (heroEl && heroParallax && heroContent) {
+          const heroH = heroEl.offsetHeight || vh;
+          const scrollClamp = Math.max(0, Math.min(y, heroH));
+
+          if (isDesktopFine()) {
+            mouseAtualX += (mouseAlvoX - mouseAtualX) * 0.1;
+            mouseAtualY += (mouseAlvoY - mouseAtualY) * 0.1;
+            if (Math.abs(mouseAlvoX - mouseAtualX) > 0.05 || Math.abs(mouseAlvoY - mouseAtualY) > 0.05) {
+              agendarFrame();
+            }
+          } else {
+            mouseAtualX = 0;
+            mouseAtualY = 0;
+          }
+
+          const fotoY = -(scrollClamp * 0.18) + mouseAtualY;
+          heroParallax.style.transform = 'translate3d(' + mouseAtualX.toFixed(2) + 'px, ' + fotoY.toFixed(2) + 'px, 0)';
+          heroContent.style.transform = 'translate3d(0, ' + (-(scrollClamp * 0.06)).toFixed(2) + 'px, 0)';
+        }
+
+        // Parallax horizontal sutil nas camadas de morros
+        if (morros.length) {
+          morros.forEach((m) => {
+            const rect = m.parentElement.getBoundingClientRect();
+            if (rect.bottom < -120 || rect.top > vh + 120) return;
+            const speed = parseFloat(m.getAttribute('data-speed') || '0.03');
+            const offset = (vh * 0.5 - rect.top) * speed;
+            m.style.transform = 'translateX(' + Math.max(-18, Math.min(18, offset)).toFixed(2) + 'px)';
+          });
+        }
+
+        // Dobra 2 no desktop: parallax interno nas fotos (-6% a +6%), números 7rem lentos e ponto na linha guia
+        if (desktop) {
+          fotosParallax.forEach((wrap) => {
+            const rect = wrap.parentElement.getBoundingClientRect();
+            if (rect.bottom < -80 || rect.top > vh + 80) return;
+            const progresso = (vh - rect.top) / (vh + rect.height);
+            const pct = (Math.max(0, Math.min(1, progresso)) * 12) - 6;
+            wrap.style.transform = 'translate3d(0, ' + pct.toFixed(2) + '%, 0)';
+          });
+
+          numsParallax.forEach((num) => {
+            const rect = num.parentElement.getBoundingClientRect();
+            if (rect.bottom < -80 || rect.top > vh + 80) return;
+            const progresso = (vh * 0.5 - rect.top) / vh;
+            const offsetPx = Math.max(-28, Math.min(28, progresso * 34));
+            num.style.transform = 'translate3d(0, ' + offsetPx.toFixed(2) + 'px, 0)';
+          });
+
+          if (fazendaLista && fazendaGuiaPonto) {
+            const rect = fazendaLista.getBoundingClientRect();
+            const total = Math.max(1, rect.height - vh * 0.35);
+            const percorrido = vh * 0.45 - rect.top;
+            const pct = Math.max(0, Math.min(100, (percorrido / total) * 100));
+            fazendaGuiaPonto.style.top = pct.toFixed(2) + '%';
+          }
+
+          // Dobra 4 no desktop: parallax interno leve (±4%) nas fotos e ponto horizontal na linha do tempo
+          diaFotosParallax.forEach((wrap) => {
+            const rect = wrap.parentElement.getBoundingClientRect();
+            if (rect.bottom < -80 || rect.top > vh + 80) return;
+            const progresso = (vh - rect.top) / (vh + rect.height);
+            const pct = (Math.max(0, Math.min(1, progresso)) * 8) - 4;
+            wrap.style.transform = 'translate3d(0, ' + pct.toFixed(2) + '%, 0)';
+          });
+
+          if (umDiaTimeline && umDiaPontoDesktop) {
+            const rect = umDiaTimeline.getBoundingClientRect();
+            const total = Math.max(1, vh * 0.65 + rect.height * 0.35);
+            const percorrido = vh * 0.78 - rect.top;
+            const pct = Math.max(0, Math.min(100, (percorrido / total) * 100));
+            umDiaPontoDesktop.style.left = pct.toFixed(2) + '%';
+          }
+        } else {
+          fotosParallax.forEach((wrap) => { wrap.style.transform = ''; });
+          numsParallax.forEach((num) => { num.style.transform = ''; });
+          diaFotosParallax.forEach((wrap) => { wrap.style.transform = ''; });
+
+          // Dobra 4 no mobile: ponto vertical descendo pela linha do tempo
+          if (umDiaTimeline && umDiaPontoMobile) {
+            const rect = umDiaTimeline.getBoundingClientRect();
+            const total = Math.max(1, rect.height - vh * 0.3);
+            const percorrido = vh * 0.5 - rect.top;
+            const pct = Math.max(0, Math.min(100, (percorrido / total) * 100));
+            umDiaPontoMobile.style.top = pct.toFixed(2) + '%';
+          }
+        }
+      }
+
+      function agendarFrame() {
+        if (!rafAtivo) {
+          rafAtivo = true;
+          requestAnimationFrame(atualizarMovimento);
+        }
+      }
+
+      window.addEventListener('scroll', agendarFrame, { passive: true });
+      window.addEventListener('resize', agendarFrame, { passive: true });
+
+      if (!reduzMovimento && heroEl) {
+        heroEl.addEventListener('pointermove', (e) => {
+          if (!isDesktopFine()) return;
+          const rect = heroEl.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+          const ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+          mouseAlvoX = Math.max(-10, Math.min(10, nx * 20));
+          mouseAlvoY = Math.max(-10, Math.min(10, ny * 20));
+          agendarFrame();
+        }, { passive: true });
+
+        heroEl.addEventListener('pointerleave', () => {
+          mouseAlvoX = 0;
+          mouseAlvoY = 0;
+          agendarFrame();
+        });
+      }
+
+      atualizarMovimento();
+
+      // 3. Barra fixa mobile: aparece só depois que o hero sai da tela e some na dobra final de contato
+      const hero = document.getElementById('hero');
+      const barraMobile = document.getElementById('barraMobile');
+      let heroVisivel = true;
+      let contatoVisivel = false;
+
+      function atualizarBarraMobile() {
+        if (!barraMobile) return;
+        barraMobile.classList.toggle('is-visible', !heroVisivel && !contatoVisivel);
+      }
+
+      if ('IntersectionObserver' in window && hero) {
+        const obsHero = new IntersectionObserver((entries) => {
+          heroVisivel = entries[0].isIntersecting;
+          atualizarBarraMobile();
+        }, { threshold: 0.05 });
+        obsHero.observe(hero);
+
+        const dobraFinal = document.querySelector('[data-dobra-final], #contato');
+        if (dobraFinal) {
+          const obsFinal = new IntersectionObserver((entries) => {
+            contatoVisivel = entries[0].isIntersecting;
+            atualizarBarraMobile();
+          }, { threshold: 0.3 });
+          obsFinal.observe(dobraFinal);
+        }
+      }
+
+      // 4. Contagem animada dos números da faixa de fatos
+      const contadores = document.querySelectorAll('.js-contador');
+      function animarContador(el) {
+        const alvo = parseInt(el.getAttribute('data-alvo') || '0', 10);
+        if (reduzMovimento || !alvo) {
+          el.textContent = String(alvo);
+          return;
+        }
+        const duracao = 900;
+        const inicio = performance.now();
+        function passo(agora) {
+          const progresso = Math.min((agora - inicio) / duracao, 1);
+          const suavizado = 1 - Math.pow(1 - progresso, 3);
+          el.textContent = String(Math.round(alvo * suavizado));
+          if (progresso < 1) {
+            requestAnimationFrame(passo);
+          } else {
+            el.textContent = String(alvo);
+          }
+        }
+        el.textContent = '0';
+        requestAnimationFrame(passo);
+      }
+
+      const faixaFatos = document.getElementById('fatos');
+      if ('IntersectionObserver' in window && faixaFatos && contadores.length) {
+        const obsFatos = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            contadores.forEach(animarContador);
+            obsFatos.disconnect();
+          }
+        }, { threshold: 0.25 });
+        obsFatos.observe(faixaFatos);
+      }
+
+      // 5. Revelação suave de textos, fotos (clip-path) e traço do divisor SVG do logo
+      //    Observa sempre os PAIS sem clip-path (.fazenda-bloco, .chale-item, .chales-camping)
+      //    para que clip-path: inset(0 100% 0 0) nunca zere a área de interseção.
+      const paisFoto = document.querySelectorAll('.fazenda-bloco, .chale-item, .chales-camping, .dia-card, .cal-wrap, .ibi-card');
+      const itensSoltos = document.querySelectorAll('.revelar, .js-draw-svg');
+
+      function revelarElemento(el) {
+        el.classList.add('is-visible');
+        if (el.classList.contains('js-draw-svg')) el.classList.add('is-drawn');
+        el.querySelectorAll('.revelar-foto, .revelar').forEach((filho) => {
+          filho.classList.add('is-visible');
+        });
+      }
+
+      function verificarFallbackViewport() {
+        const vh = window.innerHeight || 800;
+        paisFoto.forEach((pai) => {
+          const foto = pai.querySelector('.revelar-foto');
+          const jaVisivel = foto ? foto.classList.contains('is-visible') : pai.classList.contains('is-visible');
+          if (jaVisivel) return;
+          const rect = pai.getBoundingClientRect();
+          if ((rect.top < vh && rect.bottom > 0) || rect.top < 0) {
+            revelarElemento(pai);
+          }
+        });
+        itensSoltos.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const rect = el.getBoundingClientRect();
+          if ((rect.top < vh && rect.bottom > 0) || rect.top < 0) {
+            revelarElemento(el);
+          }
+        });
+      }
+
+      if (reduzMovimento || !('IntersectionObserver' in window)) {
+        paisFoto.forEach(revelarElemento);
+        itensSoltos.forEach(revelarElemento);
+      } else {
+        const obsBlocos = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+              revelarElemento(entry.target);
+              obsBlocos.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+
+        paisFoto.forEach((pai) => obsBlocos.observe(pai));
+
+        const obsSoltos = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+              revelarElemento(entry.target);
+              obsSoltos.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+
+        itensSoltos.forEach((el) => {
+          if (!el.closest('.fazenda-bloco, .chale-item, .chales-camping')) {
+            obsSoltos.observe(el);
+          }
+        });
+
+        // Fallback de segurança após 2500ms do carregamento e em rolagem rápida
+        window.setTimeout(verificarFallbackViewport, 2500);
+        window.addEventListener('scroll', () => {
+          const vh = window.innerHeight || 800;
+          paisFoto.forEach((pai) => {
+            const foto = pai.querySelector('.revelar-foto');
+            const jaVisivel = foto ? foto.classList.contains('is-visible') : pai.classList.contains('is-visible');
+            if (jaVisivel) return;
+            const rect = pai.getBoundingClientRect();
+            if (rect.top < 0 || rect.top < vh * 0.88) {
+              revelarElemento(pai);
+              obsBlocos.unobserve(pai);
+            }
+          });
+        }, { passive: true });
+      }
+
+      // 6. Alternar foto de fora / por dentro nos chalés com 2 fotos
+      document.querySelectorAll('.js-ver-dentro').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.chale-item');
+          if (!item) return;
+          const ativo = item.classList.toggle('ver-dentro');
+          btn.setAttribute('aria-pressed', String(ativo));
+          btn.textContent = ativo ? 'Ver por fora' : 'Ver por dentro';
+        });
+      });
+
+      // 7. Dobra 4 (Um dia aqui): seletor acessível Sol / Chuva com navegação por teclado
+      const secaoUmDia = document.getElementById('um-dia');
+      const transicaoUmDia = document.getElementById('transicaoUmDia');
+      const transicaoIbitipocaEntrada = document.getElementById('transicaoIbitipocaEntrada');
+      const climaTabs = Array.from(document.querySelectorAll('.clima-tab'));
+      const climaPaineis = document.querySelectorAll('.dia-modo-painel');
+
+      function ativarClima(modo, focarTab) {
+        const isChuva = modo === 'chuva';
+        if (secaoUmDia) secaoUmDia.classList.toggle('modo-chuva', isChuva);
+        if (transicaoUmDia) transicaoUmDia.classList.toggle('modo-chuva', isChuva);
+        if (transicaoIbitipocaEntrada) transicaoIbitipocaEntrada.classList.toggle('modo-chuva', isChuva);
+        if (umDiaTimeline) umDiaTimeline.setAttribute('aria-labelledby', isChuva ? 'tabChuva' : 'tabSol');
+
+        climaTabs.forEach((tab) => {
+          const ativo = tab.getAttribute('data-clima') === modo;
+          tab.classList.toggle('is-active', ativo);
+          tab.setAttribute('aria-selected', String(ativo));
+          tab.setAttribute('tabindex', ativo ? '0' : '-1');
+          if (ativo && focarTab) tab.focus();
+        });
+
+        climaPaineis.forEach((painel) => {
+          const ativo = painel.getAttribute('data-painel') === modo;
+          painel.setAttribute('aria-hidden', String(!ativo));
+        });
+      }
+
+      climaTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          ativarClima(tab.getAttribute('data-clima') || 'sol', false);
+        });
+
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + climaTabs.length) % climaTabs.length;
+            ativarClima(climaTabs[nextIdx].getAttribute('data-clima') || 'sol', true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            ativarClima(climaTabs[0].getAttribute('data-clima') || 'sol', true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            ativarClima(climaTabs[climaTabs.length - 1].getAttribute('data-clima') || 'sol', true);
+          }
+        });
+      });
+
+      // 8. Dobra 6: acordeão de dúvidas com apenas um <details> aberto por vez
+      const faqItens = document.querySelectorAll('#faqLista .faq-item');
+      faqItens.forEach((item) => {
+        item.addEventListener('toggle', () => {
+          if (!item.open) return;
+          faqItens.forEach((outro) => {
+            if (outro !== item && outro.open) outro.open = false;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

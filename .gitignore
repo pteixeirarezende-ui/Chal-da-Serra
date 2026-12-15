@@ -1,0 +1,8 @@
+# Referências externas pesadas e arquivos temporários
+referencias/
+_contato-baixadas.jpg
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
