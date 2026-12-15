@@ -1882,7 +1882,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--sp-6);
-      align-items: stretch;
+      align-items: center;
     }
 
     .mapa-estrada-card {
@@ -1890,6 +1890,9 @@
       border: 1px solid rgba(247, 241, 227, 0.12);
       border-radius: var(--raio-foto);
       padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .mapa-fachada-card {
@@ -1905,6 +1908,7 @@
 
     .mapa-fachada-card img {
       width: 100%;
+      height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: var(--raio-curto);
