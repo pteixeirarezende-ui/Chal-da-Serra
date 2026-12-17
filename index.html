@@ -1293,7 +1293,7 @@
     .chale-foto {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       border-radius: var(--raio-foto);
       overflow: hidden;
       background-color: var(--marrom);
@@ -1337,16 +1337,6 @@
       object-fit: cover;
       display: block;
       transition: transform 650ms var(--curva);
-    }
-
-    /* Fotos verticais (9:16 e 3:4) dentro da galeria 16:10: enquadramento inteiro sem corte */
-    .galeria-slide--vertical {
-      background-color: #2A0A00;
-    }
-
-    .galeria-slide--vertical img {
-      object-fit: contain;
-      object-position: center;
     }
 
     .galeria-contador {
@@ -3363,7 +3353,7 @@
                 <div class="galeria-slide"><img src="fotos/otimizadas/420854993.webp" alt="Detalhe interno do chalé de alvenaria em tijolinho" width="640" height="625" loading="lazy" decoding="async" /></div>
                 <div class="galeria-slide"><img src="fotos/otimizadas/423379336.webp" alt="Cama de casal e parede de tijolinho no chalé de alvenaria" width="640" height="626" loading="lazy" decoding="async" /></div>
                 <div class="galeria-slide"><img src="fotos/otimizadas/foto-15.webp" alt="Fachada lateral dos chalés de tijolinho amarelo" width="1600" height="1069" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/441778532.webp" alt="Outro ângulo do chalé de alvenaria em tijolinho" width="354" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/441778532.webp" alt="Outro ângulo do chalé de alvenaria em tijolinho" width="354" height="768" loading="lazy" decoding="async" style="object-position: center 45%;" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
@@ -3393,17 +3383,16 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Chalé de madeira">
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/608122603.webp" alt="Fachada triangular em madeira do chalé da pousada" width="431" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/foto-06.webp" alt="Vista externa e entorno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/foto-01.webp" alt="Interior em madeira do chalé de casal" width="897" height="1600" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/foto-02.webp" alt="Cama de casal no chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/foto-04.webp" alt="Detalhe interno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/608124109.webp" alt="Interior revestido em madeira do chalé com cama de casal e acesso ao banheiro" width="431" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/608123397.webp" alt="Banheiro privativo do chalé de madeira" width="431" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-06.webp" alt="Fachada triangular em madeira do chalé da pousada" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center 32%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-01.webp" alt="Interior em madeira do chalé de casal" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center 52%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-02.webp" alt="Cama de casal no chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center 55%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/foto-04.webp" alt="Detalhe interno do chalé de madeira" width="897" height="1600" loading="lazy" decoding="async" style="object-position: center 50%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/608124109.webp" alt="Interior revestido em madeira do chalé com cama de casal e acesso ao banheiro" width="431" height="768" loading="lazy" decoding="async" style="object-position: center 58%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/608123397.webp" alt="Banheiro privativo do chalé de madeira" width="431" height="768" loading="lazy" decoding="async" style="object-position: center 52%;" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
-              <span class="galeria-contador" aria-live="polite">1/7</span>
+              <span class="galeria-contador" aria-live="polite">1/6</span>
             </div>
             <div class="chale-meta revelar">
               <h3>Chalé de madeira</h3>
@@ -3517,9 +3506,9 @@
           <article class="chale-item">
             <div class="chale-foto revelar-foto js-galeria">
               <div class="galeria-trilha" tabindex="0" role="region" aria-label="Galeria de fotos: Cabanas de madeira para camping">
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/905874654.webp" alt="Cabanas triangulares de madeira com telhado verde para camping sob os eucaliptos" width="576" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/905892769.webp" alt="Vista das cabanas de madeira para camping na área arborizada da fazenda" width="576" height="768" loading="lazy" decoding="async" /></div>
-                <div class="galeria-slide galeria-slide--vertical"><img src="fotos/otimizadas/905876264.webp" alt="Área externa junto às cabanas de camping da Pousada Chalé da Serra" width="576" height="768" loading="lazy" decoding="async" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905874654.webp" alt="Cabanas triangulares de madeira com telhado verde para camping sob os eucaliptos" width="576" height="768" loading="lazy" decoding="async" style="object-position: center 50%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905892769.webp" alt="Vista das cabanas de madeira para camping na área arborizada da fazenda" width="576" height="768" loading="lazy" decoding="async" style="object-position: center 50%;" /></div>
+                <div class="galeria-slide"><img src="fotos/otimizadas/905876264.webp" alt="Área externa junto às cabanas de camping da Pousada Chalé da Serra" width="576" height="768" loading="lazy" decoding="async" style="object-position: center 50%;" /></div>
               </div>
               <button type="button" class="galeria-seta galeria-seta--prev" aria-label="Foto anterior">‹</button>
               <button type="button" class="galeria-seta galeria-seta--next" aria-label="Próxima foto">›</button>
