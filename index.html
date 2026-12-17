@@ -344,19 +344,58 @@
       display: block;
     }
 
-    /* Transição longa de 240px: Marrom Noite -> Verde Escuro -> Verde Mata (sem linha no topo) */
+    /* Transição longa: Marrom Noite -> Verde Escuro -> Verde Mata com destaque de área de camping */
     .transicao-marrom-verde {
-      height: 240px;
+      min-height: 240px;
       width: 100%;
       margin-top: -1px;
       margin-bottom: -1px;
+      padding-block: var(--sp-10);
       border: 0;
+      display: flex;
+      align-items: center;
+      color: var(--creme);
       background: linear-gradient(
         180deg,
         #3B0E00 0%,
         #223825 56%,
         #2F4A33 100%
       );
+    }
+
+    .barraca-propria {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      max-width: 58ch;
+    }
+
+    .barraca-propria-chapeu {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+    }
+
+    .barraca-propria h3 {
+      margin: 0;
+      font-family: var(--font-titulo);
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-size: clamp(1.45rem, 5.2vw, 2rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--creme);
+    }
+
+    .barraca-propria p {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: rgba(247, 241, 227, 0.9);
     }
 
     /* Mar de Morros em 3 camadas (Hero -> Creme) estendido 20px além das bordas */
@@ -3506,8 +3545,25 @@
         </div>
       </div>
 
-      <!-- Transição longa de 240px: Marrom Noite -> Verde Escuro -> Verde Mata (sem linha no topo) -->
-      <div class="transicao-marrom-verde" aria-hidden="true"></div>
+      <!-- Transição Marrom Noite -> Verde Mata com aviso de área de camping para barraca própria -->
+      <div class="transicao-marrom-verde fundo-escuro">
+        <div class="container">
+          <div class="barraca-propria revelar">
+            <p class="barraca-propria-chapeu">BARRACA PRÓPRIA</p>
+            <h3>Prefere trazer sua barraca?</h3>
+            <p>A fazenda também tem área de camping para quem quiser montar barraca própria, com acesso aos banheiros compartilhados e à cozinha.</p>
+            <a
+              href="https://wa.me/553299143318?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20sobre%20a%20%C3%A1rea%20de%20camping%20para%20barraca%20pr%C3%B3pria%20no%20Chal%C3%A9%20da%20Serra."
+              target="_blank"
+              rel="noopener"
+              class="link-whatsapp cta-whatsapp"
+              data-posicao="camping-barraca"
+            >
+              Consultar disponibilidade no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
 
       <!-- Bloco Para Todos -->
       <div class="chales-para-todos fundo-escuro">
