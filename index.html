@@ -916,11 +916,6 @@
       padding-right: 0;
     }
 
-    .fato-item:nth-child(1),
-    .fato-item:nth-child(2) {
-      border-bottom: 1px solid var(--linha-marrom);
-    }
-
     .fato-valor {
       font-family: var(--font-titulo);
       font-variation-settings: "SOFT" 55, "WONK" 0;
@@ -2529,7 +2524,7 @@
 
       /* Faixa de fatos em uma linha no desktop */
       .fatos-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .fato-item {
@@ -3023,16 +3018,6 @@
       <section class="faixa-fatos" id="fatos" aria-label="Informações principais da pousada">
         <div class="container">
           <div class="fatos-grid revelar">
-            <div class="fato-item">
-              <span class="fato-valor"><span class="js-contador" data-alvo="12">12</span> km</span>
-              <span class="fato-legenda">da vila de Conceição do Ibitipoca</span>
-            </div>
-
-            <div class="fato-item">
-              <span class="fato-valor"><span class="confirmar-valor" data-confirmar="true"><span class="js-contador" data-alvo="15">15</span> km</span></span>
-              <span class="fato-legenda">do Parque Estadual</span>
-            </div>
-
             <div class="fato-item">
               <span class="fato-valor">Pesqueiro</span>
               <span class="fato-legenda">e passeio a cavalo</span>
